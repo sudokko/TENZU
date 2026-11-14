@@ -65,3 +65,4 @@ related: [path/to/file.md, ...]
 | 2026-07-06 | [外部発信連載「AIとふたりで、EC サイトを開業する」記事編成案](2026-07-06-ai-ec-knowhow-article-series.md) | alive | journal/（EP-000〜099・themes 3本）＝journal Phase 5 の実体化 |
 | 2026-07-07 | [点描写スキーム転用の第2サイト題材：6候補比較（本命＝積み木）](2026-07-07-second-site-tsumiki.md) | alive | brand.md / competitive.md / targeting.md / pack-tasks.md / 2026-06-11 点つなぎ案 |
 | 2026-07-07 | [TSUMIKI（仮）兄弟サイト構築方針書](2026-07-07-tsumiki-site-policy.md) | **parked**（TENZU ローンチ後・クロスセル MVP 完了で T0 起動判断） | 2026-07-07 6候補比較 / brand.md / voice-tone.md / pack-tasks.md / pack-commerce.md / targeting.md / launch/plan.md |
+| 2026-11-14 | [立体模写を 10 巻へ：積む → 斜めの面と隠れ辺 → 組み合わせ](2026-11-14-solid-8vol-curriculum.md) | alive（基礎 3 巻を試作済み・手引き＝docs/drafts/solid-curriculum/README.md） | pack-tasks.md §22 / pack-design.md §13.3.3 / motif-craft.md / gen/solid.ts |
