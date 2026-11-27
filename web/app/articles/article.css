@@ -147,6 +147,13 @@ article.article-body a { overflow-wrap: anywhere; }
   aspect-ratio: 1 / 1;
   object-fit: contain;
 }
+/* 縦長の図（スマホで縦に並べて読ませる比較図など）。PC では幅を抑えて中央に */
+.article-illustration--tall img {
+  aspect-ratio: auto;
+  object-fit: contain;
+  max-width: 440px;
+  margin: 0 auto;
+}
 .article-illustration figcaption {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -171,6 +178,7 @@ article.article-body a { overflow-wrap: anywhere; }
     margin-left: -24px;
   }
   .article-illustration img { border-radius: 0; }
+  .article-illustration--tall img { max-width: none; }
   .article-illustration figcaption { padding: 10px 24px 0; }
 }
 

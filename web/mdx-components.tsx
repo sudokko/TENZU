@@ -96,17 +96,20 @@ function Illustration({
   alt: string;
   number: string;
   caption: ReactNode;
-  ratio?: "landscape" | "square";
+  ratio?: "landscape" | "square" | "tall";
 }) {
   const isSquare = ratio === "square";
+  // tall: スマホで縦に読ませる比較図など（1080×1742）。PC では幅を抑えて中央に置く
+  const isTall = ratio === "tall";
+  const variant = isSquare ? " article-illustration--square" : isTall ? " article-illustration--tall" : "";
 
   return (
-    <figure className={`article-illustration${isSquare ? " article-illustration--square" : ""}`}>
+    <figure className={`article-illustration${variant}`}>
       <Image
         src={src}
         alt={alt}
-        width={isSquare ? 1254 : 1536}
-        height={isSquare ? 1254 : 1024}
+        width={isSquare ? 1254 : isTall ? 1080 : 1536}
+        height={isSquare ? 1254 : isTall ? 1742 : 1024}
         sizes="(max-width: 600px) 100vw, 632px"
         loading="lazy"
       />
