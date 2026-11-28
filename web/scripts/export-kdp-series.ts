@@ -859,7 +859,7 @@ function makePages(count: number) {
   const sizes = which === "first" ? [3, 4, 5, 5] : [3, 4];
   for (let i = 0; i < count; i++) {
     const { page, x } = extraPage_(`じぶんでつくろう（${i + 1}／${count}）`);
-    const n = sizes[i], last = i === count - 1;
+    const n = sizes[i], last = i === count - 1 && which !== "first"; // book 1: the maker page follows, so no bridge here
     let y = 30;
     if (i === 0) {
       text(page, "じぶんで つくろう", x, 30, 18, "heading");
