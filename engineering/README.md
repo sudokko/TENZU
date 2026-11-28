@@ -20,6 +20,7 @@
 |---|---|
 | [phase-1-todo.md](phase-1-todo.md) | **ローンチ準備 TODO の SSOT**（本番 env・残実装・使わないものの明示） |
 | [analytics.md](analytics.md) | **計測実装の SSOT**（GA4/GTM・イベント定義・UTM 命名規則・コンソール設定手順・SNS ダッシュボード） |
+| [book-release.md](book-release.md) | 書籍『はじめての点図形（点描写）』の購入者特典（/book/hajimete）・コード設定・PDF生成と検査・公開手順 |
 | [release-testing.md](release-testing.md) | **リリース前テスト計画の SSOT**（P0〜P3 の観点・AI 委任範囲・2段階の進め方） |
 
 ## 詳細
