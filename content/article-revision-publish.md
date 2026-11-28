@@ -6,7 +6,7 @@
 - 開始時に Git 状態と現在ブランチを確認し、別作業の未コミット変更があれば触れずに報告する
 - 本文改訂では既存の内部リンク・商品導線・必要な frontmatter を維持する
 - **記事編集の既定の入口は dev の編集モード** `/atelier/articles/<slug>`（呼び出しは `/article-edit`）。オーナーは記事を見た目のまま開いてクリックした箇所を直す。Claude が改訂したときのプレビューもここで見せる（§3.5）
-- 挿絵は今回の空間認知記事と同系統の温かい手描き水彩調に固定し、配置ごとに1案だけ作る
+- 挿絵は**点と線の図解**に固定する（人物・場面の生成画は使わない）。`web/scripts/export-article-diagrams.mjs` に図を足して書き出す（§4）
 - 改訂後はビルドし、デスクトップとスマートフォンのローカルプレビューをオーナーへ見せる
 - **プレビュー承認前は LLMO・commit・push を行わない**
 - 承認後に `/llmo` を対象記事だけへ実行し、ERROR 0 を確認して現在ブランチへ commit/push する
@@ -54,29 +54,23 @@
 5. **公開**: オーナーが編集モードで仕上げて「公開して」と伝えたら、その時点をプレビュー承認として扱う。Claude は §5 の 1〜4（差分の確認・ビルド・表示確認）を行い、問題が無ければ §6 以降へ進む。§5 で直しが必要になったら、編集モードで見せ直して止まる
 6. 編集モードは dev 限定（本番ビルドでは 404）。画面は `web/app/atelier/articles/`、読み書きは `web/app/api/atelier/article/` と `article-source.ts`
 
-### §4. 挿絵の固定テイスト
+### §4. 挿絵は点と線の図解
 
-本文挿絵が必要な場合は、配置1か所につき候補1点だけ生成する。A/B比較は行わない。
+本文挿絵は、段落の中身を点・線・短いラベルで示す図解にする。人物や家庭の場面を描いた生成画は使わない（同じ顔・同じ服・同じ机がどの記事にも出て、AI で量産した絵に見えるため）。図にする中身がない段落には、挿絵を置かない。
 
-**視覚リファレンス**:
+**見本**: `web/public/assets/articles/point-drawing-guide/01-compare-three-tasks.webp`（縦長）と、`web/scripts/export-article-diagrams.mjs` が書き出す `*-diagram.webp`（横長）。
 
-- `web/public/assets/articles/spatial-recognition/01-everyday-spatial.webp`
-- `web/public/assets/articles/spatial-recognition/02-three-lanes.webp`
-- `web/public/assets/articles/spatial-recognition/03-dot-copying.webp`
-- `web/public/assets/articles/spatial-recognition/04-five-minutes.webp`
+**作り方**: `export-article-diagrams.mjs` の `FIGS` に 1 図ずつ関数を足し、`node scripts/export-article-diagrams.mjs <名前の一部>` で書き出す（`web/` で実行）。点の盤面・矢印・カード・紙・鉛筆・等角の箱などの部品はスクリプト内にある。
 
 **共通指定**:
 
-- 3:2、原則 1536×1024、横長の本文挿絵
-- 日本の家庭の日常、自然光、温かい手描き水彩＋色鉛筆の紙質
-- クリーム・淡い黄土色を基調に、くすんだ青・teal・緑・赤茶を少量使う
-- 穏やかで端正。写実写真、3D、アニメ、マスコット、高彩度、強い陰影は使わない
-- 画像内の文字、ロゴ、透かし、UI、説明ラベルは入れない
-- 人物の手指・鉛筆・教材・家具の破綻がないか必ず目視する
+- 横長は 1536×1024（3:2・`Illustration` の既定）。スマホで縦に読ませる比較図は 1080×1742（`ratio="tall"`）
+- 白地に薄い点格子。線と点は濃紺 `#1b202c`、補助の文字と矢印は灰 `#787d87`、強調・「次に引く線」は teal `#316670`（点線）
+- 文字は IBM Plex Sans JP。見出しは太字 52〜64px、補足は 40〜46px（スマホ幅で 10px を下回らない大きさ）。文は短く、1 図に 1 つの主張
+- 盤面の線は実際の課題として成り立つ形にする（見本と写しの線の位置をそろえる）
+- 書き出したら一覧を作って全図を目視し、文字のはみ出し・欠けた字形を直す
 
-生成ツールが使える場合は上記4点を参照画像として渡し、記事の該当段落だけを場面指定する。生成ツールがない場合は、この仕様を含むプロンプトを1案だけ作り、画像受領まで停止する。
-
-採用画像は WebP にし、`web/public/assets/articles/<slug>/` へ意味の分かる英字名で置く。MDX では `Illustration` を使い、内容を説明する固有 alt と短いキャプションを付ける。本文幅いっぱい、モバイルは画面幅いっぱいの現行 article CSS を使う。
+採用画像は WebP で `web/public/assets/articles/<slug>/` へ意味の分かる英字名（`-diagram` 付き）で置く。同じ図が合う記事どうしでは画像を共用してよい。MDX では `Illustration` を使い、図の中身を説明する固有 alt と短いキャプションを付ける。
 
 ### §5. プレビューゲート
 
