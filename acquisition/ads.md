@@ -22,6 +22,7 @@
 | 手段 | 状態 | 備考 |
 |---|---|---|
 | Google 検索広告 | **稼働（主軸）** | 本書 §2〜§9 |
+| Amazon スポンサープロダクト広告（KDP 紙書籍） | 書籍の公開後に開始 | 別予算・別媒体。[ads-amazon.md](ads-amazon.md) |
 | Meta 広告（Instagram・Threads 含む） | 停止 | 再開は §9 の判定後 |
 | リターゲティング（RTG） | 停止 | 同上。Meta ピクセルも当面入れない |
 | ブロガー個別 DM（[channels.md §3](channels.md)） | 停止 | 同上 |
