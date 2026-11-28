@@ -1,0 +1,360 @@
+{
+  "pass": true,
+  "checkedAt": "2026-10-05",
+  "stats": {
+    "interior": {
+      "minLinePt": 0.8503937007874016,
+      "minFontPt": 7.5,
+      "clearanceMm": {
+        "left": 12.0,
+        "right": 14.14999999999999,
+        "top": 18.5522222222222,
+        "bottom": 16.951874999999987,
+        "inside": 18.0
+      },
+      "fonts": [
+        "/IBMPlexMono-Regular-4189",
+        "/IBMPlexSansJP-Regular-5181",
+        "/KleeOne-SemiBold-1340"
+      ]
+    },
+    "cover": {
+      "minLinePt": 0.9637795275590553,
+      "minFontPt": 8.5,
+      "clearanceMm": {
+        "left": 19.2,
+        "right": 23.999999999999996,
+        "top": 19.799999999999986,
+        "bottom": 15.081999999999956,
+        "inside": 19.2
+      },
+      "fonts": [
+        "/IBMPlexSansJP-Regular-7592",
+        "/KleeOne-SemiBold-5845"
+      ]
+    },
+    "three-per-page-preview": {
+      "minLinePt": 0.8503937007874016,
+      "minFontPt": 8.5,
+      "clearanceMm": {
+        "left": 12.0,
+        "right": 14.14999999999999,
+        "top": 18.5522222222222,
+        "bottom": 16.951874999999987,
+        "inside": 18.0
+      },
+      "fonts": [
+        "/IBMPlexMono-Regular-5563",
+        "/IBMPlexSansJP-Regular-4525",
+        "/KleeOne-SemiBold-7720"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "check": "interior: manifest照合",
+      "pass": true,
+      "detail": "PDF SHA-256"
+    },
+    {
+      "check": "interior: ページ数",
+      "pass": true,
+      "detail": "106"
+    },
+    {
+      "check": "interior: ファイル容量",
+      "pass": true,
+      "detail": "7,249,102 bytes"
+    },
+    {
+      "check": "interior: 暗号化なし",
+      "pass": true,
+      "detail": "False"
+    },
+    {
+      "check": "interior: メタデータなし",
+      "pass": true,
+      "detail": "Info / XMP"
+    },
+    {
+      "check": "interior: ページ寸法",
+      "pass": true,
+      "detail": "182.000 × 257.000 mm; 異常ページ []"
+    },
+    {
+      "check": "interior: 埋め込みフォント",
+      "pass": true,
+      "detail": "/IBMPlexMono-Regular-4189, /IBMPlexSansJP-Regular-5181, /KleeOne-SemiBold-1340"
+    },
+    {
+      "check": "interior: ベクターのみ",
+      "pass": true,
+      "detail": "ラスター画像のあるページ []"
+    },
+    {
+      "check": "interior: 注釈なし",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "interior: 拡縮・傾斜CTMなし",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "interior: 線幅",
+      "pass": true,
+      "detail": "最小 0.8504 pt (0.3000 mm)"
+    },
+    {
+      "check": "interior: 点の直径",
+      "pass": true,
+      "detail": "最小 0.4000 mm"
+    },
+    {
+      "check": "interior: 文字サイズ",
+      "pass": true,
+      "detail": "最小 7.50 pt"
+    },
+    {
+      "check": "interior: グレースケール・濃度10%以上",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "interior: 余白内",
+      "pass": true,
+      "detail": "全文字・線・点の外接矩形＋線幅の半分を検査"
+    },
+    {
+      "check": "全156問: 本文・完成図の番号",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "全156問: 一覧の番号・D",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "全13巻: 一覧の課題・Lv・盤面・掲載頁",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "一覧は2ページ",
+      "pass": true,
+      "detail": "巻ごとの見出し＋全問の番号:D"
+    },
+    {
+      "check": "不要な完成図の省略",
+      "pass": true,
+      "detail": "['copy', 'solid']"
+    },
+    {
+      "check": "各課題の直前に説明",
+      "pass": true,
+      "detail": "{'0': 4, '2': 17, '3': 24, '4': 31, '5': 38, '6': 45, '7': 52, '8': 59, '12': 84}"
+    },
+    {
+      "check": "改ページ: 予定との一致",
+      "pass": true,
+      "detail": "106 pages"
+    },
+    {
+      "check": "cover: manifest照合",
+      "pass": true,
+      "detail": "PDF SHA-256"
+    },
+    {
+      "check": "cover: ページ数",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "check": "cover: ファイル容量",
+      "pass": true,
+      "detail": "6,666,323 bytes"
+    },
+    {
+      "check": "cover: 暗号化なし",
+      "pass": true,
+      "detail": "False"
+    },
+    {
+      "check": "cover: メタデータなし",
+      "pass": true,
+      "detail": "Info / XMP"
+    },
+    {
+      "check": "cover: ページ寸法",
+      "pass": true,
+      "detail": "376.463 × 263.400 mm; 異常ページ []"
+    },
+    {
+      "check": "cover: 埋め込みフォント",
+      "pass": true,
+      "detail": "/IBMPlexSansJP-Regular-7592, /KleeOne-SemiBold-5845"
+    },
+    {
+      "check": "cover: ベクターのみ",
+      "pass": true,
+      "detail": "ラスター画像のあるページ []"
+    },
+    {
+      "check": "cover: 注釈なし",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "cover: 拡縮・傾斜CTMなし",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "cover: 線幅",
+      "pass": true,
+      "detail": "最小 0.9638 pt (0.3400 mm)"
+    },
+    {
+      "check": "cover: 点の直径",
+      "pass": true,
+      "detail": "最小 0.4000 mm"
+    },
+    {
+      "check": "cover: 文字サイズ",
+      "pass": true,
+      "detail": "最小 8.50 pt"
+    },
+    {
+      "check": "cover: グレースケール・濃度10%以上",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "cover: 余白内",
+      "pass": true,
+      "detail": "全文字・線・点の外接矩形＋線幅の半分を検査"
+    },
+    {
+      "check": "cover: バーコード用空白",
+      "pass": true,
+      "detail": "裏表紙下部43 mm全幅を空白に確保: 0 objects"
+    },
+    {
+      "check": "three-per-page-preview: manifest照合",
+      "pass": true,
+      "detail": "PDF SHA-256"
+    },
+    {
+      "check": "three-per-page-preview: ページ数",
+      "pass": true,
+      "detail": "2"
+    },
+    {
+      "check": "three-per-page-preview: ファイル容量",
+      "pass": true,
+      "detail": "6,656,897 bytes"
+    },
+    {
+      "check": "three-per-page-preview: 暗号化なし",
+      "pass": true,
+      "detail": "False"
+    },
+    {
+      "check": "three-per-page-preview: メタデータなし",
+      "pass": true,
+      "detail": "Info / XMP"
+    },
+    {
+      "check": "three-per-page-preview: ページ寸法",
+      "pass": true,
+      "detail": "182.000 × 257.000 mm; 異常ページ []"
+    },
+    {
+      "check": "three-per-page-preview: 埋め込みフォント",
+      "pass": true,
+      "detail": "/IBMPlexMono-Regular-5563, /IBMPlexSansJP-Regular-4525, /KleeOne-SemiBold-7720"
+    },
+    {
+      "check": "three-per-page-preview: ベクターのみ",
+      "pass": true,
+      "detail": "ラスター画像のあるページ []"
+    },
+    {
+      "check": "three-per-page-preview: 注釈なし",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "three-per-page-preview: 拡縮・傾斜CTMなし",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "three-per-page-preview: 線幅",
+      "pass": true,
+      "detail": "最小 0.8504 pt (0.3000 mm)"
+    },
+    {
+      "check": "three-per-page-preview: 点の直径",
+      "pass": true,
+      "detail": "最小 0.9000 mm"
+    },
+    {
+      "check": "three-per-page-preview: 文字サイズ",
+      "pass": true,
+      "detail": "最小 8.50 pt"
+    },
+    {
+      "check": "three-per-page-preview: グレースケール・濃度10%以上",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "three-per-page-preview: 余白内",
+      "pass": true,
+      "detail": "全文字・線・点の外接矩形＋線幅の半分を検査"
+    },
+    {
+      "check": "出典JSON: ハッシュ一致",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "収録: 重複なし",
+      "pass": true,
+      "detail": "13巻×12問"
+    },
+    {
+      "check": "D: 元データ照合",
+      "pass": true,
+      "detail": "difficulty.valueをそのまま掲載"
+    },
+    {
+      "check": "本文・表紙: 禁止表現",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "商品ページ下書き: 禁止表現",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "本文・表紙: URL",
+      "pass": true,
+      "detail": "['tenzu.jp']"
+    },
+    {
+      "check": "日本語テキスト抽出",
+      "pass": true,
+      "detail": "埋め込みフォントのToUnicode確認"
+    },
+    {
+      "check": "全ページ画像",
+      "pass": true,
+      "detail": "106"
+    }
+  ]
+}

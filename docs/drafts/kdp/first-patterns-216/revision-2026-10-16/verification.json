@@ -1,0 +1,42 @@
+{
+  "opening-revised": {
+    "pages": 1,
+    "size_mm": [
+      182,
+      257
+    ],
+    "embedded_fonts": true,
+    "raster_images": 0,
+    "text_in_safe_area": true
+  },
+  "density_rows": [
+    {
+      "density": 0.88,
+      "figureSegments": 16,
+      "dots": 32,
+      "arrowSegments": 3
+    },
+    {
+      "density": 0.7,
+      "figureSegments": 16,
+      "dots": 32,
+      "arrowSegments": 3
+    },
+    {
+      "density": 0.55,
+      "figureSegments": 16,
+      "dots": 32,
+      "arrowSegments": 3
+    }
+  ],
+  "line-density-comparison": {
+    "pages": 1,
+    "size_mm": [
+      182,
+      257
+    ],
+    "embedded_fonts": true,
+    "raster_images": 0,
+    "text_in_safe_area": true
+  }
+}

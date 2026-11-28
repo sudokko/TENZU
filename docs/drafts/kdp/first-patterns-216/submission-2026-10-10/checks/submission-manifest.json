@@ -1,0 +1,41 @@
+{
+  "preparedOn": "2026-10-10",
+  "bookId": "first-patterns-216",
+  "kind": "submission snapshot",
+  "uploaded": false,
+  "published": false,
+  "assets": [
+    {
+      "file": "upload/tenzu-216-interior-b5-106p.pdf",
+      "source": "docs/drafts/kdp/first-patterns-216/interior.pdf",
+      "bytes": 7473373,
+      "sha256": "a095e643d42d7713f4c4afd28d055de7c80b0e2b93b4ec508f77b81d9073e58c",
+      "pages": 106,
+      "pageMm": [
+        182.0,
+        257.0
+      ],
+      "allPageSizesEqual": true
+    },
+    {
+      "file": "upload/tenzu-216-cover-b5-106p.pdf",
+      "source": "docs/drafts/kdp/first-patterns-216/cover-kdp.pdf",
+      "bytes": 11365907,
+      "sha256": "a51bd1ce985214565b6bf0980a26c99419221c0b90f9c64491a6cbea4e8400e8",
+      "pages": 1,
+      "pageMm": [
+        376.4632,
+        263.4
+      ],
+      "allPageSizesEqual": true
+    }
+  ],
+  "repositoryChecksPassed": 112,
+  "coverCaveat": "Source art approximately 143/147 dpi; embedded at 300 dpi by interpolation. Print proof pending.",
+  "sourceManifestSha256": "869c4f8267b67ba531ab1d87cc313d1d65f5c9e1cb21738a2e93358249082d02",
+  "validationScripts": {
+    "web\\scripts\\preflight-kdp-book.py": "61d506fc7fe5ee9091b2ef85c6b4055e81324e5f9335f21c0e813171afb59082",
+    "web\\scripts\\preflight-kdp-cover.py": "101c8be528e02577db78e9989595be2c7952d1467c360ffc99142af513efa102"
+  },
+  "guideUpdatedOn": "2026-10-11"
+}

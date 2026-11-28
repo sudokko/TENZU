@@ -1,0 +1,1903 @@
+{
+  "book": {
+    "slug": "hajimete",
+    "title": "はじめての点図形（点描写）",
+    "subtitle": "4才ごろからの　図形を写す練習 144問",
+    "author": "TENZU",
+    "total": 144,
+    "price": 1320,
+    "amazonUrl": "",
+    "lpHref": "/book",
+    "cover": "/assets/book/hajimete-cover.jpg",
+    "codePage": 8,
+    "edition": "1.0",
+    "updatedAt": "2026-10-22",
+    "href": "/book/hajimete",
+    "url": "https://tenzu.jp/book/hajimete"
+  },
+  "plannedStandIns": [],
+  "sources": [
+    {
+      "sku": "fill-lv1-vol1",
+      "file": "web/app/products/problems/published/fill-lv1-vol1.json",
+      "planned": false,
+      "sha256": "d9fedb7437ef494b093747dc95475fce4ff6d01bf41370c56cd528014e7a6f40"
+    },
+    {
+      "sku": "copy-lv1-vol1",
+      "file": "web/app/products/problems/published/copy-lv1-vol1.json",
+      "planned": false,
+      "sha256": "f9da5e595d1d20a53e500dd8a71a7cc8f8e5c0084fe703a10b5bcee705bd1b1a"
+    },
+    {
+      "sku": "fill-lv2-vol1",
+      "file": "web/app/products/problems/published/fill-lv2-vol1.json",
+      "planned": false,
+      "sha256": "d688243fe5a0fbfec71e8f73775f232250807c4120ea4555ee6a06eae10f0e65"
+    },
+    {
+      "sku": "copy-lv2-vol1",
+      "file": "web/app/products/problems/published/copy-lv2-vol1.json",
+      "planned": false,
+      "sha256": "46d27dfb045d962b3526f53850944326f811528ae521297a5d4c42332f8e6a5d"
+    },
+    {
+      "sku": "fill-lv3-vol1",
+      "file": "web/app/products/problems/published/fill-lv3-vol1.json",
+      "planned": false,
+      "sha256": "83e7f6e30601c23231e3d7bf2dec1573d6108596ab4682178ecb3cb47f738d48"
+    },
+    {
+      "sku": "copy-lv3-vol1",
+      "file": "web/app/products/problems/published/copy-lv3-vol1.json",
+      "planned": false,
+      "sha256": "31a0190706c4004f12ba1fd136d599cf6dc32a71b4fc357b77bc2562ea135ede"
+    },
+    {
+      "sku": "fill-lv3-vol2",
+      "file": "web/app/products/problems/published/fill-lv3-vol2.json",
+      "planned": false,
+      "sha256": "3e0cc2de361c8a5de4e44bc04d798f0a510c152a0b9f467df6eb8f8ad3d702d1"
+    },
+    {
+      "sku": "copy-lv3-vol2",
+      "file": "web/app/products/problems/published/copy-lv3-vol2.json",
+      "planned": false,
+      "sha256": "fe617cb2992ed8c8d87f5e42055196f60843e5752bb0fff498c88863a4c7ed38"
+    },
+    {
+      "sku": "fill-lv4-vol1",
+      "file": "web/app/products/problems/published/fill-lv4-vol1.json",
+      "planned": false,
+      "sha256": "7c4ee293516a96df2f0adcf06b0eeebe6193ec9ea67934b029f6c64a0afeff4f"
+    },
+    {
+      "sku": "copy-lv4-vol1",
+      "file": "web/app/products/problems/published/copy-lv4-vol1.json",
+      "planned": false,
+      "sha256": "17b8dce440a15c479e0bfb8603c3dae6eaed265f8455cb59cf15e8dff282e805"
+    },
+    {
+      "sku": "fill-lv4-vol2",
+      "file": "web/app/products/problems/published/fill-lv4-vol2.json",
+      "planned": false,
+      "sha256": "b71c3609b97452947a8e304233ab0f6ca15adfe99f728d373c525ed6d9e3ea82"
+    },
+    {
+      "sku": "copy-lv4-vol2",
+      "file": "web/app/products/problems/published/copy-lv4-vol2.json",
+      "planned": false,
+      "sha256": "14a84387d5bf277599e2177a83076be18a4a59e4a31ee12d9cbe62c8c212678a"
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "sku": "fill-lv1-vol1",
+      "sourceId": "fill-lv1-vol1-m04"
+    },
+    {
+      "number": 2,
+      "sku": "fill-lv1-vol1",
+      "sourceId": "fill-lv1-vol1-m01"
+    },
+    {
+      "number": 3,
+      "sku": "fill-lv1-vol1",
+      "sourceId": "fill-lv1-vol1-m03"
+    },
+    {
+      "number": 4,
+      "sku": "fill-lv1-vol1",
+      "sourceId": "fill-lv1-vol1-m02"
+    },
+    {
+      "number": 5,
+      "sku": "fill-lv1-vol1",
+      "sourceId": "fill-lv1-vol1-s1-01"
+    },
+    {
+      "number": 6,
+      "sku": "fill-lv1-vol1",
+      "sourceId": "fill-lv1-vol1-s2-08"
+    },
+    {
+      "number": 7,
+      "sku": "fill-lv1-vol1",
+      "sourceId": "fill-lv1-vol1-s2-19"
+    },
+    {
+      "number": 8,
+      "sku": "fill-lv1-vol1",
+      "sourceId": "fill-lv1-vol1-m05"
+    },
+    {
+      "number": 9,
+      "sku": "fill-lv1-vol1",
+      "sourceId": "fill-lv1-vol1-s2-17"
+    },
+    {
+      "number": 10,
+      "sku": "fill-lv1-vol1",
+      "sourceId": "fill-lv1-vol1-s2-16"
+    },
+    {
+      "number": 11,
+      "sku": "fill-lv1-vol1",
+      "sourceId": "fill-lv1-vol1-s1-03"
+    },
+    {
+      "number": 12,
+      "sku": "fill-lv1-vol1",
+      "sourceId": "fill-lv1-vol1-s2-11"
+    },
+    {
+      "number": 13,
+      "sku": "copy-lv1-vol1",
+      "sourceId": "copy-lv1-vol1-s1-04"
+    },
+    {
+      "number": 14,
+      "sku": "copy-lv1-vol1",
+      "sourceId": "copy-lv1-vol1-s1-13"
+    },
+    {
+      "number": 15,
+      "sku": "copy-lv1-vol1",
+      "sourceId": "copy-lv1-vol1-s1-19"
+    },
+    {
+      "number": 16,
+      "sku": "copy-lv1-vol1",
+      "sourceId": "copy-lv1-vol1-s1-23"
+    },
+    {
+      "number": 17,
+      "sku": "copy-lv1-vol1",
+      "sourceId": "copy-lv1-vol1-s1-12"
+    },
+    {
+      "number": 18,
+      "sku": "copy-lv1-vol1",
+      "sourceId": "copy-lv1-vol1-s1-10"
+    },
+    {
+      "number": 19,
+      "sku": "copy-lv1-vol1",
+      "sourceId": "copy-lv1-vol1-s1-01"
+    },
+    {
+      "number": 20,
+      "sku": "copy-lv1-vol1",
+      "sourceId": "copy-lv1-vol1-m01"
+    },
+    {
+      "number": 21,
+      "sku": "copy-lv1-vol1",
+      "sourceId": "copy-lv1-vol1-s1-21"
+    },
+    {
+      "number": 22,
+      "sku": "copy-lv1-vol1",
+      "sourceId": "copy-lv1-vol1-s1-26"
+    },
+    {
+      "number": 23,
+      "sku": "copy-lv1-vol1",
+      "sourceId": "copy-lv1-vol1-m02"
+    },
+    {
+      "number": 24,
+      "sku": "copy-lv1-vol1",
+      "sourceId": "copy-lv1-vol1-s1-24"
+    },
+    {
+      "number": 25,
+      "sku": "fill-lv2-vol1",
+      "sourceId": "fill-lv2-vol1-motif-s1-28"
+    },
+    {
+      "number": 26,
+      "sku": "fill-lv2-vol1",
+      "sourceId": "fill-lv2-vol1-motif-s1-32"
+    },
+    {
+      "number": 27,
+      "sku": "fill-lv2-vol1",
+      "sourceId": "fill-lv2-vol1-motif-s1-27"
+    },
+    {
+      "number": 28,
+      "sku": "fill-lv2-vol1",
+      "sourceId": "fill-lv2-vol1-s1-41"
+    },
+    {
+      "number": 29,
+      "sku": "fill-lv2-vol1",
+      "sourceId": "fill-lv2-vol1-motif-s1-29"
+    },
+    {
+      "number": 30,
+      "sku": "fill-lv2-vol1",
+      "sourceId": "fill-lv2-vol1-motif-s1-24"
+    },
+    {
+      "number": 31,
+      "sku": "fill-lv2-vol1",
+      "sourceId": "fill-lv2-vol1-s1-42"
+    },
+    {
+      "number": 32,
+      "sku": "fill-lv2-vol1",
+      "sourceId": "fill-lv2-vol1-motif-s1-37"
+    },
+    {
+      "number": 33,
+      "sku": "fill-lv2-vol1",
+      "sourceId": "fill-lv2-vol1-motif-s1-36"
+    },
+    {
+      "number": 34,
+      "sku": "fill-lv2-vol1",
+      "sourceId": "fill-lv2-vol1-motif-s1-34"
+    },
+    {
+      "number": 35,
+      "sku": "fill-lv2-vol1",
+      "sourceId": "fill-lv2-vol1-motif-s1-35"
+    },
+    {
+      "number": 36,
+      "sku": "fill-lv2-vol1",
+      "sourceId": "fill-lv2-vol1-motif-s1-22"
+    },
+    {
+      "number": 37,
+      "sku": "copy-lv2-vol1",
+      "sourceId": "copy-lv2-vol1-s1-01"
+    },
+    {
+      "number": 38,
+      "sku": "copy-lv2-vol1",
+      "sourceId": "copy-lv2-vol1-s1-04"
+    },
+    {
+      "number": 39,
+      "sku": "copy-lv2-vol1",
+      "sourceId": "copy-lv2-vol1-s1-09"
+    },
+    {
+      "number": 40,
+      "sku": "copy-lv2-vol1",
+      "sourceId": "copy-lv2-vol1-s1-22"
+    },
+    {
+      "number": 41,
+      "sku": "copy-lv2-vol1",
+      "sourceId": "copy-lv2-vol1-s1-08"
+    },
+    {
+      "number": 42,
+      "sku": "copy-lv2-vol1",
+      "sourceId": "copy-lv2-vol1-s1-15"
+    },
+    {
+      "number": 43,
+      "sku": "copy-lv2-vol1",
+      "sourceId": "copy-lv2-vol1-s1-11"
+    },
+    {
+      "number": 44,
+      "sku": "copy-lv2-vol1",
+      "sourceId": "copy-lv2-vol1-s1-23"
+    },
+    {
+      "number": 45,
+      "sku": "copy-lv2-vol1",
+      "sourceId": "copy-lv2-vol1-m02"
+    },
+    {
+      "number": 46,
+      "sku": "copy-lv2-vol1",
+      "sourceId": "copy-lv2-vol1-s1-21"
+    },
+    {
+      "number": 47,
+      "sku": "copy-lv2-vol1",
+      "sourceId": "copy-lv2-vol1-s1-12"
+    },
+    {
+      "number": 48,
+      "sku": "copy-lv2-vol1",
+      "sourceId": "copy-lv2-vol1-s1-25"
+    },
+    {
+      "number": 49,
+      "sku": "fill-lv3-vol1",
+      "sourceId": "fill-lv3-vol1-s1-49"
+    },
+    {
+      "number": 50,
+      "sku": "fill-lv3-vol1",
+      "sourceId": "fill-lv3-vol1-motif-s1-31"
+    },
+    {
+      "number": 51,
+      "sku": "fill-lv3-vol1",
+      "sourceId": "fill-lv3-vol1-motif-s1-32"
+    },
+    {
+      "number": 52,
+      "sku": "fill-lv3-vol1",
+      "sourceId": "fill-lv3-vol1-s1-41"
+    },
+    {
+      "number": 53,
+      "sku": "fill-lv3-vol1",
+      "sourceId": "fill-lv3-vol1-motif-s1-23"
+    },
+    {
+      "number": 54,
+      "sku": "fill-lv3-vol1",
+      "sourceId": "fill-lv3-vol1-motif-s1-24"
+    },
+    {
+      "number": 55,
+      "sku": "fill-lv3-vol1",
+      "sourceId": "fill-lv3-vol1-motif-s1-21"
+    },
+    {
+      "number": 56,
+      "sku": "fill-lv3-vol1",
+      "sourceId": "fill-lv3-vol1-motif-s1-34"
+    },
+    {
+      "number": 57,
+      "sku": "fill-lv3-vol1",
+      "sourceId": "fill-lv3-vol1-motif-s1-35"
+    },
+    {
+      "number": 58,
+      "sku": "fill-lv3-vol1",
+      "sourceId": "fill-lv3-vol1-motif-s1-30"
+    },
+    {
+      "number": 59,
+      "sku": "fill-lv3-vol1",
+      "sourceId": "fill-lv3-vol1-s1-54"
+    },
+    {
+      "number": 60,
+      "sku": "fill-lv3-vol1",
+      "sourceId": "fill-lv3-vol1-motif-s1-38"
+    },
+    {
+      "number": 61,
+      "sku": "copy-lv3-vol1",
+      "sourceId": "copy-lv3-vol1-s1-02"
+    },
+    {
+      "number": 62,
+      "sku": "copy-lv3-vol1",
+      "sourceId": "copy-lv3-vol1-s1-21"
+    },
+    {
+      "number": 63,
+      "sku": "copy-lv3-vol1",
+      "sourceId": "copy-lv3-vol1-motif-s1-47"
+    },
+    {
+      "number": 64,
+      "sku": "copy-lv3-vol1",
+      "sourceId": "copy-lv3-vol1-s1-04"
+    },
+    {
+      "number": 65,
+      "sku": "copy-lv3-vol1",
+      "sourceId": "copy-lv3-vol1-s1-26"
+    },
+    {
+      "number": 66,
+      "sku": "copy-lv3-vol1",
+      "sourceId": "copy-lv3-vol1-s1-28"
+    },
+    {
+      "number": 67,
+      "sku": "copy-lv3-vol1",
+      "sourceId": "copy-lv3-vol1-s1-24"
+    },
+    {
+      "number": 68,
+      "sku": "copy-lv3-vol1",
+      "sourceId": "copy-lv3-vol1-s1-14"
+    },
+    {
+      "number": 69,
+      "sku": "copy-lv3-vol1",
+      "sourceId": "copy-lv3-vol1-s1-30"
+    },
+    {
+      "number": 70,
+      "sku": "copy-lv3-vol1",
+      "sourceId": "copy-lv3-vol1-s1-16"
+    },
+    {
+      "number": 71,
+      "sku": "copy-lv3-vol1",
+      "sourceId": "copy-lv3-vol1-s1-12"
+    },
+    {
+      "number": 72,
+      "sku": "copy-lv3-vol1",
+      "sourceId": "copy-lv3-vol1-s1-10"
+    },
+    {
+      "number": 73,
+      "sku": "fill-lv3-vol2",
+      "sourceId": "fill-lv3-vol2-s3-26"
+    },
+    {
+      "number": 74,
+      "sku": "fill-lv3-vol2",
+      "sourceId": "fill-lv3-vol2-s1-04"
+    },
+    {
+      "number": 75,
+      "sku": "fill-lv3-vol2",
+      "sourceId": "fill-lv3-vol2-s1-05"
+    },
+    {
+      "number": 76,
+      "sku": "fill-lv3-vol2",
+      "sourceId": "fill-lv3-vol2-s2-14"
+    },
+    {
+      "number": 77,
+      "sku": "fill-lv3-vol2",
+      "sourceId": "fill-lv3-vol2-s3-29"
+    },
+    {
+      "number": 78,
+      "sku": "fill-lv3-vol2",
+      "sourceId": "fill-lv3-vol2-s3-27"
+    },
+    {
+      "number": 79,
+      "sku": "fill-lv3-vol2",
+      "sourceId": "fill-lv3-vol2-s1-08"
+    },
+    {
+      "number": 80,
+      "sku": "fill-lv3-vol2",
+      "sourceId": "fill-lv3-vol2-s1-13"
+    },
+    {
+      "number": 81,
+      "sku": "fill-lv3-vol2",
+      "sourceId": "fill-lv3-vol2-s1-09"
+    },
+    {
+      "number": 82,
+      "sku": "fill-lv3-vol2",
+      "sourceId": "fill-lv3-vol2-s1-06"
+    },
+    {
+      "number": 83,
+      "sku": "fill-lv3-vol2",
+      "sourceId": "fill-lv3-vol2-s2-23"
+    },
+    {
+      "number": 84,
+      "sku": "fill-lv3-vol2",
+      "sourceId": "fill-lv3-vol2-s1-02"
+    },
+    {
+      "number": 85,
+      "sku": "copy-lv3-vol2",
+      "sourceId": "copy-lv3-vol2-s1-15"
+    },
+    {
+      "number": 86,
+      "sku": "copy-lv3-vol2",
+      "sourceId": "copy-lv3-vol2-s1-05"
+    },
+    {
+      "number": 87,
+      "sku": "copy-lv3-vol2",
+      "sourceId": "copy-lv3-vol2-s1-07"
+    },
+    {
+      "number": 88,
+      "sku": "copy-lv3-vol2",
+      "sourceId": "copy-lv3-vol2-s1-08"
+    },
+    {
+      "number": 89,
+      "sku": "copy-lv3-vol2",
+      "sourceId": "copy-lv3-vol2-s1-06"
+    },
+    {
+      "number": 90,
+      "sku": "copy-lv3-vol2",
+      "sourceId": "copy-lv3-vol2-m01"
+    },
+    {
+      "number": 91,
+      "sku": "copy-lv3-vol2",
+      "sourceId": "copy-lv3-vol2-m02"
+    },
+    {
+      "number": 92,
+      "sku": "copy-lv3-vol2",
+      "sourceId": "copy-lv3-vol2-s1-26"
+    },
+    {
+      "number": 93,
+      "sku": "copy-lv3-vol2",
+      "sourceId": "copy-lv3-vol2-s1-02"
+    },
+    {
+      "number": 94,
+      "sku": "copy-lv3-vol2",
+      "sourceId": "copy-lv3-vol2-s1-20"
+    },
+    {
+      "number": 95,
+      "sku": "copy-lv3-vol2",
+      "sourceId": "copy-lv3-vol2-s1-25"
+    },
+    {
+      "number": 96,
+      "sku": "copy-lv3-vol2",
+      "sourceId": "copy-lv3-vol2-s1-13"
+    },
+    {
+      "number": 97,
+      "sku": "fill-lv4-vol1",
+      "sourceId": "fill-lv4-vol1-s1-09"
+    },
+    {
+      "number": 98,
+      "sku": "fill-lv4-vol1",
+      "sourceId": "fill-lv4-vol1-s1-02"
+    },
+    {
+      "number": 99,
+      "sku": "fill-lv4-vol1",
+      "sourceId": "fill-lv4-vol1-s1-03"
+    },
+    {
+      "number": 100,
+      "sku": "fill-lv4-vol1",
+      "sourceId": "fill-lv4-vol1-s1-07"
+    },
+    {
+      "number": 101,
+      "sku": "fill-lv4-vol1",
+      "sourceId": "fill-lv4-vol1-s1-15"
+    },
+    {
+      "number": 102,
+      "sku": "fill-lv4-vol1",
+      "sourceId": "fill-lv4-vol1-s3-38"
+    },
+    {
+      "number": 103,
+      "sku": "fill-lv4-vol1",
+      "sourceId": "fill-lv4-vol1-s1-13"
+    },
+    {
+      "number": 104,
+      "sku": "fill-lv4-vol1",
+      "sourceId": "fill-lv4-vol1-s1-08"
+    },
+    {
+      "number": 105,
+      "sku": "fill-lv4-vol1",
+      "sourceId": "fill-lv4-vol1-s1-12"
+    },
+    {
+      "number": 106,
+      "sku": "fill-lv4-vol1",
+      "sourceId": "fill-lv4-vol1-s1-05"
+    },
+    {
+      "number": 107,
+      "sku": "fill-lv4-vol1",
+      "sourceId": "fill-lv4-vol1-s2-18"
+    },
+    {
+      "number": 108,
+      "sku": "fill-lv4-vol1",
+      "sourceId": "fill-lv4-vol1-s1-14"
+    },
+    {
+      "number": 109,
+      "sku": "copy-lv4-vol1",
+      "sourceId": "copy-lv4-vol1-motif-s1-84"
+    },
+    {
+      "number": 110,
+      "sku": "copy-lv4-vol1",
+      "sourceId": "copy-lv4-vol1-s1-22"
+    },
+    {
+      "number": 111,
+      "sku": "copy-lv4-vol1",
+      "sourceId": "copy-lv4-vol1-s1-41"
+    },
+    {
+      "number": 112,
+      "sku": "copy-lv4-vol1",
+      "sourceId": "copy-lv4-vol1-s1-33"
+    },
+    {
+      "number": 113,
+      "sku": "copy-lv4-vol1",
+      "sourceId": "copy-lv4-vol1-s1-28"
+    },
+    {
+      "number": 114,
+      "sku": "copy-lv4-vol1",
+      "sourceId": "copy-lv4-vol1-s1-23"
+    },
+    {
+      "number": 115,
+      "sku": "copy-lv4-vol1",
+      "sourceId": "copy-lv4-vol1-motif-s1-77"
+    },
+    {
+      "number": 116,
+      "sku": "copy-lv4-vol1",
+      "sourceId": "copy-lv4-vol1-s1-26"
+    },
+    {
+      "number": 117,
+      "sku": "copy-lv4-vol1",
+      "sourceId": "copy-lv4-vol1-s1-63"
+    },
+    {
+      "number": 118,
+      "sku": "copy-lv4-vol1",
+      "sourceId": "copy-lv4-vol1-s1-36"
+    },
+    {
+      "number": 119,
+      "sku": "copy-lv4-vol1",
+      "sourceId": "copy-lv4-vol1-s1-66"
+    },
+    {
+      "number": 120,
+      "sku": "copy-lv4-vol1",
+      "sourceId": "copy-lv4-vol1-s1-37"
+    },
+    {
+      "number": 121,
+      "sku": "fill-lv4-vol2",
+      "sourceId": "fill-lv4-vol2-motif-s1-30"
+    },
+    {
+      "number": 122,
+      "sku": "fill-lv4-vol2",
+      "sourceId": "fill-lv4-vol2-motif-s1-21"
+    },
+    {
+      "number": 123,
+      "sku": "fill-lv4-vol2",
+      "sourceId": "fill-lv4-vol2-motif-s1-37"
+    },
+    {
+      "number": 124,
+      "sku": "fill-lv4-vol2",
+      "sourceId": "fill-lv4-vol2-motif-s1-24"
+    },
+    {
+      "number": 125,
+      "sku": "fill-lv4-vol2",
+      "sourceId": "fill-lv4-vol2-s1-38"
+    },
+    {
+      "number": 126,
+      "sku": "fill-lv4-vol2",
+      "sourceId": "fill-lv4-vol2-motif-s1-29"
+    },
+    {
+      "number": 127,
+      "sku": "fill-lv4-vol2",
+      "sourceId": "fill-lv4-vol2-motif-s1-28"
+    },
+    {
+      "number": 128,
+      "sku": "fill-lv4-vol2",
+      "sourceId": "fill-lv4-vol2-motif-s1-34"
+    },
+    {
+      "number": 129,
+      "sku": "fill-lv4-vol2",
+      "sourceId": "fill-lv4-vol2-s1-43"
+    },
+    {
+      "number": 130,
+      "sku": "fill-lv4-vol2",
+      "sourceId": "fill-lv4-vol2-motif-s1-31"
+    },
+    {
+      "number": 131,
+      "sku": "fill-lv4-vol2",
+      "sourceId": "fill-lv4-vol2-s1-49"
+    },
+    {
+      "number": 132,
+      "sku": "fill-lv4-vol2",
+      "sourceId": "fill-lv4-vol2-s1-50"
+    },
+    {
+      "number": 133,
+      "sku": "copy-lv4-vol2",
+      "sourceId": "copy-lv4-vol2-s1-02"
+    },
+    {
+      "number": 134,
+      "sku": "copy-lv4-vol2",
+      "sourceId": "copy-lv4-vol2-m11"
+    },
+    {
+      "number": 135,
+      "sku": "copy-lv4-vol2",
+      "sourceId": "copy-lv4-vol2-s1-24"
+    },
+    {
+      "number": 136,
+      "sku": "copy-lv4-vol2",
+      "sourceId": "copy-lv4-vol2-s1-18"
+    },
+    {
+      "number": 137,
+      "sku": "copy-lv4-vol2",
+      "sourceId": "copy-lv4-vol2-s1-20"
+    },
+    {
+      "number": 138,
+      "sku": "copy-lv4-vol2",
+      "sourceId": "copy-lv4-vol2-m10"
+    },
+    {
+      "number": 139,
+      "sku": "copy-lv4-vol2",
+      "sourceId": "copy-lv4-vol2-m21"
+    },
+    {
+      "number": 140,
+      "sku": "copy-lv4-vol2",
+      "sourceId": "copy-lv4-vol2-s1-22"
+    },
+    {
+      "number": 141,
+      "sku": "copy-lv4-vol2",
+      "sourceId": "copy-lv4-vol2-m08"
+    },
+    {
+      "number": 142,
+      "sku": "copy-lv4-vol2",
+      "sourceId": "copy-lv4-vol2-m19"
+    },
+    {
+      "number": 143,
+      "sku": "copy-lv4-vol2",
+      "sourceId": "copy-lv4-vol2-s1-16"
+    },
+    {
+      "number": 144,
+      "sku": "copy-lv4-vol2",
+      "sourceId": "copy-lv4-vol2-s1-28"
+    }
+  ],
+  "files": {
+    "all": {
+      "filename": "tenzu-hajimete-144-a4.pdf",
+      "sha256": "8100368004d8f7ace6ebf742f5b1de416dc29c4e4d19736d3736ea0c1f96093b",
+      "bytes": 455546,
+      "pages": 48,
+      "numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144
+      ],
+      "pageMap": [
+        {
+          "page": 1,
+          "questions": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "page": 2,
+          "questions": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "page": 3,
+          "questions": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "page": 4,
+          "questions": [
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "page": 5,
+          "questions": [
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "page": 6,
+          "questions": [
+            16,
+            17,
+            18
+          ]
+        },
+        {
+          "page": 7,
+          "questions": [
+            19,
+            20,
+            21
+          ]
+        },
+        {
+          "page": 8,
+          "questions": [
+            22,
+            23,
+            24
+          ]
+        },
+        {
+          "page": 9,
+          "questions": [
+            25,
+            26,
+            27
+          ]
+        },
+        {
+          "page": 10,
+          "questions": [
+            28,
+            29,
+            30
+          ]
+        },
+        {
+          "page": 11,
+          "questions": [
+            31,
+            32,
+            33
+          ]
+        },
+        {
+          "page": 12,
+          "questions": [
+            34,
+            35,
+            36
+          ]
+        },
+        {
+          "page": 13,
+          "questions": [
+            37,
+            38,
+            39
+          ]
+        },
+        {
+          "page": 14,
+          "questions": [
+            40,
+            41,
+            42
+          ]
+        },
+        {
+          "page": 15,
+          "questions": [
+            43,
+            44,
+            45
+          ]
+        },
+        {
+          "page": 16,
+          "questions": [
+            46,
+            47,
+            48
+          ]
+        },
+        {
+          "page": 17,
+          "questions": [
+            49,
+            50,
+            51
+          ]
+        },
+        {
+          "page": 18,
+          "questions": [
+            52,
+            53,
+            54
+          ]
+        },
+        {
+          "page": 19,
+          "questions": [
+            55,
+            56,
+            57
+          ]
+        },
+        {
+          "page": 20,
+          "questions": [
+            58,
+            59,
+            60
+          ]
+        },
+        {
+          "page": 21,
+          "questions": [
+            61,
+            62,
+            63
+          ]
+        },
+        {
+          "page": 22,
+          "questions": [
+            64,
+            65,
+            66
+          ]
+        },
+        {
+          "page": 23,
+          "questions": [
+            67,
+            68,
+            69
+          ]
+        },
+        {
+          "page": 24,
+          "questions": [
+            70,
+            71,
+            72
+          ]
+        },
+        {
+          "page": 25,
+          "questions": [
+            73,
+            74,
+            75
+          ]
+        },
+        {
+          "page": 26,
+          "questions": [
+            76,
+            77,
+            78
+          ]
+        },
+        {
+          "page": 27,
+          "questions": [
+            79,
+            80,
+            81
+          ]
+        },
+        {
+          "page": 28,
+          "questions": [
+            82,
+            83,
+            84
+          ]
+        },
+        {
+          "page": 29,
+          "questions": [
+            85,
+            86,
+            87
+          ]
+        },
+        {
+          "page": 30,
+          "questions": [
+            88,
+            89,
+            90
+          ]
+        },
+        {
+          "page": 31,
+          "questions": [
+            91,
+            92,
+            93
+          ]
+        },
+        {
+          "page": 32,
+          "questions": [
+            94,
+            95,
+            96
+          ]
+        },
+        {
+          "page": 33,
+          "questions": [
+            97,
+            98,
+            99
+          ]
+        },
+        {
+          "page": 34,
+          "questions": [
+            100,
+            101,
+            102
+          ]
+        },
+        {
+          "page": 35,
+          "questions": [
+            103,
+            104,
+            105
+          ]
+        },
+        {
+          "page": 36,
+          "questions": [
+            106,
+            107,
+            108
+          ]
+        },
+        {
+          "page": 37,
+          "questions": [
+            109,
+            110,
+            111
+          ]
+        },
+        {
+          "page": 38,
+          "questions": [
+            112,
+            113,
+            114
+          ]
+        },
+        {
+          "page": 39,
+          "questions": [
+            115,
+            116,
+            117
+          ]
+        },
+        {
+          "page": 40,
+          "questions": [
+            118,
+            119,
+            120
+          ]
+        },
+        {
+          "page": 41,
+          "questions": [
+            121,
+            122,
+            123
+          ]
+        },
+        {
+          "page": 42,
+          "questions": [
+            124,
+            125,
+            126
+          ]
+        },
+        {
+          "page": 43,
+          "questions": [
+            127,
+            128,
+            129
+          ]
+        },
+        {
+          "page": 44,
+          "questions": [
+            130,
+            131,
+            132
+          ]
+        },
+        {
+          "page": 45,
+          "questions": [
+            133,
+            134,
+            135
+          ]
+        },
+        {
+          "page": 46,
+          "questions": [
+            136,
+            137,
+            138
+          ]
+        },
+        {
+          "page": 47,
+          "questions": [
+            139,
+            140,
+            141
+          ]
+        },
+        {
+          "page": 48,
+          "questions": [
+            142,
+            143,
+            144
+          ]
+        }
+      ]
+    },
+    "fill": {
+      "filename": "tenzu-hajimete-tasu-a4.pdf",
+      "sha256": "44baaec2f38471bab5190853c52e1297f672bec56766eb097c3342d9da277450",
+      "bytes": 289944,
+      "pages": 24,
+      "numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132
+      ],
+      "pageMap": [
+        {
+          "page": 1,
+          "questions": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "page": 2,
+          "questions": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "page": 3,
+          "questions": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "page": 4,
+          "questions": [
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "page": 5,
+          "questions": [
+            25,
+            26,
+            27
+          ]
+        },
+        {
+          "page": 6,
+          "questions": [
+            28,
+            29,
+            30
+          ]
+        },
+        {
+          "page": 7,
+          "questions": [
+            31,
+            32,
+            33
+          ]
+        },
+        {
+          "page": 8,
+          "questions": [
+            34,
+            35,
+            36
+          ]
+        },
+        {
+          "page": 9,
+          "questions": [
+            49,
+            50,
+            51
+          ]
+        },
+        {
+          "page": 10,
+          "questions": [
+            52,
+            53,
+            54
+          ]
+        },
+        {
+          "page": 11,
+          "questions": [
+            55,
+            56,
+            57
+          ]
+        },
+        {
+          "page": 12,
+          "questions": [
+            58,
+            59,
+            60
+          ]
+        },
+        {
+          "page": 13,
+          "questions": [
+            73,
+            74,
+            75
+          ]
+        },
+        {
+          "page": 14,
+          "questions": [
+            76,
+            77,
+            78
+          ]
+        },
+        {
+          "page": 15,
+          "questions": [
+            79,
+            80,
+            81
+          ]
+        },
+        {
+          "page": 16,
+          "questions": [
+            82,
+            83,
+            84
+          ]
+        },
+        {
+          "page": 17,
+          "questions": [
+            97,
+            98,
+            99
+          ]
+        },
+        {
+          "page": 18,
+          "questions": [
+            100,
+            101,
+            102
+          ]
+        },
+        {
+          "page": 19,
+          "questions": [
+            103,
+            104,
+            105
+          ]
+        },
+        {
+          "page": 20,
+          "questions": [
+            106,
+            107,
+            108
+          ]
+        },
+        {
+          "page": 21,
+          "questions": [
+            121,
+            122,
+            123
+          ]
+        },
+        {
+          "page": 22,
+          "questions": [
+            124,
+            125,
+            126
+          ]
+        },
+        {
+          "page": 23,
+          "questions": [
+            127,
+            128,
+            129
+          ]
+        },
+        {
+          "page": 24,
+          "questions": [
+            130,
+            131,
+            132
+          ]
+        }
+      ]
+    },
+    "copy": {
+      "filename": "tenzu-hajimete-utsusu-a4.pdf",
+      "sha256": "d0f8504f620da3455969571d557c9f531be2e491a52e769df162a93bcaf256e5",
+      "bytes": 283470,
+      "pages": 24,
+      "numbers": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144
+      ],
+      "pageMap": [
+        {
+          "page": 1,
+          "questions": [
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "page": 2,
+          "questions": [
+            16,
+            17,
+            18
+          ]
+        },
+        {
+          "page": 3,
+          "questions": [
+            19,
+            20,
+            21
+          ]
+        },
+        {
+          "page": 4,
+          "questions": [
+            22,
+            23,
+            24
+          ]
+        },
+        {
+          "page": 5,
+          "questions": [
+            37,
+            38,
+            39
+          ]
+        },
+        {
+          "page": 6,
+          "questions": [
+            40,
+            41,
+            42
+          ]
+        },
+        {
+          "page": 7,
+          "questions": [
+            43,
+            44,
+            45
+          ]
+        },
+        {
+          "page": 8,
+          "questions": [
+            46,
+            47,
+            48
+          ]
+        },
+        {
+          "page": 9,
+          "questions": [
+            61,
+            62,
+            63
+          ]
+        },
+        {
+          "page": 10,
+          "questions": [
+            64,
+            65,
+            66
+          ]
+        },
+        {
+          "page": 11,
+          "questions": [
+            67,
+            68,
+            69
+          ]
+        },
+        {
+          "page": 12,
+          "questions": [
+            70,
+            71,
+            72
+          ]
+        },
+        {
+          "page": 13,
+          "questions": [
+            85,
+            86,
+            87
+          ]
+        },
+        {
+          "page": 14,
+          "questions": [
+            88,
+            89,
+            90
+          ]
+        },
+        {
+          "page": 15,
+          "questions": [
+            91,
+            92,
+            93
+          ]
+        },
+        {
+          "page": 16,
+          "questions": [
+            94,
+            95,
+            96
+          ]
+        },
+        {
+          "page": 17,
+          "questions": [
+            109,
+            110,
+            111
+          ]
+        },
+        {
+          "page": 18,
+          "questions": [
+            112,
+            113,
+            114
+          ]
+        },
+        {
+          "page": 19,
+          "questions": [
+            115,
+            116,
+            117
+          ]
+        },
+        {
+          "page": 20,
+          "questions": [
+            118,
+            119,
+            120
+          ]
+        },
+        {
+          "page": 21,
+          "questions": [
+            133,
+            134,
+            135
+          ]
+        },
+        {
+          "page": 22,
+          "questions": [
+            136,
+            137,
+            138
+          ]
+        },
+        {
+          "page": 23,
+          "questions": [
+            139,
+            140,
+            141
+          ]
+        },
+        {
+          "page": 24,
+          "questions": [
+            142,
+            143,
+            144
+          ]
+        }
+      ]
+    }
+  }
+}
