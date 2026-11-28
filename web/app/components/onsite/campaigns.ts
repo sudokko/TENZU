@@ -57,7 +57,7 @@ export const SEED_CAMPAIGNS: Campaign[] = [
     message: "模写メーカーは登録なしで使えます（4×4 まで）。",
     cta: { label: "模写メーカーを開く", href: "/maker" },
     image: {
-      src: "/assets/onsite/free-maker-v1.webp",
+      src: "/assets/onsite/free-maker-boat.webp",
       alt: "4×4 の点をつないで描いた船の図形",
     },
     layout: { mobile: "floating", desktop: "corner", imageVariant: "side" },
@@ -76,8 +76,8 @@ export const SEED_CAMPAIGNS: Campaign[] = [
     message: "今の様子から選ぶ目安を、短いガイドにまとめています。",
     cta: { label: "レベル選びガイドを見る", href: "/level-guide" },
     image: {
-      src: "/assets/articles/how-to-choose-and-use/01-choose-by-fit.webp",
-      alt: "親子で点描写プリントを選んでいる様子",
+      src: "/assets/onsite/guide-nudge-diagram.webp",
+      alt: "4×4 の点の盤面に引いた階段状の線と、はじめの点の印",
     },
     layout: { mobile: "floating", desktop: "corner", imageVariant: "side" },
     conditions: { minProductViews: 2 },
@@ -102,7 +102,7 @@ export const SEED_CAMPAIGNS: Campaign[] = [
     message:
       "登録なしで、4×4 まではそのまま PDF にして印刷できます。5×5〜8×8 は ¥980 の買い切りで解放できます。",
     image: {
-      src: "/assets/onsite/free-maker-v1.webp",
+      src: "/assets/onsite/free-maker-boat.webp",
       alt: "4×4 の点をつないで描いた船の図形",
     },
     layout: { mobile: "bottom", desktop: "corner", imageVariant: "side" },
@@ -120,8 +120,8 @@ export const SEED_CAMPAIGNS: Campaign[] = [
     headline: "練習は紙で",
     message: "作った問題は PDF にして、そのまま印刷できます。",
     image: {
-      src: "/assets/articles/how-to-choose-and-use/02-screen-to-paper.webp",
-      alt: "画面で作った問題を紙で練習する流れ",
+      src: "/assets/onsite/maker-hint-diagram.webp",
+      alt: "画面で作った三角形の問題を紙に印刷して、鉛筆で写す流れの図",
     },
     layout: {
       mobile: "inline",
@@ -144,8 +144,8 @@ export const SEED_CAMPAIGNS: Campaign[] = [
     message: "続きは、いつでもカートから確認できます。",
     cta: { label: "カートを見る", href: "/cart" },
     image: {
-      src: "/assets/articles/point-drawing-complete-guide/01-choosing-materials.webp",
-      alt: "親子で点描写プリントを見比べている様子",
+      src: "/assets/onsite/cart-keep-diagram.webp",
+      alt: "重ねたプリントのいちばん上に、点を結んで描いた家の形",
     },
     layout: { mobile: "bottom", desktop: "corner", imageVariant: "side" },
     frequency: { maxImpressions: 2, cooldownDays: 7, stopOnClick: true },
@@ -162,8 +162,8 @@ export const SEED_CAMPAIGNS: Campaign[] = [
     message: "形と位置の練習を、はじめやすい順に選べます。",
     cta: { label: "春の特集を見る", href: "/spring" },
     image: {
-      src: "/assets/articles/point-drawing-guide/01-from-classroom-to-home.webp",
-      alt: "家庭で点描写プリントに取り組む様子",
+      src: "/assets/onsite/spring-lp-2027-diagram.webp",
+      alt: "点の盤面の問題 4 枚を、線の少ない順に番号を付けて並べた図",
     },
     layout: { mobile: "floating", desktop: "corner", imageVariant: "side" },
     conditions: { minScrollPct: 40 },

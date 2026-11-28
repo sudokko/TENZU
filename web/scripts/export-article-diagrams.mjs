@@ -175,10 +175,10 @@ const cx3 = (i) => X3[i] + W3 / 2;
 const cx2 = (i) => X2[i] + W2 / 2;
 const titleY = CY + 108;
 
-function frame(inner) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ja" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+function frame(inner, w = W, h = H) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ja" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
   <defs><pattern id="bgdot" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.6" fill="#dadada"/></pattern></defs>
-  <rect width="${W}" height="${H}" fill="#fff"/><rect width="${W}" height="${H}" fill="url(#bgdot)"/>
+  <rect width="${w}" height="${h}" fill="#fff"/><rect width="${w}" height="${h}" fill="url(#bgdot)"/>
   ${inner}</svg>`;
 }
 const cards3 = () => [0, 1, 2].map((i) => card(X3[i], CY, W3, CH)).join("");
@@ -780,12 +780,57 @@ const FIGS = {
   },
 };
 
+/* ---------- オンサイトメッセージのサムネイル（410×512・表示は 84〜102px 幅） ----------
+   文字は入れない（縮小で読めない）。点・線を太くし、1 枚に 1 つの形だけ置く。
+   書き出し先は public/assets/onsite/ */
+const OW = 410;
+const OH = 512;
+const tb = (x, y, cols, rows, s, o = {}) => board(x, y, cols, rows, s, { r: 9, lw: 11, ...o });
+const smallBadge = (cx, cy, n) => circle(cx, cy, 20, { fill: TEAL }) + T(cx, cy + 9, n, { size: 26, w: 700, fill: "#fff" });
+const ONSITE = {
+  // はじめる位置に迷ったら（レベル選びガイド）: 階段の線と、はじめの点
+  "guide-nudge-diagram": () =>
+    card(8, 58, 394, 396, { rx: 12 }) +
+    board(61, 112, 4, 4, 96, {
+      r: 13,
+      lw: 14,
+      lines: [[0, 3, 1, 3], [1, 3, 1, 2], [1, 2, 2, 2], [2, 2, 2, 1], [2, 1, 3, 1], [3, 1, 3, 0]],
+    }) +
+    circle(61, 400, 30, { c: TEAL, w: 9 }),
+  // 練習は紙で: 画面の問題 → 紙に印刷して鉛筆で
+  "maker-hint-diagram": () =>
+    rect(70, 34, 270, 190, { rx: 14, stroke: INK, sw: 8 }) +
+    seg(205, 224, 205, 248, { w: 8 }) + seg(160, 250, 250, 250, { w: 8 }) +
+    tb(155, 79, 3, 3, 50, { r: 7, lw: 8, lines: [[0, 0, 0, 2], [0, 2, 2, 2], [0, 0, 2, 2]] }) +
+    arrow(205, 268, 205, 316, { w: 8, head: 22 }) +
+    sheet(95, 330, 220, 160) +
+    tb(155, 360, 3, 3, 50, { r: 8, lw: 10, lines: [[0, 0, 0, 2], [0, 2, 2, 2], [0, 0, 2, 2]] }) +
+    pencil(338, 412, 135, 150),
+  // カートに入っている巻: 重ねた紙のいちばん上に問題
+  "cart-keep-diagram": () =>
+    sheet(130, 80, 240, 300) + sheet(100, 110, 240, 300) + sheet(70, 140, 240, 300) +
+    tb(120, 220, 3, 3, 70, { r: 10, lw: 12, lines: [[0, 1, 1, 0], [1, 0, 2, 1], [0, 1, 0, 2], [2, 1, 2, 2], [0, 2, 2, 2]] }),
+  // 春の 7 枚: はじめやすい順に並んだ紙
+  "spring-lp-2027-diagram": () =>
+    [
+      [30, 40, [[0, 0, 0, 2], [0, 2, 2, 2]]],
+      [215, 40, [[0, 2, 1, 0], [1, 0, 2, 2], [0, 2, 2, 2]]],
+      [30, 272, [[0, 1, 1, 0], [1, 0, 2, 1], [0, 1, 0, 2], [2, 1, 2, 2], [0, 2, 2, 2]]],
+      [215, 272, [[1, 0, 2, 1], [2, 1, 1, 2], [1, 2, 0, 1], [0, 1, 1, 0], [1, 0, 1, 2], [0, 1, 2, 1]]],
+    ]
+      .map(([x, y, lines], i) => sheet(x, y, 165, 200) + tb(x + 33, y + 52, 3, 3, 50, { r: 8, lw: 9, lines }) + smallBadge(x + 6, y + 6, i + 1))
+      .join(""),
+};
+
 const filters = process.argv.slice(2);
-const names = Object.keys(FIGS).filter((n) => !filters.length || filters.some((f) => n.includes(f)));
-for (const name of names) {
-  const out = path.join(WEB, "public", "assets", "articles", `${name}.webp`);
+const pick = (o) => Object.keys(o).filter((n) => !filters.length || filters.some((f) => n.includes(f)));
+const jobs = [
+  ...pick(FIGS).map((n) => [n, path.join(WEB, "public", "assets", "articles", `${n}.webp`), frame(FIGS[n]())]),
+  ...pick(ONSITE).map((n) => [n, path.join(WEB, "public", "assets", "onsite", `${n}.webp`), frame(ONSITE[n](), OW, OH)]),
+];
+for (const [name, out, svg] of jobs) {
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  await sharp(Buffer.from(frame(FIGS[name]()))).webp({ quality: 88 }).toFile(out);
+  await sharp(Buffer.from(svg)).webp({ quality: 88 }).toFile(out);
   const kb = Math.round(fs.statSync(out).size / 1024);
   console.log(`${name}.webp  ${kb}KB`);
 }
