@@ -34,7 +34,7 @@
 
 - 試作スクリプトは [web/scripts/proto-solid-poly.ts](../../../web/scripts/proto-solid-poly.ts)。本番の生成器（`gen/solid.ts`）・atelier・商品データには未接続
 - `vol1-*.png`・`sheet-*.png`・`preview.png` は、不採用になった「箱をくっつける＋隠れ辺を足す」版の残り。応用の紙面（例題 → 自分で足す → こたえ）の見本としてだけ使える
-- 10 巻の試作は `0f9ad0d` でコミット済み。12-08 の検品の直し（7 巻の作り直しと検査）は未コミット
+- 10 巻の試作は `0f9ad0d` でコミット済み。12-08 の検品の直し（7 巻の作り直しと検査）と 12-09 の発展 Vol.1 の作り直しは `6b20df5`（ブランチ `claude/competent-edison-2c28f3`・main へは未反映）
 
 ### 基礎 Vol.3 で持ち越した論点
 
