@@ -65,9 +65,14 @@ export function solidGridFor(
 export function solidPaneSvgString(
   x: number, y: number, paneW: number, paneH: number,
   cols: number, rows: number, edges: SEdge[], showLines: boolean, dotScale: number,
-  showDots: boolean = true, frame: boolean = false,
+  showDots: boolean = true, frame: boolean = false, fixedStep?: number,
 ): string {
-  const { step, gw, gh, ox, oy, point: P } = gridGeometry(x, y, paneW, paneH, cols, rows);
+  const geo = gridGeometry(x, y, paneW, paneH, cols, rows);
+  // fixedStep: 巻の中で点の間隔をそろえるとき（いちばん大きい盤面の間隔で、小さい盤面もペインの中央に置く）
+  const step = fixedStep ?? geo.step;
+  const gw = step * (cols - 1), gh = step * (rows - 1);
+  const ox = x + (paneW - gw) / 2, oy = y + (paneH - gh) / 2;
+  const P = (c: number, r: number) => ({ x: ox + c * step, y: oy + r * step });
   const paneMin = Math.min(paneW, paneH);
   const dotR = dotRadius(paneMin, dotScale);
   const lineW = edgeWidth(paneMin);
@@ -97,7 +102,42 @@ export function solidPaneSvgString(
   return s;
 }
 
-export type SolidPageProblem = { cols: number; rows: number; edges: SEdge[] };
+/* no・mode・note は発展（見えない辺をかきたす巻）だけが使う。mode 未設定＝お手本を点線ごと写す。
+   example＝例題（点線ごと写す）／add＝お手本は見える辺だけ・写した図に見えない辺を点線でかきたす */
+export type SolidPageProblem = {
+  cols: number; rows: number; edges: SEdge[];
+  no?: number; mode?: "example" | "add"; note?: string;
+};
+export type SolidUnit = { cols: number; rows: number };
+
+/* 巻の中で点の間隔をそろえるための基準の盤面（巻でいちばん広い横・縦）。 */
+export function solidUnitOf(problems: { cols: number; rows: number }[]): SolidUnit | undefined {
+  if (!problems.length) return undefined;
+  return { cols: Math.max(...problems.map((p) => p.cols)), rows: Math.max(...problems.map((p) => p.rows)) };
+}
+
+const JP_FONT = "'Hiragino Sans','Yu Gothic','Meiryo',sans-serif";
+const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// 文字の幅（em）の見積もり。全角 1・半角 0.55。セルに収まる大きさを決めるのに使う。
+const emWidth = (t: string) => [...t].reduce((w, c) => w + (c.charCodeAt(0) < 0x2000 ? 0.55 : 1), 0);
+function fitText(x: number, y: number, t: string, size: number, maxW: number, fill: string, bold = false): string {
+  const fs = Math.min(size, maxW / Math.max(1, emWidth(t)));
+  return `<text x="${x}" y="${y}" font-family="${JP_FONT}" font-size="${fs.toFixed(2)}"${bold ? ' font-weight="bold"' : ""} fill="${fill}">${esc(t)}</text>`;
+}
+
+/* 発展の問題の上に置く 2 行（問題番号と指示・形の名前と手がかり）。 */
+export function solidCaption(p: SolidPageProblem): [string, string] | null {
+  if (!p.mode) return null;
+  const hidden = p.edges.filter((e) => e.style === "dashed").length;
+  const no = p.no ? `もんだい ${p.no}` : "もんだい";
+  if (p.mode === "example") {
+    return [`${no}（れいだい）　点線も いっしょに うつそう。点線は、うしろに かくれて 見えない 辺。`,
+      `${p.note ? `${p.note}。` : ""}見えない ところに でこぼこは ない、と かんがえます。`];
+  }
+  return [`${no}　うつして、見えない 辺を 点線で かきたそう。（${hidden}本）`, p.note ?? ""];
+}
+const CAP_FS = 3.4, NOTE_FS = 2.9;
+const CAPTION_H = CAP_FS * 1.35 + NOTE_FS * 1.35 + 1.2;
 
 export function buildSolidPageSvg(opts: {
   paper: typeof PAPER[PaperKey];
@@ -111,6 +151,7 @@ export function buildSolidPageSvg(opts: {
   dotScale: number;
   logo: LogoInfo | null;
   noDots?: boolean; // true=背景の点をとる（かくマス側に薄い矩形枠を添える）
+  unit?: SolidUnit; // 巻の基準の盤面。渡すと巻の全ページで点の間隔とペインの大きさがそろう
 }): string {
   const { paper, problems, pageNo, pageCount, marginMm, problemsPerPage, pairLayout, nameField, dotScale, logo } = opts;
   const showDots = !opts.noDots;
@@ -118,53 +159,112 @@ export function buildSolidPageSvg(opts: {
   const footerH = 12;
   const nameH = nameField ? NAME_BAND_MM : 0;
   // セル割りは、このページで最も横長な図形のアスペクトに合わせる（幅広図形も収まるよう）。
-  const pageAr = problems.reduce((m, p) => Math.max(m, gridAspect(p.cols, p.rows)), 0.1);
+  const pageAr = opts.unit ? gridAspect(opts.unit.cols, opts.unit.rows)
+    : problems.reduce((m, p) => Math.max(m, gridAspect(p.cols, p.rows)), 0.1);
+  const capH = problems.some((p) => p.mode) ? CAPTION_H : 0;
   const { cols: gcols, rows: grows } = solidGridFor(problemsPerPage, pairLayout, W, H - footerH - nameH, marginMm, pageAr);
   const cellW = (W - marginMm * 2) / gcols;
   const cellH = (H - marginMm * 2 - footerH - nameH) / grows;
-  const jpFont = "'Hiragino Sans','Yu Gothic','Meiryo',sans-serif";
 
   let body = "";
   if (nameField) body += nameBandSvgString(W, marginMm);
   problems.forEach((p, idx) => {
-    const ar = gridAspect(p.cols, p.rows);
+    const u = opts.unit ?? p;
+    const ar = gridAspect(u.cols, u.rows);
     const pad = Math.min(cellW, cellH) * CELL_PAD;
-    const ph = solidPaneH(cellW - pad * 2, cellH - pad * 2, pairLayout, ar);
+    const ph = solidPaneH(cellW - pad * 2, cellH - pad * 2 - capH, pairLayout, ar);
     const pw = ph * ar;
+    const step = opts.unit ? gridGeometry(0, 0, pw, ph, u.cols, u.rows).step : undefined;
+    const model = p.mode === "add" ? p.edges.filter((e) => e.style === "solid") : p.edges;
     const gap = ph * KGAP;
     const aSize = gap * 0.9;
     const hd = aSize * 0.3;
     const col = idx % gcols;
     const row = Math.floor(idx / gcols);
     const cx = marginMm + col * cellW;
-    const cy = marginMm + nameH + row * cellH;
+    const cy0 = marginMm + nameH + row * cellH;
+    const cap = solidCaption(p);
+    if (cap) {
+      const tx = marginMm + col * cellW + pad, tw = cellW - pad * 2;
+      body += fitText(tx, cy0 + pad + CAP_FS, cap[0], CAP_FS, tw, "#222222", true);
+      if (cap[1]) body += fitText(tx, cy0 + pad + CAP_FS * 1.35 + NOTE_FS, cap[1], NOTE_FS, tw, "#666666");
+    }
+    const cy = cy0 + capH;
     if (pairLayout === "horizontal") {
       const pairW = pw * 2 + gap;
       const sx = cx + (cellW - pairW) / 2;
-      const sy = cy + (cellH - ph) / 2;
-      body += solidPaneSvgString(sx, sy, pw, ph, p.cols, p.rows, p.edges, true, dotScale, showDots);
-      body += solidPaneSvgString(sx + pw + gap, sy, pw, ph, p.cols, p.rows, [], false, dotScale, showDots, opts.noDots);
+      const sy = cy + (cellH - capH - ph) / 2;
+      body += solidPaneSvgString(sx, sy, pw, ph, p.cols, p.rows, model, true, dotScale, showDots, false, step);
+      body += solidPaneSvgString(sx + pw + gap, sy, pw, ph, p.cols, p.rows, [], false, dotScale, showDots, opts.noDots, step);
       body += `<path d="M0 0 L${aSize} 0 M${aSize - hd} ${-hd} L${aSize} 0 L${aSize - hd} ${hd}" transform="translate(${sx + pw + (gap - aSize) / 2},${sy + ph / 2})" fill="none" stroke="${PRINT_INK}" stroke-width="${Math.max(0.35, aSize * 0.04)}" stroke-linejoin="round" stroke-linecap="round"/>`;
     } else {
       const pairH = ph * 2 + gap;
       const sx = cx + (cellW - pw) / 2;
-      const sy = cy + (cellH - pairH) / 2;
-      body += solidPaneSvgString(sx, sy, pw, ph, p.cols, p.rows, p.edges, true, dotScale, showDots);
-      body += solidPaneSvgString(sx, sy + ph + gap, pw, ph, p.cols, p.rows, [], false, dotScale, showDots, opts.noDots);
+      const sy = cy + (cellH - capH - pairH) / 2;
+      body += solidPaneSvgString(sx, sy, pw, ph, p.cols, p.rows, model, true, dotScale, showDots, false, step);
+      body += solidPaneSvgString(sx, sy + ph + gap, pw, ph, p.cols, p.rows, [], false, dotScale, showDots, opts.noDots, step);
       body += `<path d="M0 0 L0 ${aSize} M${-hd} ${aSize - hd} L0 ${aSize} L${hd} ${aSize - hd}" transform="translate(${sx + pw / 2},${sy + ph + (gap - aSize) / 2})" fill="none" stroke="${PRINT_INK}" stroke-width="${Math.max(0.35, aSize * 0.04)}" stroke-linejoin="round" stroke-linecap="round"/>`;
     }
   });
 
-  // フッター: ロゴ（左）＋ ページ番号（右）
+  return pageSvgDoc(W, H, body + footerSvg(W, H, marginMm, logo, pageNo, pageCount));
+}
+
+// フッター: ロゴ（左）＋ ページ番号（右）
+function footerSvg(W: number, H: number, marginMm: number, logo: LogoInfo | null, pageNo: number, pageCount: number): string {
   const fy = H - marginMm - 6.5;
   let footer = "";
   if (logo) {
     const lw = 6.5 * (logo.w / logo.h);
     footer += `<image href="${logo.url}" x="${marginMm}" y="${fy}" width="${lw}" height="6.5"/>`;
   }
-  footer += `<text x="${W - marginMm}" y="${fy + 5}" text-anchor="end" font-family="${jpFont}" font-size="2.8" fill="#888888" letter-spacing="0.3">P ${pageNo} / ${pageCount}</text>`;
-
+  footer += `<text x="${W - marginMm}" y="${fy + 5}" text-anchor="end" font-family="${JP_FONT}" font-size="2.8" fill="#888888" letter-spacing="0.3">P ${pageNo} / ${pageCount}</text>`;
+  return footer;
+}
+function pageSvgDoc(W: number, H: number, inner: string): string {
   const pxW = Math.round(W * PX_PER_MM);
   const pxH = Math.round(H * PX_PER_MM);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${pxW}" height="${pxH}"><rect width="${W}" height="${H}" fill="#FFFFFF"/>${body}${footer}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${pxW}" height="${pxH}"><rect width="${W}" height="${H}" fill="#FFFFFF"/>${inner}</svg>`;
+}
+
+/* ===================== 発展のこたえ（巻の最後にまとめる） =====================
+   かきたす問題（mode="add"）の完成図（見えない辺の点線つき）を 1 枚に 8 問（たて 2×4・よこ 4×2）。
+   図の点の間隔は巻の中でそろえる（unit）。例題はお手本がそのまま答えなので入れない。 */
+const ANSWERS_PER_PAGE = 8;
+export function solidAnswerProblems(problems: SolidPageProblem[]): SolidPageProblem[] {
+  return problems.filter((p) => p.mode === "add");
+}
+export function solidAnswerPageCount(problems: SolidPageProblem[]): number {
+  return Math.ceil(solidAnswerProblems(problems).length / ANSWERS_PER_PAGE);
+}
+export function buildSolidAnswerPageSvg(opts: {
+  paper: typeof PAPER[PaperKey];
+  problems: SolidPageProblem[];   // 巻の全問（add だけを拾う）
+  answerPage: number;             // こたえの何枚目か（1 から）
+  pageNo: number;
+  pageCount: number;
+  marginMm: number;
+  dotScale: number;
+  logo: LogoInfo | null;
+  unit?: SolidUnit;
+}): string {
+  const { paper, marginMm, dotScale, logo } = opts;
+  const W = paper.w, H = paper.h;
+  const list = solidAnswerProblems(opts.problems).slice((opts.answerPage - 1) * ANSWERS_PER_PAGE, opts.answerPage * ANSWERS_PER_PAGE);
+  const cols = paper.landscape ? 4 : 2, rows = paper.landscape ? 2 : 4;
+  const headH = 14, footerH = 12, labelH = 5;
+  const cellW = (W - marginMm * 2) / cols, cellH = (H - marginMm * 2 - headH - footerH) / rows;
+  const u = opts.unit ?? solidUnitOf(list) ?? { cols: 2, rows: 2 };
+  const ar = gridAspect(u.cols, u.rows);
+  const pad = Math.min(cellW, cellH) * CELL_PAD;
+  const ph = Math.min((cellW - pad * 2) / ar, cellH - pad * 2 - labelH), pw = ph * ar;
+  const step = gridGeometry(0, 0, pw, ph, u.cols, u.rows).step;
+  let body = fitText(marginMm, marginMm + 6, "こたえ", 6, W - marginMm * 2, "#222222", true);
+  body += fitText(marginMm, marginMm + 11.5, "点線は、うしろに かくれて 見えない 辺。", 3.4, W - marginMm * 2, "#444444");
+  list.forEach((p, i) => {
+    const x = marginMm + (i % cols) * cellW, y = marginMm + headH + Math.floor(i / cols) * cellH;
+    body += fitText(x + pad, y + pad + 3.4, p.no ? `もんだい ${p.no}` : "もんだい", 3.4, cellW - pad * 2, "#222222", true);
+    body += solidPaneSvgString(x + (cellW - pw) / 2, y + pad + labelH, pw, ph, p.cols, p.rows, p.edges, true, dotScale, true, false, step);
+  });
+  return pageSvgDoc(W, H, body + footerSvg(W, H, marginMm, logo, opts.pageNo, opts.pageCount));
 }

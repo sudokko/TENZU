@@ -8,7 +8,7 @@
 import Stripe from "stripe";
 import SiteHeader from "../../SiteHeader";
 import SkuPrintPreview, { type SolidRenderProblem } from "../../products/SkuPrintPreview";
-import { toRenderProblems, type RenderProblem } from "../../products/problems/render";
+import { toRenderProblems, toSolidRenderProblems, type RenderProblem } from "../../products/problems/render";
 import ClearCartOnSuccess from "./ClearCartOnSuccess";
 import MarkPurchased from "./MarkPurchased";
 import QuickDownload from "./QuickDownload";
@@ -136,12 +136,7 @@ export default async function CheckoutSuccessPage({
           const problems: RenderProblem[] | undefined = isSolid || !set
             ? undefined : toRenderProblems(set);
           const solidProblems: SolidRenderProblem[] | undefined = isSolid
-            ? set?.problems
-                .filter((p) => p.grid.type === "solid")
-                .map((p) => {
-                  const g = p.grid as { type: "solid"; cols: number; rows: number };
-                  return { cols: g.cols, rows: g.rows, edges: p.solidEdges ?? [] };
-                })
+            ? (set ? toSolidRenderProblems(set) : undefined)
             : undefined;
           const qn = set?.problems.length ?? 12;
           return (

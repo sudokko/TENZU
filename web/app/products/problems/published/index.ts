@@ -42,14 +42,19 @@ import j34 from "./rotate-lv3-vol2.json";
 import j35 from "./rotate-lv4-vol1.json";
 import j36 from "./rotate-lv5-vol1.json";
 import j37 from "./solid-lv3-vol1.json";
-import j38 from "./solid-lv4-vol1.json";
-import j39 from "./solid-lv5-vol1.json";
-import j40 from "./solid-lv5-vol2.json";
-import j41 from "./translate-lv2-vol1.json";
-import j42 from "./translate-lv3-vol1.json";
-import j43 from "./translate-lv3-vol2.json";
-import j44 from "./translate-lv4-vol1.json";
-import j45 from "./translate-lv5-vol1.json";
+import j38 from "./solid-lv3-vol2.json";
+import j39 from "./solid-lv3-vol3.json";
+import j40 from "./solid-lv4-vol1.json";
+import j41 from "./solid-lv4-vol2.json";
+import j42 from "./solid-lv4-vol3.json";
+import j43 from "./solid-lv5-vol1.json";
+import j44 from "./solid-lv5-vol2.json";
+import j45 from "./solid-lv5-vol3.json";
+import j46 from "./translate-lv2-vol1.json";
+import j47 from "./translate-lv3-vol1.json";
+import j48 from "./translate-lv3-vol2.json";
+import j49 from "./translate-lv4-vol1.json";
+import j50 from "./translate-lv5-vol1.json";
 
 export const PUBLISHED: Record<string, SkuProblemSet> = {
   "copy-lv1-vol1": j0 as unknown as SkuProblemSet,
@@ -90,14 +95,19 @@ export const PUBLISHED: Record<string, SkuProblemSet> = {
   "rotate-lv4-vol1": j35 as unknown as SkuProblemSet,
   "rotate-lv5-vol1": j36 as unknown as SkuProblemSet,
   "solid-lv3-vol1": j37 as unknown as SkuProblemSet,
-  "solid-lv4-vol1": j38 as unknown as SkuProblemSet,
-  "solid-lv5-vol1": j39 as unknown as SkuProblemSet,
-  "solid-lv5-vol2": j40 as unknown as SkuProblemSet,
-  "translate-lv2-vol1": j41 as unknown as SkuProblemSet,
-  "translate-lv3-vol1": j42 as unknown as SkuProblemSet,
-  "translate-lv3-vol2": j43 as unknown as SkuProblemSet,
-  "translate-lv4-vol1": j44 as unknown as SkuProblemSet,
-  "translate-lv5-vol1": j45 as unknown as SkuProblemSet,
+  "solid-lv3-vol2": j38 as unknown as SkuProblemSet,
+  "solid-lv3-vol3": j39 as unknown as SkuProblemSet,
+  "solid-lv4-vol1": j40 as unknown as SkuProblemSet,
+  "solid-lv4-vol2": j41 as unknown as SkuProblemSet,
+  "solid-lv4-vol3": j42 as unknown as SkuProblemSet,
+  "solid-lv5-vol1": j43 as unknown as SkuProblemSet,
+  "solid-lv5-vol2": j44 as unknown as SkuProblemSet,
+  "solid-lv5-vol3": j45 as unknown as SkuProblemSet,
+  "translate-lv2-vol1": j46 as unknown as SkuProblemSet,
+  "translate-lv3-vol1": j47 as unknown as SkuProblemSet,
+  "translate-lv3-vol2": j48 as unknown as SkuProblemSet,
+  "translate-lv4-vol1": j49 as unknown as SkuProblemSet,
+  "translate-lv5-vol1": j50 as unknown as SkuProblemSet,
 };
 
 export function publishedSet(sku: string): SkuProblemSet | undefined {

@@ -5,117 +5,7 @@
  "answerMode": "none",
  "problems": [
   {
-   "id": "solid-lv3-vol1-m11",
-   "grid": {
-    "type": "solid",
-    "cols": 9,
-    "rows": 9
-   },
-   "edges": [],
-   "solidEdges": [
-    {
-     "a": {
-      "c": 0,
-      "r": 6
-     },
-     "b": {
-      "c": 6,
-      "r": 6
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 3,
-      "r": 3
-     },
-     "b": {
-      "c": 6,
-      "r": 6
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 0,
-      "r": 6
-     },
-     "b": {
-      "c": 3,
-      "r": 3
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 3,
-      "r": 3
-     },
-     "b": {
-      "c": 5,
-      "r": 1
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 6,
-      "r": 6
-     },
-     "b": {
-      "c": 8,
-      "r": 4
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 5,
-      "r": 1
-     },
-     "b": {
-      "c": 8,
-      "r": 4
-     },
-     "style": "solid"
-    }
-   ],
-   "metrics": {
-    "lines": 6,
-    "diagonals": 5,
-    "non45": 0,
-    "non45Gentle": 0,
-    "diagonalAngleKinds": 1,
-    "hasNon45": false,
-    "crossings": 0,
-    "components": 1,
-    "pointsUsed": 5,
-    "symmetry": [],
-    "hiddenLines": 0,
-    "bboxW": 9,
-    "bboxH": 6
-   },
-   "difficulty": {
-    "task": "solid",
-    "auto": 16.8,
-    "value": 16.8,
-    "parts": {
-     "E": 8.5,
-     "G": 8.25,
-     "hidden": 0
-    }
-   },
-   "provenance": {
-    "source": "blank",
-    "createdAt": "2026-07-01",
-    "label": "三角柱"
-   },
-   "gen": {
-    "kind": "manual"
-   }
-  },
-  {
-   "id": "solid-lv3-vol1-m03",
+   "id": "solid-lv3-vol1-p01",
    "grid": {
     "type": "solid",
     "cols": 9,
@@ -131,61 +21,6 @@
      "b": {
       "c": 5,
       "r": 7
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 5,
-      "r": 3
-     },
-     "b": {
-      "c": 5,
-      "r": 7
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 1,
-      "r": 3
-     },
-     "b": {
-      "c": 5,
-      "r": 3
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 1,
-      "r": 3
-     },
-     "b": {
-      "c": 1,
-      "r": 7
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 7,
-      "r": 1
-     },
-     "b": {
-      "c": 7,
-      "r": 5
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 3,
-      "r": 1
-     },
-     "b": {
-      "c": 7,
-      "r": 1
      },
      "style": "solid"
     },
@@ -217,7 +52,62 @@
       "r": 3
      },
      "b": {
+      "c": 5,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
       "c": 3,
+      "r": 1
+     },
+     "b": {
+      "c": 7,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 3
+     },
+     "b": {
+      "c": 3,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 7
+     },
+     "b": {
+      "c": 5,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 7
+     },
+     "b": {
+      "c": 1,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 5
+     },
+     "b": {
+      "c": 7,
       "r": 1
      },
      "style": "solid"
@@ -238,438 +128,152 @@
     "bboxW": 7,
     "bboxH": 7
    },
-   "difficulty": {
-    "task": "solid",
-    "auto": 17.5,
-    "value": 17.5,
-    "parts": {
-     "E": 10.5,
-     "G": 7,
-     "hidden": 0
-    }
-   },
    "provenance": {
     "source": "blank",
-    "createdAt": "2026-07-01",
+    "createdAt": "2026-12-09",
     "label": "立方体"
    },
    "gen": {
     "kind": "manual"
-   }
-  },
-  {
-   "id": "solid-lv3-vol1-m01",
-   "grid": {
-    "type": "solid",
-    "cols": 9,
-    "rows": 9
-   },
-   "edges": [],
-   "solidEdges": [
-    {
-     "a": {
-      "c": 1,
-      "r": 5
-     },
-     "b": {
-      "c": 1,
-      "r": 7
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 1,
-      "r": 7
-     },
-     "b": {
-      "c": 3,
-      "r": 7
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 3,
-      "r": 5
-     },
-     "b": {
-      "c": 3,
-      "r": 7
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 1,
-      "r": 5
-     },
-     "b": {
-      "c": 3,
-      "r": 5
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 1,
-      "r": 5
-     },
-     "b": {
-      "c": 5,
-      "r": 1
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 5,
-      "r": 1
-     },
-     "b": {
-      "c": 7,
-      "r": 1
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 3,
-      "r": 5
-     },
-     "b": {
-      "c": 7,
-      "r": 1
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 3,
-      "r": 7
-     },
-     "b": {
-      "c": 7,
-      "r": 3
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 7,
-      "r": 1
-     },
-     "b": {
-      "c": 7,
-      "r": 3
-     },
-     "style": "solid"
-    }
-   ],
-   "metrics": {
-    "lines": 9,
-    "diagonals": 3,
-    "non45": 0,
-    "non45Gentle": 0,
-    "diagonalAngleKinds": 1,
-    "hasNon45": false,
-    "crossings": 0,
-    "components": 1,
-    "pointsUsed": 7,
-    "symmetry": [],
-    "hiddenLines": 0,
-    "bboxW": 7,
-    "bboxH": 7
    },
    "difficulty": {
     "task": "solid",
-    "auto": 17.5,
     "value": 17.5,
+    "auto": 17.5,
     "parts": {
      "E": 10.5,
      "G": 7,
      "hidden": 0
     }
-   },
-   "provenance": {
-    "source": "blank",
-    "createdAt": "",
-    "edited": true
-   },
-   "gen": {
-    "kind": "manual"
    }
   },
   {
-   "id": "solid-lv3-vol1-m04",
+   "id": "solid-lv3-vol1-p02",
    "grid": {
     "type": "solid",
-    "cols": 9,
-    "rows": 9
-   },
-   "edges": [],
-   "solidEdges": [
-    {
-     "a": {
-      "c": 0,
-      "r": 6
-     },
-     "b": {
-      "c": 5,
-      "r": 6
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 5,
-      "r": 3
-     },
-     "b": {
-      "c": 5,
-      "r": 6
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 0,
-      "r": 3
-     },
-     "b": {
-      "c": 5,
-      "r": 3
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 0,
-      "r": 3
-     },
-     "b": {
-      "c": 0,
-      "r": 6
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 7,
-      "r": 1
-     },
-     "b": {
-      "c": 7,
-      "r": 4
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 2,
-      "r": 1
-     },
-     "b": {
-      "c": 7,
-      "r": 1
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 5,
-      "r": 6
-     },
-     "b": {
-      "c": 7,
-      "r": 4
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 5,
-      "r": 3
-     },
-     "b": {
-      "c": 7,
-      "r": 1
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 0,
-      "r": 3
-     },
-     "b": {
-      "c": 2,
-      "r": 1
-     },
-     "style": "solid"
-    }
-   ],
-   "metrics": {
-    "lines": 9,
-    "diagonals": 3,
-    "non45": 0,
-    "non45Gentle": 0,
-    "diagonalAngleKinds": 1,
-    "hasNon45": false,
-    "crossings": 0,
-    "components": 1,
-    "pointsUsed": 7,
-    "symmetry": [],
-    "hiddenLines": 0,
-    "bboxW": 8,
-    "bboxH": 6
-   },
-   "difficulty": {
-    "task": "solid",
-    "auto": 18,
-    "value": 18,
-    "parts": {
-     "E": 10.5,
-     "G": 7.5,
-     "hidden": 0
-    }
-   },
-   "provenance": {
-    "source": "blank",
-    "createdAt": "2026-07-01",
-    "label": "直方体"
-   },
-   "gen": {
-    "kind": "manual"
-   }
-  },
-  {
-   "id": "solid-lv3-vol1-s1-05",
-   "grid": {
-    "type": "solid",
-    "cols": 9,
-    "rows": 9
+    "cols": 8,
+    "rows": 6
    },
    "edges": [],
    "solidEdges": [
     {
      "a": {
       "c": 1,
-      "r": 6
+      "r": 4
      },
      "b": {
-      "c": 4,
-      "r": 6
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 1,
-      "r": 6
-     },
-     "b": {
-      "c": 1,
+      "c": 5,
       "r": 4
      },
      "style": "solid"
     },
     {
      "a": {
-      "c": 1,
-      "r": 4
-     },
-     "b": {
-      "c": 4,
-      "r": 4
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 2,
-      "r": 3
-     },
-     "b": {
-      "c": 3,
-      "r": 3
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 1,
-      "r": 4
-     },
-     "b": {
-      "c": 2,
-      "r": 3
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 4,
-      "r": 6
-     },
-     "b": {
-      "c": 6,
-      "r": 4
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 4,
-      "r": 6
-     },
-     "b": {
-      "c": 4,
-      "r": 4
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 4,
-      "r": 4
-     },
-     "b": {
-      "c": 6,
-      "r": 2
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 6,
-      "r": 4
-     },
-     "b": {
-      "c": 6,
-      "r": 2
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 4,
+      "c": 5,
       "r": 2
      },
      "b": {
       "c": 6,
-      "r": 2
+      "r": 1
      },
      "style": "solid"
     },
     {
      "a": {
       "c": 3,
-      "r": 3
+      "r": 2
      },
      "b": {
       "c": 4,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
       "r": 2
+     },
+     "b": {
+      "c": 5,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 2,
+      "r": 1
+     },
+     "b": {
+      "c": 6,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 2
+     },
+     "b": {
+      "c": 2,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 4
+     },
+     "b": {
+      "c": 3,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 4
+     },
+     "b": {
+      "c": 1,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 4
+     },
+     "b": {
+      "c": 6,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 4
+     },
+     "b": {
+      "c": 5,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 6,
+      "r": 3
+     },
+     "b": {
+      "c": 6,
+      "r": 1
      },
      "style": "solid"
     }
@@ -682,120 +286,136 @@
     "diagonalAngleKinds": 1,
     "hasNon45": false,
     "crossings": 0,
-    "components": 1,
-    "pointsUsed": 9,
+    "components": 2,
+    "pointsUsed": 10,
     "symmetry": [],
     "hiddenLines": 0,
     "bboxW": 6,
-    "bboxH": 5
+    "bboxH": 4
+   },
+   "provenance": {
+    "source": "blank",
+    "createdAt": "2026-12-09",
+    "label": "よこに 2こ"
    },
    "gen": {
-    "kind": "auto",
-    "generator": "solid-voxel",
-    "version": "1",
-    "seed": 1,
-    "variant": "grow"
+    "kind": "manual"
    },
    "difficulty": {
     "task": "solid",
-    "auto": 18.8,
-    "value": 18.8,
+    "value": 18.5,
+    "auto": 18.5,
     "parts": {
      "E": 13,
-     "G": 5.75,
+     "G": 5.5,
      "hidden": 0
     }
-   },
-   "provenance": {
-    "source": "ai",
-    "generator": "solid-voxel",
-    "version": "1",
-    "seed": 1,
-    "variant": "grow"
    }
   },
   {
-   "id": "solid-lv3-vol1-m05",
+   "id": "solid-lv3-vol1-p03",
    "grid": {
     "type": "solid",
-    "cols": 9,
-    "rows": 9
+    "cols": 6,
+    "rows": 8
    },
    "edges": [],
    "solidEdges": [
     {
      "a": {
       "c": 1,
-      "r": 7
+      "r": 6
      },
      "b": {
-      "c": 4,
-      "r": 7
+      "c": 3,
+      "r": 6
      },
      "style": "solid"
     },
     {
      "a": {
-      "c": 4,
-      "r": 2
+      "c": 3,
+      "r": 6
      },
      "b": {
       "c": 4,
-      "r": 7
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 6,
-      "r": 0
-     },
-     "b": {
-      "c": 6,
       "r": 5
      },
      "style": "solid"
     },
     {
      "a": {
-      "c": 4,
-      "r": 7
+      "c": 3,
+      "r": 4
      },
      "b": {
-      "c": 6,
+      "c": 4,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 4
+     },
+     "b": {
+      "c": 3,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 2
+     },
+     "b": {
+      "c": 4,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 6
+     },
+     "b": {
+      "c": 3,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 6
+     },
+     "b": {
+      "c": 1,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 4,
       "r": 5
      },
+     "b": {
+      "c": 4,
+      "r": 1
+     },
      "style": "solid"
     },
     {
      "a": {
-      "c": 4,
+      "c": 1,
       "r": 2
      },
      "b": {
-      "c": 6,
-      "r": 0
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 1,
-      "r": 3
-     },
-     "b": {
-      "c": 1,
-      "r": 7
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 1,
-      "r": 3
-     },
-     "b": {
-      "c": 2,
+      "c": 3,
       "r": 2
      },
      "style": "solid"
@@ -803,209 +423,88 @@
     {
      "a": {
       "c": 2,
-      "r": 2
+      "r": 1
      },
      "b": {
       "c": 4,
-      "r": 2
+      "r": 1
      },
      "style": "solid"
     },
     {
      "a": {
+      "c": 1,
+      "r": 2
+     },
+     "b": {
       "c": 2,
-      "r": 2
-     },
-     "b": {
-      "c": 4,
-      "r": 0
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 4,
-      "r": 0
-     },
-     "b": {
-      "c": 6,
-      "r": 0
+      "r": 1
      },
      "style": "solid"
     }
    ],
    "metrics": {
-    "lines": 10,
+    "lines": 11,
     "diagonals": 4,
     "non45": 0,
     "non45Gentle": 0,
     "diagonalAngleKinds": 1,
     "hasNon45": false,
     "crossings": 0,
-    "components": 1,
-    "pointsUsed": 8,
+    "components": 2,
+    "pointsUsed": 10,
     "symmetry": [],
     "hiddenLines": 0,
-    "bboxW": 6,
-    "bboxH": 8
-   },
-   "difficulty": {
-    "task": "solid",
-    "auto": 19.5,
-    "value": 19.5,
-    "parts": {
-     "E": 12,
-     "G": 7.5,
-     "hidden": 0
-    }
-   },
-   "provenance": {
-    "source": "blank",
-    "createdAt": "",
-    "edited": true
-   },
-   "gen": {
-    "kind": "manual"
-   }
-  },
-  {
-   "id": "solid-lv3-vol1-m16",
-   "grid": {
-    "type": "solid",
-    "cols": 9,
-    "rows": 9
-   },
-   "edges": [],
-   "solidEdges": [
-    {
-     "a": {
-      "c": 1,
-      "r": 4
-     },
-     "b": {
-      "c": 4,
-      "r": 1
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 1,
-      "r": 4
-     },
-     "b": {
-      "c": 4,
-      "r": 6
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 4,
-      "r": 6
-     },
-     "b": {
-      "c": 7,
-      "r": 4
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 4,
-      "r": 1
-     },
-     "b": {
-      "c": 7,
-      "r": 4
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 4,
-      "r": 1
-     },
-     "b": {
-      "c": 4,
-      "r": 6
-     },
-     "style": "solid"
-    }
-   ],
-   "metrics": {
-    "lines": 5,
-    "diagonals": 4,
-    "non45": 2,
-    "non45Gentle": 0,
-    "diagonalAngleKinds": 2,
-    "hasNon45": true,
-    "crossings": 0,
-    "components": 1,
-    "pointsUsed": 4,
-    "symmetry": [],
-    "hiddenLines": 0,
-    "bboxW": 7,
+    "bboxW": 4,
     "bboxH": 6
    },
    "provenance": {
     "source": "blank",
-    "createdAt": "",
-    "edited": true
+    "createdAt": "2026-12-09",
+    "label": "うえに 2こ"
    },
    "gen": {
     "kind": "manual"
    },
    "difficulty": {
     "task": "solid",
-    "auto": 20.8,
-    "value": 20.8,
+    "value": 18.5,
+    "auto": 18.5,
     "parts": {
-     "E": 14,
-     "G": 6.75,
+     "E": 13,
+     "G": 5.5,
      "hidden": 0
     }
    }
   },
   {
-   "id": "solid-lv3-vol1-m17",
+   "id": "solid-lv3-vol1-p04",
    "grid": {
     "type": "solid",
-    "cols": 9,
-    "rows": 9
+    "cols": 7,
+    "rows": 7
    },
    "edges": [],
    "solidEdges": [
     {
      "a": {
-      "c": 0,
-      "r": 3
+      "c": 1,
+      "r": 5
      },
      "b": {
-      "c": 0,
-      "r": 7
+      "c": 3,
+      "r": 5
      },
      "style": "solid"
     },
     {
      "a": {
-      "c": 0,
-      "r": 7
-     },
-     "b": {
-      "c": 5,
-      "r": 7
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 5,
+      "c": 3,
       "r": 5
      },
      "b": {
       "c": 5,
-      "r": 7
+      "r": 3
      },
      "style": "solid"
     },
@@ -1016,39 +515,39 @@
      },
      "b": {
       "c": 5,
-      "r": 5
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 0,
-      "r": 3
-     },
-     "b": {
-      "c": 3,
-      "r": 3
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 0,
-      "r": 3
-     },
-     "b": {
-      "c": 2,
       "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 3
+     },
+     "b": {
+      "c": 3,
+      "r": 3
      },
      "style": "solid"
     },
     {
      "a": {
       "c": 2,
-      "r": 1
+      "r": 2
      },
      "b": {
-      "c": 5,
+      "c": 4,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 3
+     },
+     "b": {
+      "c": 3,
       "r": 1
      },
      "style": "solid"
@@ -1056,7 +555,40 @@
     {
      "a": {
       "c": 3,
+      "r": 5
+     },
+     "b": {
+      "c": 3,
       "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 5
+     },
+     "b": {
+      "c": 1,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 4
+     },
+     "b": {
+      "c": 4,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 1
      },
      "b": {
       "c": 5,
@@ -1067,542 +599,87 @@
     {
      "a": {
       "c": 5,
-      "r": 5
-     },
-     "b": {
-      "c": 7,
       "r": 3
      },
-     "style": "solid"
-    },
-    {
-     "a": {
+     "b": {
       "c": 5,
       "r": 1
-     },
-     "b": {
-      "c": 7,
-      "r": 3
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 7,
-      "r": 3
-     },
-     "b": {
-      "c": 7,
-      "r": 5
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 5,
-      "r": 7
-     },
-     "b": {
-      "c": 7,
-      "r": 5
      },
      "style": "solid"
     }
    ],
    "metrics": {
-    "lines": 12,
-    "diagonals": 6,
+    "lines": 11,
+    "diagonals": 3,
     "non45": 0,
     "non45Gentle": 0,
     "diagonalAngleKinds": 1,
     "hasNon45": false,
     "crossings": 0,
-    "components": 1,
-    "pointsUsed": 9,
-    "symmetry": [],
-    "hiddenLines": 0,
-    "bboxW": 8,
-    "bboxH": 7
-   },
-   "provenance": {
-    "source": "blank",
-    "createdAt": "2026-07-02"
-   },
-   "gen": {
-    "kind": "manual"
-   },
-   "difficulty": {
-    "task": "solid",
-    "auto": 22.8,
-    "value": 22.8,
-    "parts": {
-     "E": 15,
-     "G": 7.75,
-     "hidden": 0
-    }
-   }
-  },
-  {
-   "id": "solid-lv3-vol1-m18",
-   "grid": {
-    "type": "solid",
-    "cols": 9,
-    "rows": 9
-   },
-   "edges": [],
-   "solidEdges": [
-    {
-     "a": {
-      "c": 1,
-      "r": 7
-     },
-     "b": {
-      "c": 3,
-      "r": 7
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 1,
-      "r": 7
-     },
-     "b": {
-      "c": 3,
-      "r": 3
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 1,
-      "r": 7
-     },
-     "b": {
-      "c": 5,
-      "r": 7
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 3,
-      "r": 3
-     },
-     "b": {
-      "c": 5,
-      "r": 1
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 3,
-      "r": 3
-     },
-     "b": {
-      "c": 5,
-      "r": 7
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 5,
-      "r": 1
-     },
-     "b": {
-      "c": 7,
-      "r": 5
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 5,
-      "r": 7
-     },
-     "b": {
-      "c": 7,
-      "r": 5
-     },
-     "style": "solid"
-    }
-   ],
-   "metrics": {
-    "lines": 7,
-    "diagonals": 5,
-    "non45": 3,
-    "non45Gentle": 3,
-    "diagonalAngleKinds": 2,
-    "hasNon45": true,
-    "crossings": 0,
-    "components": 1,
-    "pointsUsed": 6,
-    "symmetry": [],
-    "hiddenLines": 0,
-    "bboxW": 7,
-    "bboxH": 7
-   },
-   "provenance": {
-    "source": "blank",
-    "createdAt": "2026-07-02"
-   },
-   "gen": {
-    "kind": "manual"
-   },
-   "difficulty": {
-    "task": "solid",
-    "auto": 24,
-    "value": 24,
-    "parts": {
-     "E": 17,
-     "G": 7,
-     "hidden": 0
-    }
-   }
-  },
-  {
-   "id": "solid-lv3-vol1-s1-17",
-   "grid": {
-    "type": "solid",
-    "cols": 9,
-    "rows": 9
-   },
-   "edges": [],
-   "solidEdges": [
-    {
-     "a": {
-      "c": 2,
-      "r": 7
-     },
-     "b": {
-      "c": 3,
-      "r": 7
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 3,
-      "r": 7
-     },
-     "b": {
-      "c": 6,
-      "r": 4
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 2,
-      "r": 7
-     },
-     "b": {
-      "c": 2,
-      "r": 5
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 3,
-      "r": 7
-     },
-     "b": {
-      "c": 3,
-      "r": 5
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 3,
-      "r": 4
-     },
-     "b": {
-      "c": 3,
-      "r": 3
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 3,
-      "r": 4
-     },
-     "b": {
-      "c": 4,
-      "r": 4
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 2,
-      "r": 5
-     },
-     "b": {
-      "c": 3,
-      "r": 5
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 2,
-      "r": 5
-     },
-     "b": {
-      "c": 3,
-      "r": 4
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 4,
-      "r": 3
-     },
-     "b": {
-      "c": 6,
-      "r": 1
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 3,
-      "r": 5
-     },
-     "b": {
-      "c": 4,
-      "r": 4
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 6,
-      "r": 4
-     },
-     "b": {
-      "c": 6,
-      "r": 1
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 3,
-      "r": 3
-     },
-     "b": {
-      "c": 4,
-      "r": 3
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 3,
-      "r": 3
-     },
-     "b": {
-      "c": 5,
-      "r": 1
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 4,
-      "r": 4
-     },
-     "b": {
-      "c": 4,
-      "r": 3
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 5,
-      "r": 1
-     },
-     "b": {
-      "c": 6,
-      "r": 1
-     },
-     "style": "solid"
-    }
-   ],
-   "metrics": {
-    "lines": 15,
-    "diagonals": 5,
-    "non45": 0,
-    "non45Gentle": 0,
-    "diagonalAngleKinds": 1,
-    "hasNon45": false,
-    "crossings": 0,
-    "components": 1,
-    "pointsUsed": 11,
+    "components": 2,
+    "pointsUsed": 10,
     "symmetry": [],
     "hiddenLines": 0,
     "bboxW": 5,
-    "bboxH": 7
+    "bboxH": 5
+   },
+   "provenance": {
+    "source": "blank",
+    "createdAt": "2026-12-09",
+    "label": "おくに 2こ"
    },
    "gen": {
-    "kind": "auto",
-    "generator": "solid-voxel",
-    "version": "1",
-    "seed": 1,
-    "variant": "grow"
+    "kind": "manual"
    },
    "difficulty": {
     "task": "solid",
-    "auto": 24,
-    "value": 24,
+    "value": 17.5,
+    "auto": 17.5,
     "parts": {
-     "E": 17.5,
-     "G": 6.5,
+     "E": 12.5,
+     "G": 5,
      "hidden": 0
     }
-   },
-   "provenance": {
-    "source": "ai",
-    "generator": "solid-voxel",
-    "version": "1",
-    "seed": 1,
-    "variant": "grow"
    }
   },
   {
-   "id": "solid-lv3-vol1-m07",
+   "id": "solid-lv3-vol1-p05",
    "grid": {
     "type": "solid",
-    "cols": 9,
-    "rows": 9
+    "cols": 10,
+    "rows": 6
    },
    "edges": [],
    "solidEdges": [
     {
      "a": {
       "c": 1,
-      "r": 7
-     },
-     "b": {
-      "c": 5,
-      "r": 7
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 5,
-      "r": 5
-     },
-     "b": {
-      "c": 5,
-      "r": 7
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 3,
-      "r": 5
-     },
-     "b": {
-      "c": 5,
-      "r": 5
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 3,
-      "r": 3
-     },
-     "b": {
-      "c": 3,
-      "r": 5
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 1,
-      "r": 3
-     },
-     "b": {
-      "c": 3,
-      "r": 3
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 1,
-      "r": 3
-     },
-     "b": {
-      "c": 1,
-      "r": 7
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 7,
-      "r": 3
+      "r": 4
      },
      "b": {
       "c": 7,
-      "r": 5
+      "r": 4
      },
      "style": "solid"
     },
     {
      "a": {
-      "c": 3,
-      "r": 1
+      "c": 5,
+      "r": 2
      },
      "b": {
-      "c": 5,
+      "c": 6,
       "r": 1
      },
      "style": "solid"
     },
     {
      "a": {
-      "c": 5,
-      "r": 7
-     },
-     "b": {
-      "c": 7,
-      "r": 5
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 5,
-      "r": 5
-     },
-     "b": {
-      "c": 7,
-      "r": 3
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
       "c": 3,
-      "r": 3
+      "r": 2
      },
      "b": {
-      "c": 5,
+      "c": 4,
       "r": 1
      },
      "style": "solid"
@@ -1610,138 +687,248 @@
     {
      "a": {
       "c": 1,
-      "r": 3
-     },
-     "b": {
-      "c": 3,
-      "r": 1
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 5,
-      "r": 1
-     },
-     "b": {
-      "c": 5,
-      "r": 3
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 5,
-      "r": 3
+      "r": 2
      },
      "b": {
       "c": 7,
-      "r": 3
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 2,
+      "r": 1
+     },
+     "b": {
+      "c": 8,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 2
+     },
+     "b": {
+      "c": 2,
+      "r": 1
      },
      "style": "solid"
     },
     {
      "a": {
       "c": 3,
-      "r": 5
+      "r": 4
+     },
+     "b": {
+      "c": 3,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 4
+     },
+     "b": {
+      "c": 1,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 2
+     },
+     "b": {
+      "c": 8,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 4
      },
      "b": {
       "c": 5,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 4
+     },
+     "b": {
+      "c": 8,
       "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 4
+     },
+     "b": {
+      "c": 7,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 8,
+      "r": 3
+     },
+     "b": {
+      "c": 8,
+      "r": 1
      },
      "style": "solid"
     }
    ],
    "metrics": {
-    "lines": 15,
+    "lines": 13,
     "diagonals": 5,
     "non45": 0,
     "non45Gentle": 0,
     "diagonalAngleKinds": 1,
     "hasNon45": false,
     "crossings": 0,
-    "components": 1,
-    "pointsUsed": 11,
+    "components": 3,
+    "pointsUsed": 13,
     "symmetry": [],
     "hiddenLines": 0,
-    "bboxW": 7,
-    "bboxH": 7
-   },
-   "difficulty": {
-    "task": "solid",
-    "auto": 24.5,
-    "value": 24.5,
-    "parts": {
-     "E": 17.5,
-     "G": 7,
-     "hidden": 0
-    }
+    "bboxW": 8,
+    "bboxH": 4
    },
    "provenance": {
     "source": "blank",
-    "createdAt": "",
-    "edited": true
+    "createdAt": "2026-12-09",
+    "label": "よこに 3こ"
    },
    "gen": {
     "kind": "manual"
+   },
+   "difficulty": {
+    "task": "solid",
+    "value": 22.5,
+    "auto": 22.5,
+    "parts": {
+     "E": 15.5,
+     "G": 7,
+     "hidden": 0
+    }
    }
   },
   {
-   "id": "solid-lv3-vol1-s1-21",
+   "id": "solid-lv3-vol1-p06",
    "grid": {
     "type": "solid",
-    "cols": 9,
-    "rows": 9
+    "cols": 6,
+    "rows": 10
    },
    "edges": [],
    "solidEdges": [
     {
      "a": {
-      "c": 0,
-      "r": 7
+      "c": 1,
+      "r": 8
      },
      "b": {
-      "c": 5,
+      "c": 3,
+      "r": 8
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 8
+     },
+     "b": {
+      "c": 4,
       "r": 7
      },
      "style": "solid"
     },
     {
      "a": {
-      "c": 0,
+      "c": 3,
       "r": 6
      },
      "b": {
-      "c": 5,
+      "c": 4,
+      "r": 5
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 6
+     },
+     "b": {
+      "c": 3,
       "r": 6
      },
      "style": "solid"
     },
     {
      "a": {
-      "c": 0,
-      "r": 6
-     },
-     "b": {
-      "c": 2,
+      "c": 3,
       "r": 4
      },
+     "b": {
+      "c": 4,
+      "r": 3
+     },
      "style": "solid"
     },
     {
      "a": {
-      "c": 0,
+      "c": 3,
+      "r": 8
+     },
+     "b": {
+      "c": 3,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 8
+     },
+     "b": {
+      "c": 1,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 4,
       "r": 7
      },
      "b": {
-      "c": 0,
-      "r": 6
+      "c": 4,
+      "r": 1
      },
      "style": "solid"
     },
     {
      "a": {
-      "c": 2,
+      "c": 1,
       "r": 4
      },
      "b": {
@@ -1752,118 +939,250 @@
     },
     {
      "a": {
-      "c": 5,
-      "r": 4
-     },
-     "b": {
-      "c": 7,
-      "r": 4
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 5,
-      "r": 7
-     },
-     "b": {
-      "c": 7,
-      "r": 5
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 5,
-      "r": 6
-     },
-     "b": {
-      "c": 7,
-      "r": 4
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 5,
-      "r": 7
-     },
-     "b": {
-      "c": 5,
-      "r": 6
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 7,
-      "r": 5
-     },
-     "b": {
-      "c": 7,
-      "r": 4
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
       "c": 3,
-      "r": 4
+      "r": 2
      },
      "b": {
-      "c": 6,
+      "c": 4,
       "r": 1
      },
      "style": "solid"
     },
     {
      "a": {
-      "c": 6,
-      "r": 1
+      "c": 1,
+      "r": 2
      },
      "b": {
-      "c": 8,
-      "r": 1
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 5,
-      "r": 4
-     },
-     "b": {
-      "c": 8,
-      "r": 1
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 6,
-      "r": 4
-     },
-     "b": {
-      "c": 8,
+      "c": 3,
       "r": 2
      },
      "style": "solid"
     },
     {
      "a": {
-      "c": 8,
+      "c": 2,
+      "r": 1
+     },
+     "b": {
+      "c": 4,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
       "r": 2
      },
      "b": {
-      "c": 8,
+      "c": 2,
       "r": 1
      },
      "style": "solid"
     }
    ],
    "metrics": {
-    "lines": 15,
-    "diagonals": 6,
+    "lines": 13,
+    "diagonals": 5,
+    "non45": 0,
+    "non45Gentle": 0,
+    "diagonalAngleKinds": 1,
+    "hasNon45": false,
+    "crossings": 0,
+    "components": 3,
+    "pointsUsed": 13,
+    "symmetry": [],
+    "hiddenLines": 0,
+    "bboxW": 4,
+    "bboxH": 8
+   },
+   "provenance": {
+    "source": "blank",
+    "createdAt": "2026-12-09",
+    "label": "うえに 3こ"
+   },
+   "gen": {
+    "kind": "manual"
+   },
+   "difficulty": {
+    "task": "solid",
+    "value": 22.5,
+    "auto": 22.5,
+    "parts": {
+     "E": 15.5,
+     "G": 7,
+     "hidden": 0
+    }
+   }
+  },
+  {
+   "id": "solid-lv3-vol1-p07",
+   "grid": {
+    "type": "solid",
+    "cols": 8,
+    "rows": 8
+   },
+   "edges": [],
+   "solidEdges": [
+    {
+     "a": {
+      "c": 1,
+      "r": 6
+     },
+     "b": {
+      "c": 5,
+      "r": 6
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 4
+     },
+     "b": {
+      "c": 6,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 2
+     },
+     "b": {
+      "c": 6,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 4
+     },
+     "b": {
+      "c": 5,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 2,
+      "r": 3
+     },
+     "b": {
+      "c": 3,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 4
+     },
+     "b": {
+      "c": 2,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 2
+     },
+     "b": {
+      "c": 4,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 6
+     },
+     "b": {
+      "c": 3,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 6
+     },
+     "b": {
+      "c": 1,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 6
+     },
+     "b": {
+      "c": 6,
+      "r": 5
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 6
+     },
+     "b": {
+      "c": 5,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 6,
+      "r": 5
+     },
+     "b": {
+      "c": 6,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 2
+     },
+     "b": {
+      "c": 5,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 1
+     },
+     "b": {
+      "c": 6,
+      "r": 1
+     },
+     "style": "solid"
+    }
+   ],
+   "metrics": {
+    "lines": 14,
+    "diagonals": 5,
     "non45": 0,
     "non45Gentle": 0,
     "diagonalAngleKinds": 1,
@@ -1873,34 +1192,1128 @@
     "pointsUsed": 13,
     "symmetry": [],
     "hiddenLines": 0,
-    "bboxW": 9,
-    "bboxH": 7
+    "bboxW": 6,
+    "bboxH": 6
+   },
+   "provenance": {
+    "source": "blank",
+    "createdAt": "2026-12-09",
+    "label": "よこ 2こと、右の上に 1こ"
    },
    "gen": {
-    "kind": "auto",
-    "generator": "solid-voxel",
-    "version": "1",
-    "seed": 1,
-    "variant": "poly"
+    "kind": "manual"
    },
    "difficulty": {
     "task": "solid",
-    "auto": 26.5,
-    "value": 26.5,
+    "value": 22.5,
+    "auto": 22.5,
     "parts": {
-     "E": 18,
-     "G": 8.5,
+     "E": 16.5,
+     "G": 6,
      "hidden": 0
     }
+   }
+  },
+  {
+   "id": "solid-lv3-vol1-p08",
+   "grid": {
+    "type": "solid",
+    "cols": 9,
+    "rows": 7
+   },
+   "edges": [],
+   "solidEdges": [
+    {
+     "a": {
+      "c": 4,
+      "r": 4
+     },
+     "b": {
+      "c": 6,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 5
+     },
+     "b": {
+      "c": 4,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 6,
+      "r": 2
+     },
+     "b": {
+      "c": 7,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 3
+     },
+     "b": {
+      "c": 3,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 3
+     },
+     "b": {
+      "c": 5,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 2,
+      "r": 2
+     },
+     "b": {
+      "c": 6,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 1
+     },
+     "b": {
+      "c": 7,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 3
+     },
+     "b": {
+      "c": 3,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 4
+     },
+     "b": {
+      "c": 4,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 5
+     },
+     "b": {
+      "c": 3,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 6,
+      "r": 4
+     },
+     "b": {
+      "c": 7,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 6,
+      "r": 4
+     },
+     "b": {
+      "c": 6,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 3
+     },
+     "b": {
+      "c": 7,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 5
+     },
+     "b": {
+      "c": 3,
+      "r": 5
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 5
+     },
+     "b": {
+      "c": 1,
+      "r": 3
+     },
+     "style": "solid"
+    }
+   ],
+   "metrics": {
+    "lines": 15,
+    "diagonals": 5,
+    "non45": 0,
+    "non45Gentle": 0,
+    "diagonalAngleKinds": 1,
+    "hasNon45": false,
+    "crossings": 0,
+    "components": 1,
+    "pointsUsed": 13,
+    "symmetry": [],
+    "hiddenLines": 0,
+    "bboxW": 7,
+    "bboxH": 5
    },
    "provenance": {
-    "source": "ai",
-    "generator": "solid-voxel",
-    "version": "1",
-    "seed": 1,
-    "variant": "poly"
+    "source": "blank",
+    "createdAt": "2026-12-09",
+    "label": "よこ 2こと、左のてまえに 1こ"
+   },
+   "gen": {
+    "kind": "manual"
+   },
+   "difficulty": {
+    "task": "solid",
+    "value": 24,
+    "auto": 24,
+    "parts": {
+     "E": 17.5,
+     "G": 6.5,
+     "hidden": 0
+    }
+   }
+  },
+  {
+   "id": "solid-lv3-vol1-p09",
+   "grid": {
+    "type": "solid",
+    "cols": 9,
+    "rows": 7
+   },
+   "edges": [],
+   "solidEdges": [
+    {
+     "a": {
+      "c": 1,
+      "r": 5
+     },
+     "b": {
+      "c": 5,
+      "r": 5
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 3
+     },
+     "b": {
+      "c": 7,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 3
+     },
+     "b": {
+      "c": 5,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 3
+     },
+     "b": {
+      "c": 5,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 2,
+      "r": 2
+     },
+     "b": {
+      "c": 6,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 3
+     },
+     "b": {
+      "c": 2,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 5
+     },
+     "b": {
+      "c": 3,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 5
+     },
+     "b": {
+      "c": 1,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 5
+     },
+     "b": {
+      "c": 7,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 5
+     },
+     "b": {
+      "c": 5,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 6,
+      "r": 4
+     },
+     "b": {
+      "c": 6,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 1
+     },
+     "b": {
+      "c": 7,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 3
+     },
+     "b": {
+      "c": 7,
+      "r": 1
+     },
+     "style": "solid"
+    }
+   ],
+   "metrics": {
+    "lines": 13,
+    "diagonals": 4,
+    "non45": 0,
+    "non45Gentle": 0,
+    "diagonalAngleKinds": 1,
+    "hasNon45": false,
+    "crossings": 0,
+    "components": 1,
+    "pointsUsed": 12,
+    "symmetry": [],
+    "hiddenLines": 0,
+    "bboxW": 7,
+    "bboxH": 5
+   },
+   "provenance": {
+    "source": "blank",
+    "createdAt": "2026-12-09",
+    "label": "よこ 2こと、右のおくに 1こ"
+   },
+   "gen": {
+    "kind": "manual"
+   },
+   "difficulty": {
+    "task": "solid",
+    "value": 21.5,
+    "auto": 21.5,
+    "parts": {
+     "E": 15,
+     "G": 6.5,
+     "hidden": 0
+    }
+   }
+  },
+  {
+   "id": "solid-lv3-vol1-p10",
+   "grid": {
+    "type": "solid",
+    "cols": 8,
+    "rows": 8
+   },
+   "edges": [],
+   "solidEdges": [
+    {
+     "a": {
+      "c": 1,
+      "r": 6
+     },
+     "b": {
+      "c": 5,
+      "r": 6
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 4
+     },
+     "b": {
+      "c": 6,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 2
+     },
+     "b": {
+      "c": 6,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 4
+     },
+     "b": {
+      "c": 5,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 2
+     },
+     "b": {
+      "c": 4,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 6
+     },
+     "b": {
+      "c": 3,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 6
+     },
+     "b": {
+      "c": 1,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 6
+     },
+     "b": {
+      "c": 6,
+      "r": 5
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 6
+     },
+     "b": {
+      "c": 5,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 6,
+      "r": 5
+     },
+     "b": {
+      "c": 6,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 2
+     },
+     "b": {
+      "c": 5,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 2,
+      "r": 1
+     },
+     "b": {
+      "c": 6,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 2
+     },
+     "b": {
+      "c": 2,
+      "r": 1
+     },
+     "style": "solid"
+    }
+   ],
+   "metrics": {
+    "lines": 13,
+    "diagonals": 5,
+    "non45": 0,
+    "non45Gentle": 0,
+    "diagonalAngleKinds": 1,
+    "hasNon45": false,
+    "crossings": 0,
+    "components": 3,
+    "pointsUsed": 13,
+    "symmetry": [],
+    "hiddenLines": 0,
+    "bboxW": 6,
+    "bboxH": 6
+   },
+   "provenance": {
+    "source": "blank",
+    "createdAt": "2026-12-09",
+    "label": "2こずつ 2だん"
+   },
+   "gen": {
+    "kind": "manual"
+   },
+   "difficulty": {
+    "task": "solid",
+    "value": 21.5,
+    "auto": 21.5,
+    "parts": {
+     "E": 15.5,
+     "G": 6,
+     "hidden": 0
+    }
+   }
+  },
+  {
+   "id": "solid-lv3-vol1-p11",
+   "grid": {
+    "type": "solid",
+    "cols": 10,
+    "rows": 8
+   },
+   "edges": [],
+   "solidEdges": [
+    {
+     "a": {
+      "c": 1,
+      "r": 6
+     },
+     "b": {
+      "c": 7,
+      "r": 6
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 4
+     },
+     "b": {
+      "c": 6,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 2
+     },
+     "b": {
+      "c": 6,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 4
+     },
+     "b": {
+      "c": 7,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 2,
+      "r": 3
+     },
+     "b": {
+      "c": 3,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 6,
+      "r": 3
+     },
+     "b": {
+      "c": 8,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 4
+     },
+     "b": {
+      "c": 2,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 2
+     },
+     "b": {
+      "c": 4,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 6
+     },
+     "b": {
+      "c": 3,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 6
+     },
+     "b": {
+      "c": 1,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 4
+     },
+     "b": {
+      "c": 8,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 6
+     },
+     "b": {
+      "c": 5,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 6,
+      "r": 3
+     },
+     "b": {
+      "c": 6,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 6
+     },
+     "b": {
+      "c": 8,
+      "r": 5
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 6
+     },
+     "b": {
+      "c": 7,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 8,
+      "r": 5
+     },
+     "b": {
+      "c": 8,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 2
+     },
+     "b": {
+      "c": 5,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 1
+     },
+     "b": {
+      "c": 6,
+      "r": 1
+     },
+     "style": "solid"
+    }
+   ],
+   "metrics": {
+    "lines": 18,
+    "diagonals": 6,
+    "non45": 0,
+    "non45Gentle": 0,
+    "diagonalAngleKinds": 1,
+    "hasNon45": false,
+    "crossings": 0,
+    "components": 1,
+    "pointsUsed": 16,
+    "symmetry": [],
+    "hiddenLines": 0,
+    "bboxW": 8,
+    "bboxH": 6
+   },
+   "provenance": {
+    "source": "blank",
+    "createdAt": "2026-12-09",
+    "label": "よこ 3こと、まん中の上に 1こ"
+   },
+   "gen": {
+    "kind": "manual"
+   },
+   "difficulty": {
+    "task": "solid",
+    "value": 28.5,
+    "auto": 28.5,
+    "parts": {
+     "E": 21,
+     "G": 7.5,
+     "hidden": 0
+    }
+   }
+  },
+  {
+   "id": "solid-lv3-vol1-p12",
+   "grid": {
+    "type": "solid",
+    "cols": 9,
+    "rows": 9
+   },
+   "edges": [],
+   "solidEdges": [
+    {
+     "a": {
+      "c": 4,
+      "r": 6
+     },
+     "b": {
+      "c": 6,
+      "r": 6
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 7
+     },
+     "b": {
+      "c": 4,
+      "r": 6
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 6,
+      "r": 4
+     },
+     "b": {
+      "c": 7,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 5
+     },
+     "b": {
+      "c": 3,
+      "r": 5
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 5
+     },
+     "b": {
+      "c": 5,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 2,
+      "r": 4
+     },
+     "b": {
+      "c": 6,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 3
+     },
+     "b": {
+      "c": 7,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 5
+     },
+     "b": {
+      "c": 2,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 2
+     },
+     "b": {
+      "c": 5,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 6
+     },
+     "b": {
+      "c": 4,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 2,
+      "r": 4
+     },
+     "b": {
+      "c": 2,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 3
+     },
+     "b": {
+      "c": 5,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 7
+     },
+     "b": {
+      "c": 3,
+      "r": 5
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 6,
+      "r": 6
+     },
+     "b": {
+      "c": 7,
+      "r": 5
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 6,
+      "r": 6
+     },
+     "b": {
+      "c": 6,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 5
+     },
+     "b": {
+      "c": 7,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 7
+     },
+     "b": {
+      "c": 3,
+      "r": 7
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 7
+     },
+     "b": {
+      "c": 1,
+      "r": 5
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 2,
+      "r": 2
+     },
+     "b": {
+      "c": 4,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 1
+     },
+     "b": {
+      "c": 5,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 2,
+      "r": 2
+     },
+     "b": {
+      "c": 3,
+      "r": 1
+     },
+     "style": "solid"
+    }
+   ],
+   "metrics": {
+    "lines": 21,
+    "diagonals": 7,
+    "non45": 0,
+    "non45Gentle": 0,
+    "diagonalAngleKinds": 1,
+    "hasNon45": false,
+    "crossings": 0,
+    "components": 1,
+    "pointsUsed": 15,
+    "symmetry": [],
+    "hiddenLines": 0,
+    "bboxW": 7,
+    "bboxH": 7
+   },
+   "provenance": {
+    "source": "blank",
+    "createdAt": "2026-12-09",
+    "label": "かどに 3こと、その上に 1こ"
+   },
+   "gen": {
+    "kind": "manual"
+   },
+   "difficulty": {
+    "task": "solid",
+    "value": 31.5,
+    "auto": 31.5,
+    "parts": {
+     "E": 24.5,
+     "G": 7,
+     "hidden": 0
+    }
    }
   }
  ],
- "publishedAt": "2026-08-03"
+ "publishedAt": "2026-12-09"
 }

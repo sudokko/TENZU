@@ -1,0 +1,2442 @@
+{
+ "schemaVersion": 1,
+ "sku": "solid-lv5-vol3",
+ "task": "solid",
+ "answerMode": "none",
+ "problems": [
+  {
+   "id": "solid-lv5-vol3-p01",
+   "grid": {
+    "type": "solid",
+    "cols": 12,
+    "rows": 12
+   },
+   "edges": [],
+   "solidEdges": [
+    {
+     "a": {
+      "c": 8,
+      "r": 3
+     },
+     "b": {
+      "c": 10,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 10
+     },
+     "b": {
+      "c": 4,
+      "r": 7
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 10
+     },
+     "b": {
+      "c": 1,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 4
+     },
+     "b": {
+      "c": 4,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 7
+     },
+     "b": {
+      "c": 4,
+      "r": 1
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 6
+     },
+     "b": {
+      "c": 8,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 10
+     },
+     "b": {
+      "c": 7,
+      "r": 6
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 10
+     },
+     "b": {
+      "c": 10,
+      "r": 7
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 10,
+      "r": 7
+     },
+     "b": {
+      "c": 10,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 4
+     },
+     "b": {
+      "c": 5,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 10
+     },
+     "b": {
+      "c": 7,
+      "r": 10
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 4
+     },
+     "b": {
+      "c": 7,
+      "r": 6
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 7
+     },
+     "b": {
+      "c": 10,
+      "r": 7
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 1
+     },
+     "b": {
+      "c": 10,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 4
+     },
+     "b": {
+      "c": 8,
+      "r": 3
+     },
+     "style": "solid"
+    }
+   ],
+   "solidMode": "example",
+   "solidNote": "角を おとす",
+   "metrics": {
+    "lines": 15,
+    "diagonals": 7,
+    "non45": 2,
+    "non45Gentle": 0,
+    "diagonalAngleKinds": 3,
+    "hasNon45": true,
+    "crossings": 0,
+    "components": 1,
+    "pointsUsed": 10,
+    "symmetry": [],
+    "hiddenLines": 3,
+    "bboxW": 10,
+    "bboxH": 10
+   },
+   "provenance": {
+    "source": "blank",
+    "createdAt": "2026-12-09",
+    "label": "右てまえ上の 角を おとす"
+   },
+   "gen": {
+    "kind": "manual"
+   },
+   "difficulty": {
+    "task": "solid",
+    "value": 44.5,
+    "auto": 44.5,
+    "parts": {
+     "E": 25.5,
+     "G": 10,
+     "hidden": 9
+    }
+   }
+  },
+  {
+   "id": "solid-lv5-vol3-p02",
+   "grid": {
+    "type": "solid",
+    "cols": 12,
+    "rows": 12
+   },
+   "edges": [],
+   "solidEdges": [
+    {
+     "a": {
+      "c": 7,
+      "r": 4
+     },
+     "b": {
+      "c": 10,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 2,
+      "r": 9
+     },
+     "b": {
+      "c": 4,
+      "r": 7
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 6
+     },
+     "b": {
+      "c": 2,
+      "r": 9
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 6
+     },
+     "b": {
+      "c": 1,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 4
+     },
+     "b": {
+      "c": 4,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 7
+     },
+     "b": {
+      "c": 4,
+      "r": 1
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 10
+     },
+     "b": {
+      "c": 7,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 10
+     },
+     "b": {
+      "c": 10,
+      "r": 7
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 10,
+      "r": 7
+     },
+     "b": {
+      "c": 10,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 4
+     },
+     "b": {
+      "c": 7,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 6
+     },
+     "b": {
+      "c": 5,
+      "r": 10
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 10
+     },
+     "b": {
+      "c": 7,
+      "r": 10
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 7
+     },
+     "b": {
+      "c": 10,
+      "r": 7
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 1
+     },
+     "b": {
+      "c": 10,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 2,
+      "r": 9
+     },
+     "b": {
+      "c": 5,
+      "r": 10
+     },
+     "style": "solid"
+    }
+   ],
+   "solidMode": "add",
+   "solidNote": "角を おとす",
+   "metrics": {
+    "lines": 15,
+    "diagonals": 7,
+    "non45": 2,
+    "non45Gentle": 0,
+    "diagonalAngleKinds": 3,
+    "hasNon45": true,
+    "crossings": 0,
+    "components": 1,
+    "pointsUsed": 10,
+    "symmetry": [],
+    "hiddenLines": 3,
+    "bboxW": 10,
+    "bboxH": 10
+   },
+   "provenance": {
+    "source": "blank",
+    "createdAt": "2026-12-09",
+    "label": "左てまえ下の 角を おとす（見えない 辺が 切り口で 止まる）"
+   },
+   "gen": {
+    "kind": "manual"
+   },
+   "difficulty": {
+    "task": "solid",
+    "value": 44.5,
+    "auto": 44.5,
+    "parts": {
+     "E": 25.5,
+     "G": 10,
+     "hidden": 9
+    }
+   }
+  },
+  {
+   "id": "solid-lv5-vol3-p03",
+   "grid": {
+    "type": "solid",
+    "cols": 10,
+    "rows": 11
+   },
+   "edges": [],
+   "solidEdges": [
+    {
+     "a": {
+      "c": 5,
+      "r": 9
+     },
+     "b": {
+      "c": 5,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 9
+     },
+     "b": {
+      "c": 8,
+      "r": 6
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 8,
+      "r": 6
+     },
+     "b": {
+      "c": 8,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 4
+     },
+     "b": {
+      "c": 8,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 9
+     },
+     "b": {
+      "c": 5,
+      "r": 9
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 4
+     },
+     "b": {
+      "c": 5,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 9
+     },
+     "b": {
+      "c": 1,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 2,
+      "r": 6
+     },
+     "b": {
+      "c": 8,
+      "r": 6
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 2,
+      "r": 6
+     },
+     "b": {
+      "c": 2,
+      "r": 1
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 2,
+      "r": 1
+     },
+     "b": {
+      "c": 8,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 9
+     },
+     "b": {
+      "c": 2,
+      "r": 6
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 4
+     },
+     "b": {
+      "c": 2,
+      "r": 1
+     },
+     "style": "solid"
+    }
+   ],
+   "solidMode": "add",
+   "solidNote": "大きく ななめに 切る",
+   "metrics": {
+    "lines": 12,
+    "diagonals": 4,
+    "non45": 2,
+    "non45Gentle": 0,
+    "diagonalAngleKinds": 2,
+    "hasNon45": true,
+    "crossings": 0,
+    "components": 1,
+    "pointsUsed": 8,
+    "symmetry": [],
+    "hiddenLines": 3,
+    "bboxW": 8,
+    "bboxH": 9
+   },
+   "provenance": {
+    "source": "blank",
+    "createdAt": "2026-12-09",
+    "label": "左てまえの たての 辺から、左おくの たての 辺まで 切る"
+   },
+   "gen": {
+    "kind": "manual"
+   },
+   "difficulty": {
+    "task": "solid",
+    "value": 38.8,
+    "auto": 38.8,
+    "parts": {
+     "E": 21,
+     "G": 8.75,
+     "hidden": 9
+    }
+   }
+  },
+  {
+   "id": "solid-lv5-vol3-p04",
+   "grid": {
+    "type": "solid",
+    "cols": 12,
+    "rows": 10
+   },
+   "edges": [],
+   "solidEdges": [
+    {
+     "a": {
+      "c": 1,
+      "r": 8
+     },
+     "b": {
+      "c": 4,
+      "r": 7
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 8
+     },
+     "b": {
+      "c": 1,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 4
+     },
+     "b": {
+      "c": 4,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 7
+     },
+     "b": {
+      "c": 4,
+      "r": 1
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 4
+     },
+     "b": {
+      "c": 10,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 8
+     },
+     "b": {
+      "c": 7,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 8
+     },
+     "b": {
+      "c": 10,
+      "r": 7
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 10,
+      "r": 7
+     },
+     "b": {
+      "c": 10,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 4
+     },
+     "b": {
+      "c": 7,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 8
+     },
+     "b": {
+      "c": 7,
+      "r": 8
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 7
+     },
+     "b": {
+      "c": 10,
+      "r": 7
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 1
+     },
+     "b": {
+      "c": 10,
+      "r": 1
+     },
+     "style": "solid"
+    }
+   ],
+   "solidMode": "add",
+   "solidNote": "大きく ななめに 切る",
+   "metrics": {
+    "lines": 12,
+    "diagonals": 4,
+    "non45": 2,
+    "non45Gentle": 0,
+    "diagonalAngleKinds": 2,
+    "hasNon45": true,
+    "crossings": 0,
+    "components": 1,
+    "pointsUsed": 8,
+    "symmetry": [],
+    "hiddenLines": 3,
+    "bboxW": 10,
+    "bboxH": 8
+   },
+   "provenance": {
+    "source": "blank",
+    "createdAt": "2026-12-09",
+    "label": "てまえ下の 辺から、おく下の 辺まで 切る"
+   },
+   "gen": {
+    "kind": "manual"
+   },
+   "difficulty": {
+    "task": "solid",
+    "value": 39.5,
+    "auto": 39.5,
+    "parts": {
+     "E": 21,
+     "G": 9.5,
+     "hidden": 9
+    }
+   }
+  },
+  {
+   "id": "solid-lv5-vol3-p05",
+   "grid": {
+    "type": "solid",
+    "cols": 11,
+    "rows": 12
+   },
+   "edges": [],
+   "solidEdges": [
+    {
+     "a": {
+      "c": 6,
+      "r": 10
+     },
+     "b": {
+      "c": 6,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 6,
+      "r": 10
+     },
+     "b": {
+      "c": 9,
+      "r": 7
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 9,
+      "r": 7
+     },
+     "b": {
+      "c": 9,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 6,
+      "r": 4
+     },
+     "b": {
+      "c": 9,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 4
+     },
+     "b": {
+      "c": 6,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 10
+     },
+     "b": {
+      "c": 3,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 10
+     },
+     "b": {
+      "c": 6,
+      "r": 10
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 7
+     },
+     "b": {
+      "c": 9,
+      "r": 7
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 7
+     },
+     "b": {
+      "c": 6,
+      "r": 1
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 6,
+      "r": 1
+     },
+     "b": {
+      "c": 9,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 10
+     },
+     "b": {
+      "c": 4,
+      "r": 7
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 4
+     },
+     "b": {
+      "c": 6,
+      "r": 1
+     },
+     "style": "solid"
+    }
+   ],
+   "solidMode": "add",
+   "solidNote": "大きく ななめに 切る",
+   "metrics": {
+    "lines": 12,
+    "diagonals": 6,
+    "non45": 2,
+    "non45Gentle": 0,
+    "diagonalAngleKinds": 2,
+    "hasNon45": true,
+    "crossings": 0,
+    "components": 1,
+    "pointsUsed": 8,
+    "symmetry": [],
+    "hiddenLines": 3,
+    "bboxW": 9,
+    "bboxH": 10
+   },
+   "provenance": {
+    "source": "blank",
+    "createdAt": "2026-12-09",
+    "label": "左上の 辺から、左下の 辺まで 切る"
+   },
+   "gen": {
+    "kind": "manual"
+   },
+   "difficulty": {
+    "task": "solid",
+    "value": 40.8,
+    "auto": 40.8,
+    "parts": {
+     "E": 22,
+     "G": 9.75,
+     "hidden": 9
+    }
+   }
+  },
+  {
+   "id": "solid-lv5-vol3-p06",
+   "grid": {
+    "type": "solid",
+    "cols": 11,
+    "rows": 11
+   },
+   "edges": [],
+   "solidEdges": [
+    {
+     "a": {
+      "c": 1,
+      "r": 9
+     },
+     "b": {
+      "c": 4,
+      "r": 6
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 9
+     },
+     "b": {
+      "c": 1,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 4
+     },
+     "b": {
+      "c": 4,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 6
+     },
+     "b": {
+      "c": 4,
+      "r": 1
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 9
+     },
+     "b": {
+      "c": 7,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 9
+     },
+     "b": {
+      "c": 9,
+      "r": 7
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 9,
+      "r": 7
+     },
+     "b": {
+      "c": 9,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 4
+     },
+     "b": {
+      "c": 9,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 4
+     },
+     "b": {
+      "c": 7,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 9
+     },
+     "b": {
+      "c": 7,
+      "r": 9
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 6
+     },
+     "b": {
+      "c": 8,
+      "r": 6
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 1
+     },
+     "b": {
+      "c": 8,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 8,
+      "r": 6
+     },
+     "b": {
+      "c": 8,
+      "r": 1
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 8,
+      "r": 6
+     },
+     "b": {
+      "c": 9,
+      "r": 7
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 8,
+      "r": 1
+     },
+     "b": {
+      "c": 9,
+      "r": 2
+     },
+     "style": "solid"
+    }
+   ],
+   "solidMode": "add",
+   "solidNote": "辺を うすく おとす",
+   "metrics": {
+    "lines": 15,
+    "diagonals": 6,
+    "non45": 0,
+    "non45Gentle": 0,
+    "diagonalAngleKinds": 1,
+    "hasNon45": false,
+    "crossings": 0,
+    "components": 1,
+    "pointsUsed": 10,
+    "symmetry": [],
+    "hiddenLines": 5,
+    "bboxW": 9,
+    "bboxH": 9
+   },
+   "provenance": {
+    "source": "blank",
+    "createdAt": "2026-12-09",
+    "label": "右おくの たての 辺を うすく おとす"
+   },
+   "gen": {
+    "kind": "manual"
+   },
+   "difficulty": {
+    "task": "solid",
+    "value": 42,
+    "auto": 42,
+    "parts": {
+     "E": 18,
+     "G": 9,
+     "hidden": 15
+    }
+   }
+  },
+  {
+   "id": "solid-lv5-vol3-p07",
+   "grid": {
+    "type": "solid",
+    "cols": 13,
+    "rows": 9
+   },
+   "edges": [],
+   "solidEdges": [
+    {
+     "a": {
+      "c": 4,
+      "r": 4
+     },
+     "b": {
+      "c": 4,
+      "r": 2
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 7
+     },
+     "b": {
+      "c": 4,
+      "r": 4
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 7
+     },
+     "b": {
+      "c": 1,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 3
+     },
+     "b": {
+      "c": 3,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 1
+     },
+     "b": {
+      "c": 4,
+      "r": 2
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 8,
+      "r": 3
+     },
+     "b": {
+      "c": 10,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 8,
+      "r": 7
+     },
+     "b": {
+      "c": 8,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 8,
+      "r": 7
+     },
+     "b": {
+      "c": 11,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 11,
+      "r": 4
+     },
+     "b": {
+      "c": 11,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 10,
+      "r": 1
+     },
+     "b": {
+      "c": 11,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 7
+     },
+     "b": {
+      "c": 8,
+      "r": 7
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 3
+     },
+     "b": {
+      "c": 8,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 4
+     },
+     "b": {
+      "c": 11,
+      "r": 4
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 2
+     },
+     "b": {
+      "c": 11,
+      "r": 2
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 1
+     },
+     "b": {
+      "c": 10,
+      "r": 1
+     },
+     "style": "solid"
+    }
+   ],
+   "solidMode": "add",
+   "solidNote": "辺を うすく おとす",
+   "metrics": {
+    "lines": 15,
+    "diagonals": 6,
+    "non45": 0,
+    "non45Gentle": 0,
+    "diagonalAngleKinds": 1,
+    "hasNon45": false,
+    "crossings": 0,
+    "components": 1,
+    "pointsUsed": 10,
+    "symmetry": [],
+    "hiddenLines": 5,
+    "bboxW": 11,
+    "bboxH": 7
+   },
+   "provenance": {
+    "source": "blank",
+    "createdAt": "2026-12-09",
+    "label": "おく上の 辺を うすく おとす"
+   },
+   "gen": {
+    "kind": "manual"
+   },
+   "difficulty": {
+    "task": "solid",
+    "value": 43,
+    "auto": 43,
+    "parts": {
+     "E": 18,
+     "G": 10,
+     "hidden": 15
+    }
+   }
+  },
+  {
+   "id": "solid-lv5-vol3-p08",
+   "grid": {
+    "type": "solid",
+    "cols": 12,
+    "rows": 11
+   },
+   "edges": [],
+   "solidEdges": [
+    {
+     "a": {
+      "c": 1,
+      "r": 9
+     },
+     "b": {
+      "c": 4,
+      "r": 6
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 9
+     },
+     "b": {
+      "c": 1,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 4
+     },
+     "b": {
+      "c": 4,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 6
+     },
+     "b": {
+      "c": 4,
+      "r": 1
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 10,
+      "r": 5
+     },
+     "b": {
+      "c": 10,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 4
+     },
+     "b": {
+      "c": 10,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 8
+     },
+     "b": {
+      "c": 7,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 8
+     },
+     "b": {
+      "c": 10,
+      "r": 5
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 4
+     },
+     "b": {
+      "c": 7,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 9
+     },
+     "b": {
+      "c": 5,
+      "r": 9
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 9
+     },
+     "b": {
+      "c": 7,
+      "r": 8
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 8,
+      "r": 6
+     },
+     "b": {
+      "c": 10,
+      "r": 5
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 6
+     },
+     "b": {
+      "c": 8,
+      "r": 6
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 1
+     },
+     "b": {
+      "c": 10,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 5,
+      "r": 9
+     },
+     "b": {
+      "c": 8,
+      "r": 6
+     },
+     "style": "dashed"
+    }
+   ],
+   "solidMode": "add",
+   "solidNote": "辺を うすく おとす",
+   "metrics": {
+    "lines": 15,
+    "diagonals": 7,
+    "non45": 2,
+    "non45Gentle": 2,
+    "diagonalAngleKinds": 2,
+    "hasNon45": true,
+    "crossings": 0,
+    "components": 1,
+    "pointsUsed": 10,
+    "symmetry": [],
+    "hiddenLines": 5,
+    "bboxW": 10,
+    "bboxH": 9
+   },
+   "provenance": {
+    "source": "blank",
+    "createdAt": "2026-12-09",
+    "label": "右下の 辺を うすく おとす"
+   },
+   "gen": {
+    "kind": "manual"
+   },
+   "difficulty": {
+    "task": "solid",
+    "value": 48.3,
+    "auto": 48.3,
+    "parts": {
+     "E": 23.5,
+     "G": 9.75,
+     "hidden": 15
+    }
+   }
+  },
+  {
+   "id": "solid-lv5-vol3-p09",
+   "grid": {
+    "type": "solid",
+    "cols": 11,
+    "rows": 12
+   },
+   "edges": [],
+   "solidEdges": [
+    {
+     "a": {
+      "c": 7,
+      "r": 4
+     },
+     "b": {
+      "c": 9,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 10
+     },
+     "b": {
+      "c": 4,
+      "r": 7
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 10
+     },
+     "b": {
+      "c": 1,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 4
+     },
+     "b": {
+      "c": 4,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 7
+     },
+     "b": {
+      "c": 4,
+      "r": 1
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 7
+     },
+     "b": {
+      "c": 7,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 7
+     },
+     "b": {
+      "c": 9,
+      "r": 5
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 9,
+      "r": 5
+     },
+     "b": {
+      "c": 9,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 10
+     },
+     "b": {
+      "c": 7,
+      "r": 7
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 4
+     },
+     "b": {
+      "c": 7,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 8,
+      "r": 5
+     },
+     "b": {
+      "c": 8,
+      "r": 1
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 7
+     },
+     "b": {
+      "c": 8,
+      "r": 5
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 1
+     },
+     "b": {
+      "c": 8,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 8,
+      "r": 1
+     },
+     "b": {
+      "c": 9,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 8,
+      "r": 5
+     },
+     "b": {
+      "c": 9,
+      "r": 5
+     },
+     "style": "dashed"
+    }
+   ],
+   "solidMode": "add",
+   "solidNote": "2か所 おとす",
+   "metrics": {
+    "lines": 15,
+    "diagonals": 7,
+    "non45": 2,
+    "non45Gentle": 2,
+    "diagonalAngleKinds": 2,
+    "hasNon45": true,
+    "crossings": 0,
+    "components": 1,
+    "pointsUsed": 10,
+    "symmetry": [],
+    "hiddenLines": 5,
+    "bboxW": 9,
+    "bboxH": 10
+   },
+   "provenance": {
+    "source": "blank",
+    "createdAt": "2026-12-09",
+    "label": "右下の 辺から 左下の 辺まで 切り、右おくの たての 辺も おとす"
+   },
+   "gen": {
+    "kind": "manual"
+   },
+   "difficulty": {
+    "task": "solid",
+    "value": 48.3,
+    "auto": 48.3,
+    "parts": {
+     "E": 23.5,
+     "G": 9.75,
+     "hidden": 15
+    }
+   }
+  },
+  {
+   "id": "solid-lv5-vol3-p10",
+   "grid": {
+    "type": "solid",
+    "cols": 10,
+    "rows": 11
+   },
+   "edges": [],
+   "solidEdges": [
+    {
+     "a": {
+      "c": 6,
+      "r": 9
+     },
+     "b": {
+      "c": 6,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 6,
+      "r": 9
+     },
+     "b": {
+      "c": 8,
+      "r": 7
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 8,
+      "r": 7
+     },
+     "b": {
+      "c": 8,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 6,
+      "r": 4
+     },
+     "b": {
+      "c": 8,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 9
+     },
+     "b": {
+      "c": 6,
+      "r": 9
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 4
+     },
+     "b": {
+      "c": 6,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 9
+     },
+     "b": {
+      "c": 1,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 2,
+      "r": 6
+     },
+     "b": {
+      "c": 7,
+      "r": 6
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 2,
+      "r": 6
+     },
+     "b": {
+      "c": 2,
+      "r": 1
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 2,
+      "r": 1
+     },
+     "b": {
+      "c": 7,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 6
+     },
+     "b": {
+      "c": 7,
+      "r": 1
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 9
+     },
+     "b": {
+      "c": 2,
+      "r": 6
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 6
+     },
+     "b": {
+      "c": 8,
+      "r": 7
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 1
+     },
+     "b": {
+      "c": 8,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 4
+     },
+     "b": {
+      "c": 2,
+      "r": 1
+     },
+     "style": "solid"
+    }
+   ],
+   "solidMode": "add",
+   "solidNote": "2か所 おとす",
+   "metrics": {
+    "lines": 15,
+    "diagonals": 6,
+    "non45": 2,
+    "non45Gentle": 0,
+    "diagonalAngleKinds": 2,
+    "hasNon45": true,
+    "crossings": 0,
+    "components": 1,
+    "pointsUsed": 10,
+    "symmetry": [],
+    "hiddenLines": 5,
+    "bboxW": 8,
+    "bboxH": 9
+   },
+   "provenance": {
+    "source": "blank",
+    "createdAt": "2026-12-09",
+    "label": "左てまえの たての 辺から 左おくの たての 辺まで 切り、右おくの たての 辺も おとす"
+   },
+   "gen": {
+    "kind": "manual"
+   },
+   "difficulty": {
+    "task": "solid",
+    "value": 48.8,
+    "auto": 48.8,
+    "parts": {
+     "E": 25,
+     "G": 8.75,
+     "hidden": 15
+    }
+   }
+  },
+  {
+   "id": "solid-lv5-vol3-p11",
+   "grid": {
+    "type": "solid",
+    "cols": 12,
+    "rows": 11
+   },
+   "edges": [],
+   "solidEdges": [
+    {
+     "a": {
+      "c": 4,
+      "r": 6
+     },
+     "b": {
+      "c": 4,
+      "r": 2
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 3
+     },
+     "b": {
+      "c": 9,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 9
+     },
+     "b": {
+      "c": 4,
+      "r": 6
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 9
+     },
+     "b": {
+      "c": 1,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 3
+     },
+     "b": {
+      "c": 3,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 1
+     },
+     "b": {
+      "c": 4,
+      "r": 2
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 9,
+      "r": 1
+     },
+     "b": {
+      "c": 10,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 7
+     },
+     "b": {
+      "c": 7,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 7
+     },
+     "b": {
+      "c": 10,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 10,
+      "r": 4
+     },
+     "b": {
+      "c": 10,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 9
+     },
+     "b": {
+      "c": 7,
+      "r": 7
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 3
+     },
+     "b": {
+      "c": 7,
+      "r": 3
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 6
+     },
+     "b": {
+      "c": 10,
+      "r": 4
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 2
+     },
+     "b": {
+      "c": 10,
+      "r": 2
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 1
+     },
+     "b": {
+      "c": 9,
+      "r": 1
+     },
+     "style": "solid"
+    }
+   ],
+   "solidMode": "add",
+   "solidNote": "2か所 おとす",
+   "metrics": {
+    "lines": 15,
+    "diagonals": 8,
+    "non45": 2,
+    "non45Gentle": 0,
+    "diagonalAngleKinds": 2,
+    "hasNon45": true,
+    "crossings": 0,
+    "components": 1,
+    "pointsUsed": 10,
+    "symmetry": [],
+    "hiddenLines": 5,
+    "bboxW": 10,
+    "bboxH": 9
+   },
+   "provenance": {
+    "source": "blank",
+    "createdAt": "2026-12-09",
+    "label": "右下の 辺から 左下の 辺まで 切り、おく上の 辺も おとす"
+   },
+   "gen": {
+    "kind": "manual"
+   },
+   "difficulty": {
+    "task": "solid",
+    "value": 50.8,
+    "auto": 50.8,
+    "parts": {
+     "E": 26,
+     "G": 9.75,
+     "hidden": 15
+    }
+   }
+  },
+  {
+   "id": "solid-lv5-vol3-p12",
+   "grid": {
+    "type": "solid",
+    "cols": 11,
+    "rows": 12
+   },
+   "edges": [],
+   "solidEdges": [
+    {
+     "a": {
+      "c": 7,
+      "r": 10
+     },
+     "b": {
+      "c": 7,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 10
+     },
+     "b": {
+      "c": 9,
+      "r": 8
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 9,
+      "r": 8
+     },
+     "b": {
+      "c": 9,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 7,
+      "r": 4
+     },
+     "b": {
+      "c": 9,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 10
+     },
+     "b": {
+      "c": 4,
+      "r": 7
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 4
+     },
+     "b": {
+      "c": 7,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 10
+     },
+     "b": {
+      "c": 3,
+      "r": 4
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 1,
+      "r": 10
+     },
+     "b": {
+      "c": 7,
+      "r": 10
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 7
+     },
+     "b": {
+      "c": 8,
+      "r": 7
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 4,
+      "r": 7
+     },
+     "b": {
+      "c": 6,
+      "r": 1
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 6,
+      "r": 1
+     },
+     "b": {
+      "c": 8,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 8,
+      "r": 7
+     },
+     "b": {
+      "c": 8,
+      "r": 1
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 8,
+      "r": 7
+     },
+     "b": {
+      "c": 9,
+      "r": 8
+     },
+     "style": "dashed"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 4
+     },
+     "b": {
+      "c": 6,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 8,
+      "r": 1
+     },
+     "b": {
+      "c": 9,
+      "r": 2
+     },
+     "style": "solid"
+    }
+   ],
+   "solidMode": "add",
+   "solidNote": "2か所 おとす",
+   "metrics": {
+    "lines": 15,
+    "diagonals": 8,
+    "non45": 2,
+    "non45Gentle": 0,
+    "diagonalAngleKinds": 2,
+    "hasNon45": true,
+    "crossings": 0,
+    "components": 1,
+    "pointsUsed": 10,
+    "symmetry": [],
+    "hiddenLines": 5,
+    "bboxW": 9,
+    "bboxH": 10
+   },
+   "provenance": {
+    "source": "blank",
+    "createdAt": "2026-12-09",
+    "label": "左上の 辺から 左下の 辺まで 切り、右おくの たての 辺も おとす"
+   },
+   "gen": {
+    "kind": "manual"
+   },
+   "difficulty": {
+    "task": "solid",
+    "value": 50.8,
+    "auto": 50.8,
+    "parts": {
+     "E": 26,
+     "G": 9.75,
+     "hidden": 15
+    }
+   }
+  }
+ ],
+ "publishedAt": "2026-12-09"
+}

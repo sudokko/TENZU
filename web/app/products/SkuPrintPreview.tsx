@@ -18,9 +18,10 @@ import {
   opSegs, opWidth,
   type PaperKey, type LayoutPerPage, type PairLayout, type DotSize,
 } from "./print";
-import { mirrorEdges, type EdgeT, type Pt, type SolidEdge } from "./problems/schema";
+import { mirrorEdges, type EdgeT, type Pt } from "./problems/schema";
 import { composeKindOf, composeTriple, gapEdgesOf, type RenderProblem } from "./problems/render";
-import { buildSolidPageSvg, svgToPng, loadLogo } from "../maker-solid/solid-print";
+import { buildSolidPageSvg, buildSolidAnswerPageSvg, solidAnswerPageCount, solidUnitOf, svgToPng, loadLogo } from "../maker-solid/solid-print";
+import type { SolidRenderProblem } from "./problems/render";
 import { saveFile, isIOS } from "../lib/save-file";
 
 /* 型は problems/render.ts（SSOT）。既存 import 先の互換のため再輸出 */
@@ -547,7 +548,7 @@ export async function downloadAnswerPdf(
    そのまま流用（描画 SSOT を一元化）。square 経路（PreviewPage/downloadPdf）には触れない。 */
 const SOLID_DOT_SCALE: Record<DotSize, number> = { s: 0.6, m: 1.0, l: 1.3 };
 
-export type SolidRenderProblem = { cols: number; rows: number; edges: SolidEdge[] };
+export type { SolidRenderProblem };
 
 /* iOS は <a download> が効かず共有シート経由の保存になるため、DL ボタンの下に一言添える。
    navigator の参照は client でのみ有効＝マウント後に判定して hydration 差分を避ける。 */
@@ -584,13 +585,21 @@ function SolidPrintPreview({
     for (let i = 0; i < problems.length; i += effPerPage) ps.push(problems.slice(i, i + effPerPage));
     return ps.length ? ps : [[]];
   }, [problems, effPerPage]);
-  const pageCount = pages.length;
+  // 巻の中で点の間隔をそろえる基準の盤面。発展（かきたす巻）は巻の最後にこたえのページを足す。
+  const unit = useMemo(() => solidUnitOf(problems), [problems]);
+  const answerPages = solidAnswerPageCount(problems);
+  const pageCount = pages.length + answerPages;
 
-  const pageSvg = (page: SolidRenderProblem[], pageNo: number) =>
-    buildSolidPageSvg({
-      paper, problems: page, pageNo, pageCount, marginMm: MARGIN_MM,
-      problemsPerPage: effPerPage, pairLayout: pair, nameField, dotScale, logo: null, noDots,
-    });
+  const pageSvg = (page: SolidRenderProblem[], pageNo: number, logo: Awaited<ReturnType<typeof loadLogo>> | null = null) =>
+    pageNo > pages.length
+      ? buildSolidAnswerPageSvg({
+        paper, problems, answerPage: pageNo - pages.length, pageNo, pageCount, marginMm: MARGIN_MM, dotScale, logo, unit,
+      })
+      : buildSolidPageSvg({
+        paper, problems: page, pageNo, pageCount, marginMm: MARGIN_MM,
+        problemsPerPage: effPerPage, pairLayout: pair, nameField, dotScale, logo, noDots, unit,
+      });
+  const allPages = [...pages, ...Array.from({ length: answerPages }, () => [] as SolidRenderProblem[])];
 
   const selectPaper = (k: PaperKey) => {
     setPaperKey(k);
@@ -605,12 +614,9 @@ function SolidPrintPreview({
       const orientation = paper.landscape ? "landscape" : "portrait";
       const format: [number, number] = [Math.min(paper.w, paper.h), Math.max(paper.w, paper.h)];
       const doc = new jsPDF({ orientation, unit: "mm", format });
-      for (let pi = 0; pi < pages.length; pi++) {
+      for (let pi = 0; pi < allPages.length; pi++) {
         if (pi > 0) doc.addPage(format, orientation);
-        const svg = buildSolidPageSvg({
-          paper, problems: pages[pi], pageNo: pi + 1, pageCount: pages.length,
-          marginMm: MARGIN_MM, problemsPerPage: effPerPage, pairLayout: pair, nameField, dotScale, logo, noDots,
-        });
+        const svg = pageSvg(allPages[pi], pi + 1, logo);
         const png = await svgToPng(svg, paper.w, paper.h);
         doc.addImage(png, "PNG", 0, 0, paper.w, paper.h, undefined, "FAST");
       }
@@ -704,7 +710,7 @@ function SolidPrintPreview({
 
       <div className="spv-main">
         <div className="spv-pages">
-          {pages.map((page, pi) => (
+          {allPages.map((page, pi) => (
             <div key={`${paperKey}-${pair}-${effPerPage}-${nameField}-${dotSize}-${pi}`}
               className="spv-page" style={{ width: `${(Math.max(paper.w, paper.h) / 420) * 100 * (paper.w / Math.max(paper.w, paper.h))}%` }}
               dangerouslySetInnerHTML={{ __html: pageSvg(page, pi + 1) }} />

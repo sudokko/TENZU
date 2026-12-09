@@ -12,7 +12,7 @@ import Link from "next/link";
 import AddToCartButton from "../cart/AddToCartButton";
 import TrackViewItem from "./TrackViewItem";
 import SkuPrintPreview, { type SolidRenderProblem } from "./SkuPrintPreview";
-import { toRenderProblems, type RenderProblem } from "./problems/render";
+import { toRenderProblems, toSolidRenderProblems, type RenderProblem } from "./problems/render";
 import { PURCHASE_FAQ } from "./purchase-faq";
 import { makerByKey } from "./makers";
 import { MAKER_FIG } from "./maker-figs";
@@ -55,12 +55,7 @@ export default function SkuDetailPage({ task, vol }: { task: ProductTask; vol: V
   const renderProblems: RenderProblem[] | undefined = isSolid || !problemSet
     ? undefined : toRenderProblems(problemSet);
   const solidProblems: SolidRenderProblem[] | undefined = isSolid
-    ? problemSet?.problems
-        .filter((p) => p.grid.type === "solid")
-        .map((p) => {
-          const g = p.grid as { type: "solid"; cols: number; rows: number };
-          return { cols: g.cols, rows: g.rows, edges: p.solidEdges ?? [] };
-        })
+    ? (problemSet ? toSolidRenderProblems(problemSet) : undefined)
     : undefined;
 
   /* ラダー: タスクの存在 Lv ごとに 1 段（グリッドは Lv 内の巻から集約・各巻へのリンク付き） */
