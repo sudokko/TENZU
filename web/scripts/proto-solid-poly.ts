@@ -67,7 +67,7 @@ const pyramid = (x0: number, y0: number, x1: number, y1: number, z0: number, h: 
 );
 
 /* 見る向き。SX＝奥行き 1 が画面の横へ進む向き（1＝右・-1＝左）、SZ＝縦へ進む向き（1＝上から見下ろす・-1＝下から見上げる）。
-   既定は右・上（奥行きが右上 45°）。発展 Vol.3 だけ問題ごとに切り替える（specPrims の先頭の "V-1,1 " など） */
+   既定は右・上（奥行きが右上 45°）。問題ごとに切り替えられる（specPrims の先頭の "V-1,1 " など）。今の 9 巻は全部、既定の向き */
 let SX = 1, SZ = 1;
 const VIEW: V = [1, -1, 1];            // 視点の向き（右・手前・上から見る）
 const proj = (p: V): [number, number] => [p[0] + SX * p[1], p[2] + SZ * p[1]];
@@ -592,7 +592,24 @@ const CUBES2: typeof CUBES1 = [
   { label: "8この 大きい立方体", n: 8, prims: cells(...floor(2, 2), ...floor(2, 2, 1)) },
   { label: "6こ ならべて、おくの 左と右の上に 1こずつ", n: 8, prims: cells(...floor(3, 2), [0, 1, 1], [2, 1, 1]) },
 ];
-/* 基礎 Vol.3「切り取る」: 大きい立方体（正面 6×6・奥行き 3）から、直方体や小さな立方体を切り取る。
+/* 基礎 Vol.3「立方体 9〜12 個」: もっと積む。3 問×4 組（山とかいだん／トンネルと門／かべ／作品）。基礎はブロックだけの巻にする。
+   組の中は D の低い順。盤面が 15 マスをこえる形（十字の上の高い塔など）は使わない */
+const CUBES3: typeof CUBES1 = [
+  { label: "4こ 2れつの 上に 4こ", n: 12, prims: cells(...floor(4, 2), [1, 0, 1], [2, 0, 1], [1, 1, 1], [2, 1, 1]) },
+  { label: "おくへ 上がる かいだん", n: 12, prims: cells([0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 1, 1], [1, 1, 1], [0, 2, 0], [1, 2, 0], [0, 2, 1], [1, 2, 1], [0, 2, 2], [1, 2, 2]) },
+  { label: "5・3・1 の 山", n: 9, prims: cells([0, 0, 0], [1, 0, 0], [2, 0, 0], [3, 0, 0], [4, 0, 0], [1, 0, 1], [2, 0, 1], [3, 0, 1], [2, 0, 2]) },
+  { label: "おくへ ぬける トンネル", n: 12, prims: cells([0, 0, 0], [0, 1, 0], [3, 0, 0], [3, 1, 0], ...floor(4, 2, 1)) },
+  { label: "門の 上に 塔", n: 9, prims: cells([0, 0, 0], [0, 0, 1], [2, 0, 0], [2, 0, 1], [0, 0, 2], [1, 0, 2], [2, 0, 2], [1, 0, 3], [1, 0, 4]) },
+  { label: "3 本の 柱の 門", n: 11, prims: cells([0, 0, 0], [0, 0, 1], [2, 0, 0], [2, 0, 1], [4, 0, 0], [4, 0, 1], [0, 0, 2], [1, 0, 2], [2, 0, 2], [3, 0, 2], [4, 0, 2]) },
+  { label: "L字の かべ", n: 10, prims: cells([0, 2, 0], [1, 2, 0], [2, 2, 0], [0, 2, 1], [1, 2, 1], [2, 2, 1], [0, 0, 0], [0, 1, 0], [0, 0, 1], [0, 1, 1]) },
+  { label: "まどの ある かべ", n: 10, prims: cells([0, 0, 0], [1, 0, 0], [2, 0, 0], [3, 0, 0], [0, 0, 1], [3, 0, 1], [0, 0, 2], [1, 0, 2], [2, 0, 2], [3, 0, 2]) },
+  { label: "コの字の かべ", n: 10, prims: cells([0, 2, 0], [1, 2, 0], [2, 2, 0], [0, 2, 1], [1, 2, 1], [2, 2, 1], [0, 0, 0], [0, 1, 0], [2, 0, 0], [2, 1, 0]) },
+  { label: "おしろ", n: 12, prims: cells(...floor(3, 2), [0, 0, 1], [2, 0, 1], [0, 1, 1], [2, 1, 1], [0, 0, 2], [2, 0, 2]) },
+  { label: "ロボット", n: 11, prims: cells([0, 0, 0], [2, 0, 0], [0, 0, 1], [1, 0, 1], [2, 0, 1], [0, 0, 2], [1, 0, 2], [2, 0, 2], [-1, 0, 2], [3, 0, 2], [1, 0, 3]) },
+  { label: "いぬ", n: 9, prims: cells([0, 0, 0], [2, 0, 0], [0, 0, 1], [1, 0, 1], [2, 0, 1], [3, 0, 1], [3, 0, 2], [4, 0, 2], [0, 0, 2]) },
+];
+/* 応用 Vol.1「切り取る」: 大きい立方体（正面 6×6・奥行き 3）から、直方体や小さな立方体を切り取る。
+   ブロックの継ぎ目がない、まっすぐな面だけの形（応用は 切り取る → ななめの面 → とがった形 と、面の種類を 1 つずつ足す）。
    残った形を箱の集まりで表す（箱から箱を引くと、最大 6 個の箱に分かれる）。継ぎ目は描かない。 */
 type B6 = [number, number, number, number, number, number]; // x0 y0 z0 x1 y1 z1
 function boxMinus(a: B6, c: B6): B6[] {
@@ -654,6 +671,38 @@ function copyPage(no: number, total: number, B: { cols: number; rows: number }, 
   s += txt(A4.w - 18, A4.h - 12, 2.8, `P ${no} / ${total}`, { anchor: "end", fill: "#888" });
   return pageDoc(s);
 }
+/* 発展の紙面（かきたす）: 1 問目は例題＝点線つきのお手本を点線ごと写す。2 問目からは見える辺だけを出し、
+   写した図に見えない辺を点線でかきたす。点線の本数は書いておく（答え合わせの手がかり）。こたえは巻の最後にまとめる */
+function addPage(no: number, total: number, B: { cols: number; rows: number }, edges: SolidEdge[], example: boolean, sub: string, step: number): string {
+  const slot = 104, y1 = 42, gap = 14, y2 = y1 + slot + gap, cx = A4.w / 2;
+  const hidden = edges.filter((e) => e.style === "dashed").length;
+  let s = txt(18, 22, 6.2, example ? `もんだい ${no}（れいだい）` : `もんだい ${no}`, { bold: true });
+  s += txt(18, 30, 4.2, example ? "点線も いっしょに うつそう。点線は、うしろに かくれて 見えない 辺。" : `うつして、見えない 辺を 点線で かきたそう。（${hidden}本）`, { fill: "#333" });
+  s += txt(18, 36, 3.6, example ? `${sub}。見えない ところに でこぼこは ない、と かんがえます。` : sub, { fill: "#666" });
+  s += fixedPane(cx, y1 + slot / 2, step, B.cols, B.rows, example ? edges : edges.filter((e) => e.style === "solid"));
+  const ay = y1 + slot + 2;
+  s += `<path d="M${cx} ${ay} L${cx} ${ay + 10} M${cx - 3} ${ay + 7} L${cx} ${ay + 10} L${cx + 3} ${ay + 7}" fill="none" stroke="#1a1a1a" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s += fixedPane(cx, y2 + slot / 2, step, B.cols, B.rows, []);
+  s += txt(A4.w - 18, A4.h - 12, 2.8, `P ${no} / ${total}`, { anchor: "end", fill: "#888" });
+  return pageDoc(s);
+}
+function addAnswerPages(list: { no: number; B: { cols: number; rows: number; edges: SolidEdge[] } }[], first: number, total: number): string[] {
+  const per = 8, cell = 54, colW = 87, rowH = 63;
+  const step = Math.min(6, (cell - 4) / (Math.max(...list.flatMap((q) => [q.B.cols, q.B.rows])) - 1));
+  const pages: string[] = [];
+  for (let p = 0; p * per < list.length; p++) {
+    let s = txt(18, 22, 6.2, "こたえ", { bold: true });
+    s += txt(18, 30, 4.2, "点線は、うしろに かくれて 見えない 辺。", { fill: "#333" });
+    list.slice(p * per, (p + 1) * per).forEach(({ no, B }, i) => {
+      const x = 22 + (i % 2) * colW, y = 38 + Math.floor(i / 2) * rowH;
+      s += txt(x, y + 4, 4, `もんだい ${no}`, { bold: true });
+      s += fixedPane(x + colW / 2 - 6, y + 8 + cell / 2, step, B.cols, B.rows, B.edges);
+    });
+    s += txt(A4.w - 18, A4.h - 12, 2.8, `P ${first + p} / ${total}`, { anchor: "end", fill: "#888" });
+    pages.push(pageDoc(s));
+  }
+  return pages;
+}
 async function cubes(outDir: string, CUBES1x: typeof CUBES1, prefix: string, joints = true, sub?: string) {
   const bufs: Buffer[] = [];
   const tw = 380, th = Math.round(tw * A4.h / A4.w);
@@ -681,7 +730,7 @@ async function cubes(outDir: string, CUBES1x: typeof CUBES1, prefix: string, joi
   await fs.writeFile(path.join(outDir, `${prefix}-problems.json`), JSON.stringify(data, null, 2) + "\n");
 }
 
-/* ---- 応用 Vol.1「角柱」----
+/* ---- 発展 Vol.2「角柱」----
    底の多角形（頂点は整数）を、奥行き(y)・高さ(z)・左右(x) のどれかへ押し出す。
    頂点が整数なら線の端は必ず点に乗る。寸法で決まるのは「裏の辺が手前の辺に重ならないか」
    「面が真横から見えてつぶれないか」「裏の頂点が手前の線に乗らないか」の 3 つ。 */
@@ -733,7 +782,7 @@ function coneSpec(sp: string): Prim {
   return prim([...pp.map((p) => at(conv(p), 0)), ...top.map((p) => at(conv(p), len))],
     [pp.map((_, i) => i), pp.map((_, i) => n + i), ...pp.map((_, i) => [i, (i + 1) % n, n + ((i + 1) % n), n + i])]);
 }
-/* ---- 応用 Vol.3「ななめに切り取る」: 箱を平面で切った凸の立体 ----
+/* ---- 発展 Vol.3「ななめに切り取る」: 箱を平面で切った凸の立体 ----
    面（半空間）の一覧から頂点と面を作る。頂点＝3 枚の面の交点のうち、すべての面の内側にあるもの。
    面＝その平面に乗る頂点を、重心のまわりの角度で並べたもの。
    切る平面は 3 点で指定し、箱のまん中がある側を残す。点を箱の辺の上の整数の位置に取れば、
@@ -833,6 +882,56 @@ function prismSpec(sp: string): Prim {
   let pts = POLY[base].pts(vs.split(",").map(Number));
   if (t) pts = pts.map(([a, b]) => [b, a] as P2);
   return prismOf(axis, pts, Number(len));
+}
+/* 隠れ辺を「かきたす」問題に使えるか（答えが 1 つに決まるか）。見えないところに でこぼこは ない、と考える前提。
+   見える頂点＝手前を向いた面の頂点（図に かどとして出る）。見えない頂点は、決まった頂点 b から出る辺 (b, v) が、
+   見える辺のどれかと平行で同じ長さのときだけ決まる（向かい合う辺は平行で同じ長さ＝角柱の横の辺・箱の辺・平行四辺形の底）。
+   決まった頂点を足しながらくり返し、全部の頂点が決まれば 1 つに決まる。
+   切った箱は、面ごとに「見える線から位置が決まるか」で見る（箱を平面で切っただけ・見えないところに切り口はない、と考える）。
+   箱の面（軸に沿う面）は、見える頂点が 1 つ乗っていれば決まる。切り口は、見える辺（手前を向いた面との境目＝実線）が
+   平行でなく 2 本以上乗っていれば決まる。手前を向く切り口は辺が全部見えるので必ず決まる。裏を向く切り口は、
+   見える面を 2 か所以上で切っていれば決まり（例: 右おく上の角を奥行きだけ浅く切る）、1 か所だけなら決まらない
+   （例: 左おくのたての辺。上の面の切りあとしか見えず、下まで切ったか角だけかがわからない）。 */
+function hiddenUnique(spec: string): { verts: number; shown: number; unknown: number; openFace: number } | null {
+  const ps = specPrims(spec);
+  if (ps.length !== 1) return null;
+  const q = ps[0];
+  const front = q.planes.map((pl) => dot(pl.n, VIEW) > 1e-9);
+  const frontF = q.faces.filter((_, i) => front[i]);
+  const known = new Set<number>(frontF.flat());
+  const shown = known.size;
+  if (spec.startsWith("c|")) {
+    const hasEdge = (g: number[], a: number, b: number) => g.some((v, i) => { const w = g[(i + 1) % g.length]; return (v === a && w === b) || (v === b && w === a); });
+    let openFace = 0;
+    q.faces.forEach((f, fi) => {
+      if (front[fi]) return;
+      if (q.planes[fi].n.filter((c) => Math.abs(c) > 1e-9).length === 1) { if (!f.some((v) => known.has(v))) openFace++; return; }
+      const dirs: V[] = [];
+      for (let i = 0; i < f.length; i++) {
+        const a = f[i], b = f[(i + 1) % f.length];
+        if (q.faces.some((g, gi) => gi !== fi && front[gi] && hasEdge(g, a, b))) dirs.push(sub(q.verts[b], q.verts[a]));
+      }
+      if (!dirs.some((d, i) => dirs.slice(i + 1).some((e) => Math.hypot(...cross(d, e)) > 1e-9))) openFace++;
+    });
+    return { verts: q.verts.length, shown, unknown: 0, openFace };
+  }
+  const visVec: V[] = [];
+  for (const f of frontF) for (let i = 0; i < f.length; i++) visVec.push(sub(q.verts[f[(i + 1) % f.length]], q.verts[f[i]]));
+  const same = (a: V, b: V) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) < 1e-9;
+  for (let changed = true; changed;) {
+    changed = false;
+    for (let v = 0; v < q.verts.length; v++) {
+      if (known.has(v)) continue;
+      const ok = q.edges.some(([a, b]) => {
+        const o = a === v ? b : b === v ? a : -1;
+        if (o < 0 || !known.has(o)) return false;
+        const d = sub(q.verts[v], q.verts[o]);
+        return visVec.some((w) => same(w, d) || same(w, mul(d, -1)));
+      });
+      if (ok) { known.add(v); changed = true; }
+    }
+  }
+  return { verts: q.verts.length, shown, unknown: q.verts.length - known.size, openFace: 0 };
 }
 /* 1 つの凸の立体を調べる。null＝使えない寸法 */
 function prismStats(q: Prim) {
@@ -940,157 +1039,125 @@ async function ppreview(outDir: string, specsIn: string[]) {
   await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${cellsSvg.join("")}</svg>`)).png().toFile(path.join(outDir, "prism-preview.png"));
 }
 
-/* 応用 Vol.1「角柱」: 3 問×4 組（三角柱・五角柱・六角柱・八角柱）。全問、見えない辺を点線で出し、点線ごと写す。例題なし。
-   組の中は向きを変える: 立てて かどを手前に → 立てて 面を手前に → 底を正面に、が基本。
-   立てた角柱の底は、紙の上で見せたい形から逆算する（seen）。点線を出すので、底の頂点の左右位置は
-   すべてずらす（そろうと、裏のたての辺が手前のたての辺に重なって点線が消える）。 */
-const PRISM1: { theme: string; label: string; spec: string }[] = [
-  { theme: "三角柱", label: "立てた 三角柱（かどが 手前）", spec: "z|2,0;4,2;0,2|4" },
+/* 発展 Vol.2「角柱」: 3 問×4 組（三角柱・四角柱・五角柱・六角柱。角の数が 1 つずつ増える）。1 問目は例題（点線つきを写す）。2 問目からは見える辺だけを出し、
+   写して見えない辺を点線でかきたす（addPage）。角柱は、上と下の面が同じ形で横の辺が平行で同じ長さなので、底が 1 つ見えていれば答えが 1 つに決まる。
+   四角柱は箱（基礎）と同じに見えないよう、底を平行四辺形か台形にする。底が平行四辺形でも、立てて面を手前に向けると箱にしか見えないので使わない。
+   八角柱は点線が 7 本で重すぎ、組から外した。組の中は D の低い順。
+   点の間隔は、巻でいちばん大きい盤面で決まる。盤面は 11 マスまで（たては 10 マスまで）にして、小さい形は 9〜11 マスまで大きくする。 */
+const PRISM1: { theme: string; label: string; spec: string; note?: string }[] = [
+  { theme: "三角柱", label: "立てた 三角柱（かどが 手前）", spec: "z|3,0;6,3;0,3|4" },
+  { theme: "三角柱", label: "ねかせた 三角柱（テントの かたち）", spec: "tri:x:2,4:5" },
   { theme: "三角柱", label: "三角を 正面に むけた 三角柱", spec: "tri:y:4,3:3" },
-  { theme: "三角柱", label: "ねかせた 三角柱（テントの かたち）", spec: "tri:x:2,3:4" },
-  { theme: "五角柱", label: "立てた 五角柱（かどが 手前）", spec: "z|2,0;4,1;3,2;1,2;0,1|4" },
-  { theme: "五角柱", label: "立てた 五角柱（面が 手前）", spec: "z|1,0;3,0;4,1;2,2;0,1|4" },
-  { theme: "五角柱", label: "五角形を 正面に むけた 五角柱（いえの かたち）", spec: "pent:y:4,2,1:3" },
+  { theme: "四角柱", label: "かたむいた 四角柱（平行四辺形を 正面に むける）", spec: "y|0,0;4,0;5,3;1,3|2" },
+  { theme: "四角柱", label: "台形を 正面に むけた 四角柱", spec: "y|0,0;6,0;4,3;2,3|2" },
+  { theme: "四角柱", label: "立てた 四角柱（底は 平行四辺形）", spec: "z|3,0;7,2;4,3;0,1|4" },
+  { theme: "五角柱", label: "立てた 五角柱（面が 手前）", spec: "z|1,0;7,0;8,1;4,3;0,1|4" },
+  { theme: "五角柱", label: "五角形を 正面に むけた 五角柱（いえの かたち）", spec: "pent:y:4,2,1:4" },
+  { theme: "五角柱", label: "立てた 五角柱（かどが 手前）", spec: "z|4,0;8,2;7,3;1,3;0,2|4" },
   { theme: "六角柱", label: "立てた 六角柱（かどが 手前）", spec: "z|2,0;4,1;5,2;3,3;1,3;0,2|4" },
   { theme: "六角柱", label: "立てた 六角柱（面が 手前）", spec: "z|1,0;4,0;6,1;5,2;3,2;0,1|4" },
   { theme: "六角柱", label: "六角形を 正面に むけた 六角柱", spec: "hex:y:4,4,1:3" },
-  { theme: "八角柱", label: "立てた 八角柱", spec: "z|2,0;4,0;6,1;7,2;5,3;3,3;1,2;0,1|6" },
-  { theme: "八角柱", label: "ひらたい 八角柱", spec: "z|2,0;4,0;6,1;7,2;5,3;3,3;1,2;0,1|2" },
-  { theme: "八角柱", label: "八角形を 正面に むけた 八角柱", spec: "oct:y:6,6,2,1:3" },
 ];
-/* 応用 Vol.2「角錐」: 3 問×4 組（三角錐・四角錐・五角錐と六角錐・上を切った錐）。全問点線つき・例題なし。
-   組の中は、面を手前 → かどを手前 → 逆さ、で変える。ねかせた錐（底が正面・頂点が奥）は読めないので使わない。
+/* 発展 Vol.1「角錐」: 三角錐 2 問・四角錐 3 問・五角錐と六角錐 3 問・上を切った錐 4 問。1 問目は例題（点線つきを写す）。
+   2 問目からは見える辺だけを出し、写して見えない辺を点線でかきたす（addPage）。答えが 1 つに決まる形だけを使う（hiddenUnique）。
+   三角錐は、4 つの頂点が全部見える向きだけ（見えない頂点は、どこにあるか決まらない）。点線は残りの 1 本で軽いので、例題と 1 問だけにする。
+   底の頂点が隠れる四角錐・五角錐・錐台は、隠れた頂点が「見える辺と平行で同じ長さの辺」で決まる底にし、底の形を紙面に書く（note）。
+   五角形・六角形の底を、立てた錐で隠すと、頂点から出る線が近づきすぎる（10° 未満）。五角錐は長方形に三角をつけた底、六角錐は逆さにする。
+   八角錐・上を切った五角錐・上を切った三角錐は使えない（線が近づきすぎる／隠れた頂点が決まらない／点線が 1 本だけ）。
+   ねかせた錐（底が正面・頂点が奥）は読めないので使わない。組の中は D の低い順。
    錐台の上の面は、底を頂点の足へ半分だけ寄せた形。底の頂点と頂点の足の座標の偶奇をそろえると、上の面も点に乗る。
    四角の底は、まん中に頂点を置くと偶奇が合わない。頂点の足を奥の辺のまん中に置く。
-   頂点から底の頂点へ引く線どうしは 10° 以上ひらく（底の頂点の左右位置が近いと、点線と実線がほぼ重なる）。
-   六角錐は、立てたものと逆さのもので底を変える（同じ底で両方を満たすものがない）。 */
+   点の間隔は、巻でいちばん大きい盤面で決まる（13 マスが 1 問あると全部が小さくなる）。盤面は 9〜11 マスにそろえる。
+   たては 10 マスまで（11 マスだと、上の図と下の点の盤面のあいだが詰まる）。 */
 const PYRAMID1: typeof PRISM1 = [
-  { theme: "三角錐", label: "三角錐（面が 手前）", spec: "pz|0,0;4,0;2,2|2,1|4" },
-  { theme: "三角錐", label: "三角錐（かどが 手前）", spec: "pz|2,0;5,2;0,2|2,1|4" },
-  { theme: "三角錐", label: "さかさの 三角錐", spec: "pz|0,0;4,0;3,2|2,1|-4" },
-  { theme: "四角錐", label: "四角錐（面が 手前）", spec: "pz|0,0;4,0;6,2;2,2|3,1|4" },
-  { theme: "四角錐", label: "四角錐（かどが 手前）", spec: "pz|2,0;6,1;4,2;0,1|3,1|4" },
-  { theme: "四角錐", label: "さかさの 四角錐", spec: "pz|0,0;4,0;6,2;2,2|3,1|-4" },
-  { theme: "五角錐・六角錐", label: "五角錐", spec: "pz|0,1;3,0;6,1;4,2;2,2|3,1|4" },
-  { theme: "五角錐・六角錐", label: "六角錐", spec: "pz|1,0;4,0;7,1;5,2;3,2;0,1|4,1|4" },
-  { theme: "五角錐・六角錐", label: "さかさの 六角錐", spec: "pz|3,0;5,0;7,1;4,2;1,2;0,1|4,1|-4" },
-  { theme: "上を 切った 錐", label: "上を 切った 四角錐", spec: "fz|0,0;6,0;8,2;2,2|4,2|3" },
-  { theme: "上を 切った 錐", label: "上を 切った 五角錐", spec: "fz|4,0;8,2;6,4;2,4;0,2|4,2|4" },
-  { theme: "上を 切った 錐", label: "さかさの 上を 切った 六角錐", spec: "fz|2,0;6,0;8,2;6,4;2,4;0,2|4,2|-4" },
+  { theme: "三角錐", label: "三角錐（面が 手前）", spec: "pz|0,0;6,0;6,3|3,0|6" },
+  { theme: "三角錐", label: "三角錐（かどが 手前）", spec: "pz|3,0;7,3;0,3|4,1|6" },
+  { theme: "四角錐", note: "底は 長方形", label: "さかさの 四角錐", spec: "pz|0,0;5,0;8,3;3,3|4,1|-5" },
+  { theme: "四角錐", note: "底は 長方形", label: "四角錐（面が 手前）", spec: "pz|0,0;5,0;8,3;3,3|4,1|6" },
+  { theme: "四角錐", note: "底は ひし形", label: "四角錐（かどが 手前）", spec: "pz|4,0;9,1;6,2;1,1|5,1|6" },
+  { theme: "五角錐・六角錐", note: "底は、長方形に 三角を つけた 五角形", label: "五角錐", spec: "pz|2,0;6,0;8,2;4,2;0,1|4,1|5" },
+  { theme: "五角錐・六角錐", label: "さかさの 五角錐", spec: "pz|0,2;4,0;8,2;6,3;2,3|4,2|-6" },
+  { theme: "五角錐・六角錐", label: "さかさの 六角錐", spec: "pz|3,0;5,0;7,1;4,2;1,2;0,1|4,1|-6" },
+  { theme: "上を 切った 錐", note: "上と 下の 面は、大きさが ちがう 長方形", label: "上を 切った 四角錐", spec: "fz|0,0;6,0;8,2;2,2|4,2|5" },
+  { theme: "上を 切った 錐", note: "上と 下の 面は、大きさが ちがう 長方形", label: "さかさの 上を 切った 四角錐", spec: "fz|0,0;6,0;8,2;2,2|4,2|-6" },
+  { theme: "上を 切った 錐", note: "上と 下の 面は、大きさが ちがう ひし形", label: "さかさの 上を 切った 四角錐（かどが 手前）", spec: "fz|2,0;8,2;6,4;0,2|4,2|-4" },
+  { theme: "上を 切った 錐", note: "上と 下の 面は、大きさが ちがう 同じ かたち", label: "さかさの 上を 切った 六角錐", spec: "fz|2,0;6,0;8,2;6,4;2,4;0,2|4,2|-4" },
 ];
-/* 応用 Vol.3「ななめに切り取る」: 箱を平面で切った凸の立体。3 問×4 組。全問点線つき・例題なし。
-   組 1 は見える角、組 2 は見える辺、組 3 は見えない角と辺（点線の形が変わる）、組 4 は大きく・2 か所。
-   箱は問題ごとに変える（立方体 6×3×6・横長・縦長）。同じ箱を続けると輪郭も点線も同じ図が続く。
-   切り込みは奥行き方向 1〜2、幅と高さ方向 1〜3。奥行きと同じ 3 にすると、裏の辺が手前の辺に重なる。
-   右おく上の角は、切り口がほぼ真横を向いて読めないので使わない。 */
+/* 発展 Vol.3「ななめに切り取る」: 箱を平面で切った凸の立体。4 組＝角を おとす 2 問／大きく ななめに 切る 3 問／辺を うすく おとす 3 問／2か所 おとす 4 問。
+   1 問目は例題（点線つきを写す）。2 問目からは見える辺だけを出し、写して見えない辺を点線でかきたす（addPage）。
+   答えが 1 つに決まるのは、どの切り口も見える線から位置が決まるとき（hiddenUnique）。手前を向く切り口は必ず決まる。
+   裏を向く切り口は、見える面 2 つ以上に切りあとが出るときだけ決まる（見える面の輪郭の辺＝てまえ下・左てまえのたて・左上・おく上・右おくのたて・右下の辺と、右おく上の角）。
+   左おく上の角・左おくのたての辺・左下の辺・おく下の辺は、切りあとが 1 つの面にしか出ず決まらない。右てまえ下の角・左てまえ上の角を裏向きに切ると、線が近づきすぎる。
+   手前を向く切り口だけだと、点線はいつも箱の左おく下の角から出る 3 本になる（12-09 の版。オーナーに「1 パターンすぎる」と言われた）。
+   組ごとに答えの形を変える: 角＝3 本（そのまま・止まる）、大きく切る＝3 本のうち 1 本がななめ（ななめが下・左・おくの面へ 1 回ずつ）、
+   うすく おとす＝5 本（切った辺と平行な点線＋ななめ）、2か所＝大きく切る＋うすく おとす（5 本・問題 10 の形をオーナーが「これの延長がいい」と選んだ）。
+   2か所は、裏向きの角（右おく上）や角で止まる形と組むと難しすぎる（点線 6 本・D 60.8、4 本でも D 52.8 で「難しい」）。右おく上の角だけの問題も外した。
+   大きく切る辺（左てまえのたて・てまえ下・左上）と、うすく おとす辺（右おくのたて・おく上・右下）は重ねない（寸法ちがいにしない）。
+   上の辺を裏向きに大きく切る（上の面がなくなる）と、見える面が 2 つだけになって平らな絵に見えるので使わない。
+   組の中は D の低い順。D が並ぶとき（ウと問題 10）は、同じ切り方（右下の辺を大きく）が続かない順にする。
+   角の組は線が多くて D が大きく切る組より高く出るが、点線はまっすぐ 3 本でいちばんやさしいので先に置く。 */
 const CUT1: typeof PRISM1 = [
-  { theme: "角を 1つ おとす", label: "右てまえ上の 角を おとす", spec: "c|6,3,6|k:1,0,1:2,1,2" },
-  { theme: "角を 1つ おとす", label: "よこ長の はこの 左てまえ上の 角を おとす", spec: "c|8,3,4|k:0,0,1:2,1,2" },
-  { theme: "角を 1つ おとす", label: "たて長の はこの 右てまえ下の 角を おとす", spec: "c|4,3,7|k:1,0,0:2,1,2" },
-  { theme: "辺を おとす", label: "てまえ上の 辺を おとす", spec: "c|7,3,4|e:x:0,1:1,2" },
-  { theme: "辺を おとす", label: "右上の 辺を おとす", spec: "c|5,3,6|e:y:1,1:1,2" },
-  { theme: "辺を おとす", label: "右てまえの たての 辺を おとす", spec: "c|6,2,5|e:z:1,0:2,1" },
-  { theme: "見えない ところを おとす", label: "見えない 角を おとす", spec: "c|6,3,5|k:0,1,0:2,1,1" },
-  { theme: "見えない ところを おとす", label: "おく下の 辺を おとす", spec: "c|8,3,4|e:x:1,0:1,2" },
-  { theme: "見えない ところを おとす", label: "左おくの たての 辺を おとす", spec: "c|5,3,7|e:z:0,1:1,1" },
-  { theme: "大きく・2か所", label: "坂の かたちに 切る", spec: "c|8,3,5|e:x:0,1:2,5" },
-  { theme: "大きく・2か所", label: "上の 角を 2つ おとす", spec: "c|6,3,6|k:1,0,1:2,1,2;k:0,0,1:2,1,2" },
-  { theme: "大きく・2か所", label: "見える 角と 見えない 角を おとす", spec: "c|7,3,6|k:1,0,1:2,1,2;k:0,1,0:2,1,2" },
+  { theme: "角を おとす", label: "右てまえ上の 角を おとす", spec: "c|6,3,6|k:1,0,1:2,1,2" },
+  { theme: "角を おとす", label: "左てまえ下の 角を おとす（見えない 辺が 切り口で 止まる）", spec: "c|6,3,6|k:0,0,0:4,1,4" },
+  { theme: "大きく ななめに 切る", label: "左てまえの たての 辺から、左おくの たての 辺まで 切る", spec: "c|6,3,5|e:z:0,0:2,3" },
+  { theme: "大きく ななめに 切る", label: "てまえ下の 辺から、おく下の 辺まで 切る", spec: "c|6,3,6|e:x:0,0:3,2" },
+  { theme: "大きく ななめに 切る", label: "左上の 辺から、左下の 辺まで 切る", spec: "c|5,3,6|e:y:0,1:2,6" },
+  { theme: "辺を うすく おとす", label: "右おくの たての 辺を うすく おとす", spec: "c|6,3,5|e:z:1,1:2,1" },
+  { theme: "辺を うすく おとす", label: "おく上の 辺を うすく おとす", spec: "c|7,3,4|e:x:1,1:1,2" },
+  { theme: "辺を うすく おとす", label: "右下の 辺を うすく おとす", spec: "c|6,3,5|e:y:1,0:2,1" },
+  { theme: "2か所 おとす", label: "右下の 辺から 左下の 辺まで 切り、右おくの たての 辺も おとす", spec: "c|6,3,6|e:y:1,0:6,3;e:z:1,1:2,1" },
+  { theme: "2か所 おとす", label: "左てまえの たての 辺から 左おくの たての 辺まで 切り、右おくの たての 辺も おとす", spec: "c|7,3,5|e:z:0,0:2,3;e:z:1,1:2,1" },
+  { theme: "2か所 おとす", label: "右下の 辺から 左下の 辺まで 切り、おく上の 辺も おとす", spec: "c|6,3,6|e:y:1,0:6,2;e:x:1,1:1,2" },
+  { theme: "2か所 おとす", label: "左上の 辺から 左下の 辺まで 切り、右おくの たての 辺も おとす", spec: "c|6,3,6|e:y:0,1:2,6;e:z:1,1:2,1" },
 ];
-/* 発展 Vol.1「組み合わせ」: 箱・柱・錐・切った箱を面で接して組む。全問 3 部品以上。3 問×4 組
-   （台の上で柱に錐をのせる／箱に坂をつける／柱の上と下に錐／切った箱を組む）。写すだけ・点線なし。組の中は D の低い順。
-   点線を出さない代わりに、部品の数と線の数で重くする。いちばん軽い問題でも応用 Vol.3 の軽い問題（D 41）を下回らない。
-   部品は応用で写した形（角柱・角錐・切った箱）をそのまま使う。同じ部品を 2 つ並べるだけの形（四角錐 2 つ・ノコギリやね）は入れない。
-   部品の面が同じ平面に並ぶと、そこの線は消える（台の上の柱は、台を一回り大きくする）。
-   三角柱に三角錐をのせた形は、点線を消すと上がななめに削れた箱にしか見えないので使わない（上下に錐をつけても、とがった破片に見える）。
-   錐の頂点を、柱の手前のたての辺の真上に置かない（錐の辺と柱の辺が 1 本の線になる）。
-   四角錐の高さは、底の幅の半分・奥行きの半分と同じにしない（横の面が真横から見えて、錐の辺が箱の辺と一直線になる）。
-   四角錐どうし・四角錐と切った箱を並べると、手前の錐の辺が奥の線を点の間で切るので使えない。
-   錐台（すそ）をつけた形は、すそが床のように平たく広がって読めないので使わない。 */
-const HEXP = "2,0;4,0;6,1;4,2;2,2;0,1";
-const PENT = "2,0;4,1;3,2;1,2;0,1";
-const COMBO1: typeof PRISM1 = [
-  { theme: "台の 上で 柱に 錐を のせる", label: "台の 上に 箱と 四角錐", spec: "b|0,0,0,6,4,2 & b|1,1,2,5,3,5 & P|1,1,5,3,5,3" },
-  { theme: "台の 上で 柱に 錐を のせる", label: "台の 上に 五角柱と 五角錐", spec: `b|-2,-1,0,4,3,1 & z|${PENT}|3@0,0,1 & pz|${PENT}|1,1|4@0,0,4` },
-  { theme: "台の 上で 柱に 錐を のせる", label: "台の 上に 六角柱と 六角錐（えんぴつ）", spec: `b|-1,-1,0,5,3,1 & z|${HEXP}|5@0,0,1 & pz|${HEXP}|3,1|3@0,0,6` },
-  { theme: "箱に 坂を つける", label: "だんに 坂を たてかける", spec: "b|0,0,0,9,3,2 & b|0,0,2,3,3,6 & rtriL:y:5,2:2@3,1,2" },
-  { theme: "箱に 坂を つける", label: "四角錐を のせた 箱の 前に 坂", spec: "b|0,0,0,6,2,4 & P|0,0,6,2,4,4 & rtriR:x:2,4:3@1,-2,0" },
-  { theme: "箱に 坂を つける", label: "角を おとした 箱の 横に 坂", spec: "b|0,0,0,7,4,1 & c|3,2,4|k:0,0,1:2,1,1@0,1,1 & rtriL:y:4,2:2@3,1,1" },
-  { theme: "柱の 上と 下に 錐", label: "箱の 上と 下に 四角錐", spec: "b|0,0,0,4,2,3 & P|0,0,4,2,3,4 & P|0,0,4,2,0,-5" },
-  { theme: "柱の 上と 下に 錐", label: "五角柱の 上と 下に 五角錐", spec: `z|${PENT}|2 & pz|${PENT}|1,1|4@0,0,2 & pz|${PENT}|1,1|-3` },
-  { theme: "柱の 上と 下に 錐", label: "六角柱の 上と 下に 六角錐", spec: `z|${HEXP}|2 & pz|${HEXP}|3,1|3@0,0,2 & pz|${HEXP}|3,1|-3` },
-  { theme: "切った 箱を 組む", label: "台の 上に 辺を おとした 箱と 箱", spec: "b|0,0,0,8,4,1 & c|4,2,4|e:y:1,1:1,2@0,1,1 & b|5,1,1,7,3,3" },
-  { theme: "切った 箱を 組む", label: "台の 上に 辺を おとした 箱と 四角錐", spec: "b|0,0,0,6,5,1 & c|4,3,3|e:x:0,1:1,1@1,1,1 & P|1,2,5,4,4,3" },
-  { theme: "切った 箱を 組む", label: "台の 上に 切りかたの ちがう 箱 2つ", spec: "b|0,0,0,8,4,1 & c|4,2,4|e:y:0,1:1,2@0,1,1 & c|3,2,3|k:1,0,1:2,1,2@5,1,1" },
-];
-/* 発展 Vol.2「建物」: 3 問×4 組（家／家に足す／塔と門／大きい建物）。写すだけ・点線なし。組の中は D の低い順。
-   屋根は棟が奥行き方向の切妻（gy）か四角錐。棟が左右に走る切妻（gx）は、箱の上がななめに削れただけに見えるので使わない。
-   屋根の傾きは 3/2（幅 4・高さ 3）か 1/2。四角錐の高さは、底の幅の半分・奥行きの半分と同じにしない（横の面が真横から見える）。
-   えんとつは屋根に刺さず、壁の横に立てる（刺さった部分の線が出ない）。
-   「台の上に箱と四角錐」は発展 Vol.1 とかぶるので使わない。
-   家と塔は、塔を家の左に置く。塔の奥のたての辺が、家の屋根の頂点や斜めの線の途中（点の間）に落ちない寸法にする。
-   門の口は奥行きより広くする（狭いと、口の奥の角が手前の角に重なる）。ふたつの塔を橋でつなぐ形は、15 マスに収まる寸法がない。 */
+/* 応用 Vol.2「ななめの面」: 坂とやね。3 問×4 組（坂／やね／家に足す／3 つ以上組む）。写すだけ・点線なし。組の中は D の低い順。
+   錐は使わない（応用 Vol.3）。部品の面が同じ平面に並ぶと、そこの線は消える。
+   屋根は棟が奥行き方向の切妻（gy）か片流れ。棟が左右に走る切妻（gx）は、箱の上がななめに削れただけに見えるので使わない。
+   屋根の傾きは 3/2（幅 4・高さ 3）か 1/2。えんとつは屋根に刺さず、壁の横に立てる（刺さった部分の線が出ない）。
+   左がわの坂を 45° にしない（右上から見ると面が真横を向いて、1 本の線につぶれる）。左がわの坂は、面が裏を向いて三角だけが見える。
+   上にのせる箱の左はしを、下の箱の左はしから「上の箱の高さ」と同じだけずらさない（奥行きの辺が一直線になる。車の客室）。
+   すべり台の階段を 2 段にすると、階段のかどが坂の線に乗るので 1 段にする。 */
 const HOUSE = "b|0,0,0,4,4,3 & gy|0,4,0,4,3,3";
-const BUILD1: typeof PRISM1 = [
-  { theme: "家", label: "かたむいた やねの 家", spec: "b|0,0,0,6,4,3 & rtriR:x:4,2:6@0,0,3" },
-  { theme: "家", label: "四角錐の やねの 家", spec: "b|0,0,0,4,2,3 & P|0,0,4,2,3,3" },
-  { theme: "家", label: "切妻やねの 家", spec: HOUSE },
+const SLOPE1: typeof PRISM1 = [
+  { theme: "坂", label: "箱の 横に 坂", spec: "b|0,0,0,3,3,4 & rtriL:y:4,4:2@3,1,0" },
+  { theme: "坂", label: "箱の 前に 坂", spec: "b|0,0,0,4,3,3 & rtriR:x:3,3:3@1,-3,0" },
+  { theme: "坂", label: "すべり台", spec: "b|0,0,0,2,2,4 & rtriL:y:6,4:2@2,0,0 & b|-1,0,0,0,2,2" },
+  { theme: "やね", label: "テント", spec: "gy|0,4,0,4,0,3" },
+  { theme: "やね", label: "かたむいた やねの 家", spec: "b|0,0,0,6,4,3 & rtriR:x:4,2:6@0,0,3" },
+  { theme: "やね", label: "切妻やねの 家", spec: HOUSE },
   { theme: "家に 足す", label: "ものおきの ある 家", spec: `${HOUSE} & b|4,0,0,6,4,2` },
   { theme: "家に 足す", label: "えんとつの ある 家", spec: `${HOUSE} & b|4,1,0,5,2,6` },
   { theme: "家に 足す", label: "げんかんの ある 家", spec: `${HOUSE} & b|0,-2,0,4,0,2 & gy|0,4,-2,0,2,1` },
-  { theme: "塔と 門", label: "門", spec: "b|0,0,0,1,2,4 & b|5,0,0,6,2,4 & b|0,0,4,6,2,5" },
-  { theme: "塔と 門", label: "とんがり やねの 塔", spec: "b|0,0,0,4,2,7 & P|0,0,4,2,7,3" },
-  { theme: "塔と 門", label: "やねの ある 門", spec: "b|0,0,0,1,2,4 & b|5,0,0,6,2,4 & b|0,0,4,6,2,5 & P|0,0,6,2,5,4" },
+  { theme: "3つ いじょう 組む", label: "車", spec: "b|0,0,0,8,3,2 & b|3,0,2,6,3,4 & rtriL:y:2,2:3@6,0,2 & rtriR:y:1,2:3@2,0,2" },
+  { theme: "3つ いじょう 組む", label: "船", spec: "rtriR:y:1,2:3@-1,0,0 & b|0,0,0,5,3,2 & rtriL:y:2,2:3@5,0,0 & b|1,0,2,3,3,4" },
+  { theme: "3つ いじょう 組む", label: "ノコギリやねの 工場", spec: "b|0,0,0,8,3,2 & rtriR:y:4,2:3@0,0,2 & rtriR:y:4,2:3@4,0,2" },
+];
+/* 応用 Vol.3「とがった形」: 錐を使った形。3 問×4 組（柱に錐／箱に錐／錐を組み合わせる／大きい建物）。写すだけ・点線なし。組の中は D の低い順。
+   見えない辺をかきたす発展 Vol.1（角錐）の前に、錐を組んだ形で とがった頂点に慣れる。1 つだけの錐（四角錐だけ など）は発展に回す。
+   面を手前にした三角柱＋三角錐は、点線を消すと六角形にしか見えないので使わない。三角柱は かどを手前にする。
+   錐の頂点を、柱や箱の手前のたての辺の真上（紙の上で）に置かない（錐の辺と柱の辺が 1 本の線になる。ロケットの箱は幅 4・奥行き 2）。
+   四角錐の高さは、底の幅の半分・奥行きの半分と同じにしない（横の面が真横から見えて、錐の辺が箱の辺と一直線になる）。
+   台の上の六角柱は、台を一回り大きくする。家と塔は、塔を家の左に置き、塔の奥のたての辺が屋根の頂点や斜めの線の途中に落ちない寸法にする。
+   箱＋四角錐は 1 問（とんがりやねの塔）だけにする（寸法ちがいが続く）。 */
+const HEXP = "2,0;4,0;6,1;4,2;2,2;0,1";
+const POINT1: typeof PRISM1 = [
+  { theme: "柱に 錐を のせる", label: "三角柱に 三角錐", spec: "z|2,0;5,3;0,2|5 & pz|2,0;5,3;0,2|3,2|3@0,0,5" },
+  { theme: "柱に 錐を のせる", label: "五角柱に 五角錐", spec: "z|2,0;4,1;3,2;1,2;0,1|4 & pz|2,0;4,1;3,2;1,2;0,1|1,1|4@0,0,4" },
+  { theme: "柱に 錐を のせる", label: "六角柱に 六角錐（えんぴつ）", spec: `z|${HEXP}|6 & pz|${HEXP}|3,1|3@0,0,6` },
+  { theme: "箱に 錐を のせる", label: "とんがり やねの 塔", spec: "b|0,0,0,4,2,7 & P|0,0,4,2,7,3" },
+  { theme: "箱に 錐を のせる", label: "やねの ある 門", spec: "b|0,0,0,1,2,4 & b|5,0,0,6,2,4 & b|0,0,4,6,2,5 & P|0,0,6,2,5,4" },
+  { theme: "箱に 錐を のせる", label: "ロケット", spec: "b|0,0,0,4,2,6 & P|0,0,4,2,6,3 & rtriR:y:1,2:2@-1,0,0 & rtriL:y:1,2:2@4,0,0" },
+  { theme: "錐を 組み合わせる", label: "四角錐を 上下に 2つ（ダイヤ）", spec: "P|0,0,4,2,0,4 & P|0,0,4,2,0,-4" },
+  { theme: "錐を 組み合わせる", label: "箱の 上と 下に 四角錐", spec: "b|0,0,0,4,2,3 & P|0,0,4,2,3,4 & P|0,0,4,2,0,-4" },
+  { theme: "錐を 組み合わせる", label: "台の 上に 六角柱と 六角錐", spec: `b|-1,-1,0,5,3,1 & z|${HEXP}|5@0,0,1 & pz|${HEXP}|3,1|3@0,0,6` },
   { theme: "大きい 建物", label: "まん中に 塔の ある 学校", spec: "b|0,0,0,10,2,3 & b|3,0,3,7,2,6 & P|3,0,7,2,6,3" },
   { theme: "大きい 建物", label: "家と 塔", spec: "b|0,0,0,4,4,3 & gy|0,4,0,4,3,1 & b|-4,0,0,0,2,7 & P|-4,0,0,2,7,4" },
   { theme: "大きい 建物", label: "だんだんの 塔", spec: "b|0,0,0,8,4,2 & b|1,1,2,7,3,4 & b|2,1,4,6,3,6 & P|2,1,6,3,6,3" },
 ];
-/* 発展 Vol.3「向きを変えて見る」: 3 問×4 組。写すだけ・点線なし。組の中は D の低い順。
-   見る向きは 2 つに絞る: 左から（奥行きが左上・"V-1,1 "）と、下から見上げる（奥行きが右下・"V1,-1 "）。組の中で向きを混ぜない。
-   形は前の巻の重いほう（積み木・ノコギリやね・角を落とした立方体・建物）を使う。左右対称の形を左から見ると、前の巻の図の左右反転になる。
-   部品の座標（底を紙の上の形で決める角柱・錐も）は、右上から見た紙の上で決める。向きを変えても同じ立体を別の向きから見る。
-   柱に錐をのせた形（えんぴつなど）は、左から見ると辺が一直線に並ぶので使わない。
-   下から見ると、右おく下の角を落とした切り口が真横を向く（右上から見た右おく上の角と同じ）。下の角は、左てまえ・右てまえ・左おくを落とす。
-   台の上の六角柱は、台を六角柱より左右と前後に 1 ずつ大きくする（下から見ると、台のふちと六角柱の辺が重なる）。
-   発展の 3 巻目なので、D は建物の巻より上に置く（オーナー「発展にしては楽すぎる。難易度も他と比べてバランスを」）。
-   同じ形を巻の中で 2 回使わない。 */
-const VIEW1: typeof PRISM1 = [
-  { theme: "左から 見る", label: "6こ ならべて、おくの 左と右の 上に 1こずつ", spec: "V-1,1 b|0,0,0,6,2,2 & b|0,1,2,2,2,4 & b|4,1,2,6,2,4" },
-  { theme: "左から 見る", label: "ノコギリやね", spec: "V-1,1 b|0,0,0,6,3,2 & rtriL:y:3,2:3@0,0,2 & rtriL:y:3,2:3@3,0,2" },
-  { theme: "左から 見る", label: "角を 3つ おとした 立方体", spec: "V-1,1 c|6,3,6|k:0,0,1:2,1,2;k:1,0,1:2,1,2;k:0,0,0:2,1,2" },
-  { theme: "左から 見る 建物", label: "まん中に 塔の ある 学校", spec: "V-1,1 b|0,0,0,10,2,3 & b|3,0,3,7,2,6 & P|3,0,7,2,6,3" },
-  { theme: "左から 見る 建物", label: "だんだんの 塔", spec: "V-1,1 b|0,0,0,8,4,2 & b|1,1,2,7,3,4 & b|2,1,4,6,3,6 & P|2,1,6,3,6,3" },
-  { theme: "左から 見る 建物", label: "げんかんの ある 家", spec: `V-1,1 ${HOUSE} & b|0,-2,0,4,0,2 & gy|0,4,-2,0,2,1` },
-  { theme: "下から 見上げる", label: "やねの ある 門", spec: "V1,-1 b|0,0,0,1,2,4 & b|5,0,0,6,2,4 & b|0,0,4,6,2,5 & P|0,0,6,2,5,2" },
-  { theme: "下から 見上げる", label: "下の 角を 3つ おとした 立方体", spec: "V1,-1 c|6,3,6|k:1,0,0:2,1,2;k:0,0,0:2,1,2;k:0,1,0:2,1,2" },
-  { theme: "下から 見上げる", label: "テーブル", spec: "V1,-1 b|0,0,2,6,4,3 & b|0,0,0,1,1,2 & b|5,0,0,6,1,2 & b|0,3,0,1,4,2 & b|5,3,0,6,4,2" },
-  { theme: "下から 見上げる 建物", label: "のきの ある 家", spec: "V1,-1 b|1,1,0,3,3,3 & gy|0,4,0,4,3,3" },
-  { theme: "下から 見上げる 建物", label: "台の 上に 六角柱と 六角錐", spec: `V1,-1 b|-2,-1,0,6,3,1 & z|${HEXP}|4@0,0,1 & pz|${HEXP}|3,1|3@0,0,5` },
-  { theme: "下から 見上げる 建物", label: "家と 塔", spec: `V1,-1 ${HOUSE} & b|4,0,0,8,2,5 & P|4,0,8,2,5,4` },
-];
-/* 発展 Vol.4「総合」: ここまでの形（積み木・切った立方体・柱・錐・建物）を 1 つの図にまとめる。3 問×4 組。写すだけ・点線なし。
-   向きは組ごとにそろえる: 右上から 2 組・左から 1 組・下から見上げる 1 組。同じ形は巻の中で 2 回使わない。門は 3 問まで。
-   D は発展 Vol.3（中央 47.0）より上に置き、組の中は D の低い順。盤面は 15 マスまで（点の間隔 7.4mm）。
-   四角錐の底の幅は偶数にし、高さは底の幅の半分・奥行きの半分と同じにしない。
-   切った立方体は、見える角だけを落とす（右上から見て左おく下の角は見えない）。テーブルの上の六角柱は、天板のふちから 1 離す。
-   家を 2 つ並べるときは、うしろの家を奥へずらし、高さも変える（正面と屋根がそろうと 1 けんに見える）。 */
-const SOGO1: typeof PRISM1 = [
-  { theme: "形を 組む", label: "だんだんの 上に 四角錐", spec: "b|0,0,0,8,4,2 & b|1,0,2,7,3,4 & b|2,0,4,6,2,6 & P|2,0,6,2,6,3" },
-  { theme: "形を 組む", label: "角を 5つ おとした 立方体", spec: "c|6,3,6|k:1,0,1:2,1,2;k:0,0,1:2,1,2;k:0,1,1:2,1,2;k:1,0,0:2,1,2;k:1,1,0:2,1,2" },
-  { theme: "形を 組む", label: "テーブルの 上に えんぴつ", spec: `b|0,0,2,8,4,3 & b|0,0,0,1,1,2 & b|7,0,0,8,1,2 & b|0,3,0,1,4,2 & b|7,3,0,8,4,2 & z|${HEXP}|3@2,1,3 & pz|${HEXP}|3,1|3@2,1,6` },
-  { theme: "建物", label: "ノコギリやねの 工場と えんとつ", spec: "b|0,0,0,8,3,3 & rtriR:y:4,2:3@0,0,3 & rtriR:y:4,2:3@4,0,3 & b|-2,1,0,0,2,8" },
-  { theme: "建物", label: "門の おくに 家", spec: "b|0,0,0,1,1,3 & b|5,0,0,6,1,3 & b|0,0,3,6,1,4 & b|2,3,0,6,6,3 & gy|2,6,3,6,3,3" },
-  { theme: "建物", label: "家 ふたつと えんとつ（まちなみ）", spec: "b|0,0,0,4,3,3 & gy|0,4,0,3,3,1 & b|4,1,0,8,4,2 & gy|4,8,1,4,2,1 & b|-1,2,0,0,3,6" },
-  { theme: "左から 見る", label: "門の 上に 家", spec: "V-1,1 b|0,0,0,2,3,3 & b|4,0,0,6,3,3 & b|0,0,3,6,3,4 & b|1,0,4,5,3,6 & gy|1,5,0,3,6,3" },
-  { theme: "左から 見る", label: "かいだんの 上に 家", spec: "V-1,1 b|0,0,0,8,4,2 & b|2,0,2,8,4,4 & b|4,0,4,8,4,6 & gy|4,8,0,4,6,1" },
-  { theme: "左から 見る", label: "台の 上に 家と 塔", spec: "V-1,1 b|0,0,0,9,3,1 & b|1,0,1,5,3,3 & gy|1,5,0,3,3,1 & b|5,0,1,9,2,6 & P|5,0,9,2,6,4" },
-  { theme: "下から 見上げる", label: "やねの ある 大きい 門", spec: "V1,-1 b|0,0,0,2,2,6 & b|6,0,0,8,2,6 & b|0,0,6,8,2,7 & b|2,0,4,6,2,5 & P|0,0,8,2,7,3" },
-  { theme: "下から 見上げる", label: "はしの 上に 家", spec: "V1,-1 b|0,0,0,1,4,2 & b|7,0,0,8,4,2 & b|0,0,2,8,4,3 & b|2,1,3,6,3,6 & gy|2,6,1,3,6,3" },
-  { theme: "下から 見上げる", label: "テーブルの 上に 塔", spec: "V1,-1 b|0,0,2,6,5,3 & b|0,0,0,1,1,2 & b|5,0,0,6,1,2 & b|0,4,0,1,5,2 & b|5,4,0,6,5,2 & b|1,2,3,5,4,6 & P|1,2,5,4,6,4" },
-];
 async function polyVolume(outDir: string, LIST: typeof PRISM1, prefix: string, hidden = true) {
   const items = LIST.map((q) => {
-    const st = hidden ? specOk(q.spec) : true;   // 点線を出さない巻では、点線の重なりは見ない
+    const u = hidden ? hiddenUnique(q.spec) : null;   // かきたす巻は、答えが 1 つに決まる形だけ
+    const st = hidden ? specOk(q.spec) && !!u && !u.unknown && !u.openFace : true;   // 点線を出さない巻では、点線の重なりは見ない
     const segs = trace(specPrims(q.spec));
     const issues = lint(segs, hidden);             // 端が点に乗るか・別の物の辺が重ならないか・ほぼ重ならないか
     const B = toBoardRect(segs.filter((s) => hidden || s.style === "solid"), 1);
@@ -1104,12 +1171,18 @@ async function polyVolume(outDir: string, LIST: typeof PRISM1, prefix: string, h
   for (let i = 0; i < items.length; i++) {
     const q = items[i];
     const m = computeSolidMetrics(q.B.edges);
-    console.log(`${String(i + 1).padStart(2)} [${q.theme}] ${q.label}: 実線 ${q.B.edges.length - (m.hiddenLines ?? 0)}・点線 ${m.hiddenLines ?? 0}・D ${(baseDifficulty(m) + 3 * (m.hiddenLines ?? 0)).toFixed(1)}${q.ok ? "" : "・NG（約束に反する寸法）"}・盤面 ${q.B.cols}×${q.B.rows}${Math.max(q.B.cols, q.B.rows) > 15 ? "・NG（盤面が 15 マスをこえる）" : ""}`);
+    console.log(`${String(i + 1).padStart(2)} [${q.theme}] ${q.label}: 実線 ${q.B.edges.length - (m.hiddenLines ?? 0)}・点線 ${m.hiddenLines ?? 0}・D ${(baseDifficulty(m) + 3 * (m.hiddenLines ?? 0)).toFixed(1)}${q.ok ? "" : hidden ? "・NG（寸法か、答えが 1 つに決まらない）" : "・NG（約束に反する寸法）"}・盤面 ${q.B.cols}×${q.B.rows}${Math.max(q.B.cols, q.B.rows) > 15 ? "・NG（盤面が 15 マスをこえる）" : ""}`);
     for (const s of q.issues) console.log(`     NG ${s}`);
-    const buf = await sharp(Buffer.from(copyPage(i + 1, items.length, q.B, q.B.edges, hidden ? `${q.theme}。点線は、うしろに かくれて 見えない 辺` : q.theme, step))).png().toBuffer();
+    const sub = q.note ? `${q.theme}。${q.note}` : q.theme;
+    const nAns = hidden ? Math.ceil((items.length - 1) / 8) : 0;
+    const buf = await sharp(Buffer.from(hidden ? addPage(i + 1, items.length + nAns, q.B, q.B.edges, i === 0, sub, step) : copyPage(i + 1, items.length, q.B, q.B.edges, q.theme, step))).png().toBuffer();
     await fs.writeFile(path.join(outDir, `${prefix}-${String(i + 1).padStart(2, "0")}.png`), buf);
     bufs.push(await sharp(buf).resize({ width: tw }).png().toBuffer());
-    data.push({ no: i + 1, theme: q.theme, label: q.label, spec: q.spec, grid: { type: "solid", cols: q.B.cols, rows: q.B.rows }, solidEdges: q.B.edges });
+    data.push({ no: i + 1, theme: q.theme, label: q.label, spec: q.spec, ...(hidden ? { example: i === 0, note: q.note } : {}), grid: { type: "solid", cols: q.B.cols, rows: q.B.rows }, solidEdges: q.B.edges });
+  }
+  if (hidden) {
+    const ans = addAnswerPages(items.slice(1).map((q, k) => ({ no: k + 2, B: q.B })), items.length + 1, items.length + Math.ceil((items.length - 1) / 8));
+    for (let k = 0; k < ans.length; k++) await sharp(Buffer.from(ans[k])).png().toFile(path.join(outDir, `${prefix}-answer-${k + 1}.png`));
   }
   for (const [name, idx] of [["a", [0, 1, 2, 3, 4, 5]], ["b", [6, 7, 8, 9, 10, 11]]] as const) {
     await sharp({ create: { width: 3 * (tw + 8) + 8, height: 2 * (th + 8) + 8, channels: 3, background: "#cfcac0" } })
@@ -1118,6 +1191,53 @@ async function polyVolume(outDir: string, LIST: typeof PRISM1, prefix: string, h
   }
   await fs.writeFile(path.join(outDir, `${prefix}-problems.json`), JSON.stringify(data, null, 2) + "\n");
   console.log(bad ? `検査 NG ${bad} 問` : "検査 すべて合格");
+}
+
+/* 全巻の通し: 9 巻を段階の順に 1 枚へ並べる（1 段＝1 巻・12 問）。図は全巻で同じ縮尺にし、大きさも比べられるようにする。
+   各巻の *-problems.json を読むので、巻を出し直してから実行する。出力は tour.png */
+const CURRICULUM: { stage: string; name: string; prefix: string; hidden?: boolean }[] = [
+  { stage: "基礎 Vol.1", name: "立方体 1〜4 個", prefix: "cubes1" },
+  { stage: "基礎 Vol.2", name: "立方体 5〜8 個", prefix: "cubes2" },
+  { stage: "基礎 Vol.3", name: "立方体 9〜12 個", prefix: "cubes3" },
+  { stage: "応用 Vol.1", name: "切り取る", prefix: "carve1" },
+  { stage: "応用 Vol.2", name: "ななめの面", prefix: "slope1" },
+  { stage: "応用 Vol.3", name: "とがった形", prefix: "point1" },
+  { stage: "発展 Vol.1", name: "角錐", prefix: "pyramid1", hidden: true },
+  { stage: "発展 Vol.2", name: "角柱", prefix: "prism1", hidden: true },
+  { stage: "発展 Vol.3", name: "ななめに切り取る", prefix: "cut1", hidden: true },
+];
+async function tour(outDir: string) {
+  const cell = 132, gap = 10, capH = 20, headH = 30, padX = 16, stageGap = 26;
+  const unit = (cell - 10) / 15;                       // 1 マス。15 マスの盤面がセルに収まる
+  const med = (a: number[]) => { const b = [...a].sort((p, q) => p - q); return b.length % 2 ? b[(b.length - 1) / 2] : (b[b.length / 2 - 1] + b[b.length / 2]) / 2; };
+  const W = padX * 2 + 12 * cell + 11 * gap;
+  const parts: string[] = [];
+  let y = 14, prevStage = "";
+  for (const v of CURRICULUM) {
+    const stage = v.stage.slice(0, 2);
+    if (prevStage && stage !== prevStage) {
+      parts.push(`<line x1="${padX}" y1="${y + stageGap / 2 - 6}" x2="${W - padX}" y2="${y + stageGap / 2 - 6}" stroke="#9a9488" stroke-width="2"/>`);
+      y += stageGap;
+    }
+    prevStage = stage;
+    const data = JSON.parse(await fs.readFile(path.join(outDir, `${v.prefix}-problems.json`), "utf8")) as { no: number; grid: { cols: number; rows: number }; solidEdges: SolidEdge[] }[];
+    const Ds = data.map((q) => { const m = computeSolidMetrics(q.solidEdges); return baseDifficulty(m) + 3 * (m.hiddenLines ?? 0); });
+    const head = `${v.stage}　${v.name}（${v.hidden ? "見えない辺を点線でかきたす・1 問目は例題・図はこたえ" : "写すだけ・点線なし"}）　D 中央 ${med(Ds).toFixed(1)}・${Math.min(...Ds).toFixed(1)}〜${Math.max(...Ds).toFixed(1)}`;
+    console.log(head);
+    parts.push(txt(padX, y + 21, 19, head, { bold: true }));
+    y += headH;
+    data.forEach((q, i) => {
+      const x = padX + i * (cell + gap), cx = x + cell / 2, cy = y + cell / 2;
+      const x0 = cx - ((q.grid.cols - 1) * unit) / 2, y0 = cy - ((q.grid.rows - 1) * unit) / 2;
+      let s = `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="#faf8f3" stroke="#e2ddd2"/>`;
+      for (let r = 0; r < q.grid.rows; r++) for (let c = 0; c < q.grid.cols; c++) s += `<circle cx="${(x0 + c * unit).toFixed(1)}" cy="${(y0 + r * unit).toFixed(1)}" r="0.8" fill="#b8b2a6"/>`;
+      for (const e of q.solidEdges) s += `<line x1="${(x0 + e.a.c * unit).toFixed(1)}" y1="${(y0 + e.a.r * unit).toFixed(1)}" x2="${(x0 + e.b.c * unit).toFixed(1)}" y2="${(y0 + e.b.r * unit).toFixed(1)}" stroke="#222" stroke-width="1.5" stroke-linecap="round"${e.style === "dashed" ? ' stroke-dasharray="3 2.4"' : ""}/>`;
+      parts.push(s, txt(x + 4, y + cell + 15, 13, `${q.no}　D ${Ds[i].toFixed(1)}`, { fill: "#555" }));
+    });
+    y += cell + capH + 10;
+  }
+  const H = y + 6;
+  await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${parts.join("")}</svg>`)).png().toFile(path.join(outDir, "tour.png"));
 }
 
 /* 組み合わせの寸法の総当たり: 指定の中の A〜F を埋めて、lint（と点線の巻では点線の重なり）を通るものを D の低い順に並べる。
@@ -1192,11 +1312,11 @@ async function main() {
   if (only.includes("cubes")) { await cubes(outDir, CUBES1, "cubes1"); return; }
   if (only.includes("carve")) { await cubes(outDir, CARVE1, "carve1", false, "立方体から 切りとった かたち"); return; }
   if (only.includes("cubes2")) { await cubes(outDir, CUBES2, "cubes2"); return; }
+  if (only.includes("cubes3")) { await cubes(outDir, CUBES3, "cubes3"); return; }
   if (only.includes("prism")) { await polyVolume(outDir, PRISM1, "prism1"); return; }
-  if (only.includes("sogo")) { await polyVolume(outDir, SOGO1, "sogo1", false); return; }
-  if (only.includes("view")) { await polyVolume(outDir, VIEW1, "view1", false); return; }
-  if (only.includes("build")) { await polyVolume(outDir, BUILD1, "build1", false); return; }
-  if (only.includes("combo")) { await polyVolume(outDir, COMBO1, "combo1", false); return; }
+  if (only.includes("tour")) { await tour(outDir); return; }
+  if (only.includes("slope")) { await polyVolume(outDir, SLOPE1, "slope1", false); return; }
+  if (only.includes("point")) { await polyVolume(outDir, POINT1, "point1", false); return; }
   if (only.includes("cut")) { await polyVolume(outDir, CUT1, "cut1"); return; }
   if (only.includes("pyramid")) { await polyVolume(outDir, PYRAMID1, "pyramid1"); return; }
   if (only[0] === "csearch") { csearch(only.slice(1)); return; }
@@ -1210,6 +1330,21 @@ async function main() {
       const issues = lint(segs, !solidOnly);
       console.log(`${sp}\n  D ${(baseDifficulty(m) + 3 * (m.hiddenLines ?? 0)).toFixed(1)}・線 ${B.edges.length}・盤面 ${B.cols}×${B.rows}${!solidOnly && lastOverlap > 1e-6 ? "・点線が実線に重なる" : ""}`);
       for (const s of issues) console.log(`  NG ${s}`);
+    }
+    return;
+  }
+  if (only[0] === "ucheck") {                      // 隠れ辺が 1 つに決まるか。引数なしなら発展 3 巻の全問、あれば指定ごと
+    const lists: [string, typeof PRISM1][] = only.length > 1 ? [["指定", only.slice(1).map((sp) => ({ theme: "", label: sp, spec: sp }))]] : [["角錐", PYRAMID1], ["角柱", PRISM1], ["ななめに切り取る", CUT1]];
+    for (const [name, L] of lists) {
+      console.log(`== ${name}`);
+      L.forEach((q, i) => {
+        const u = hiddenUnique(q.spec);
+        const segs = trace(specPrims(q.spec));
+        const B = toBoardRect(segs, 1);
+        const m = computeSolidMetrics(B.edges);
+        const issues = lint(segs, true);
+        console.log(`${String(i + 1).padStart(2)} ${u && u.unknown === 0 && !u.openFace && !issues.length && specOk(q.spec) ? "OK" : "NG"} ${q.label}: 頂点 ${u?.verts}（見える ${u?.shown}・決まらない ${u?.unknown}${u?.openFace ? `・位置が決まらない面 ${u.openFace}` : ""}）・点線 ${m.hiddenLines}・D ${(baseDifficulty(m) + 3 * (m.hiddenLines ?? 0)).toFixed(1)}・盤面 ${B.cols}×${B.rows}${issues.length ? "・検査 NG " + issues.join("／") : ""}${specOk(q.spec) ? "" : "・寸法 NG"}`);
+      });
     }
     return;
   }
