@@ -49,7 +49,7 @@ export default async function BookPage() {
     <section className="book-section book-next" id="next" aria-labelledby="book-next-title">
       <p className="book-eyebrow">本の先にある7つの課題</p>
       <h2 id="book-next-title">写せたら、<br className="book-mobile-break" />次は形を変えて描く。</h2>
-      <p className="book-small">鏡にうつす・回す・重ねるなど、この本に入っていない7つの課題です。平面の課題は3×3から、立体はLv.3・9×9から始まります。</p>
+      <p className="book-small">鏡にうつす・回す・重ねるなど、この本に入っていない7つの課題です。平面の課題は3×3から、立体はLv.3の積み木（立方体1〜4こ）から始まります。</p>
       <div className="book-next-grid">{BOOK_NEXT.tasks.map((t) => <NextItem key={t.sku} {...t} group="tasks" />)}</div>
       <p className="book-small book-next-guide">どれから始めるか迷ったら、<Link href="/level-guide">レベル選びガイド</Link>へ。</p>
     </section>
