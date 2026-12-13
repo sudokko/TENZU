@@ -20,6 +20,14 @@ const argOf = (name: string) => { const i = process.argv.indexOf(name); return i
 const bookArg = argOf("--book");
 if (bookArg !== "first" && bookArg !== "second") throw new Error("Pass --book first|second");
 const which: "first" | "second" = bookArg;
+/** The month the book goes on sale (--edition 2027-02): on the colophon and on the notes that date the prices and coupons.
+ * Defaults to the month of the export, so the copy exported for the upload carries the month it goes on sale. */
+const EDITION = (() => {
+  const d = new Date(), s = argOf("--edition") ?? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  const m = /^(\d{4})-(\d{2})$/.exec(s);
+  if (!m || +m[2] < 1 || +m[2] > 12) throw new Error("Pass --edition as YYYY-MM, e.g. 2027-02");
+  return { year: +m[1], month: +m[2] };
+})();
 const SB = SERIES[which], OTHER = SERIES[which === "first" ? "second" : "first"];
 const OUT = argOf("--out") ? path.resolve(argOf("--out")!) : path.join(ROOT, "docs/drafts/kdp", SB.id);
 const MM = 72 / 25.4, LINE = BOOK.minLineMm;
@@ -181,13 +189,18 @@ function wrap(s: string, font: PDFFont, size: number, width: number) {
     let cur = "";
     for (const c of para) {
       if (cur && font.widthOfTextAtSize(cur + c, size) > width * MM) {
-        const run = /[0-9０-９°×]/.test(c) ? cur.match(/[0-9０-９°×]+$/)?.[0] ?? "" : "";
+        const run = /[0-9０-９°×%％]/.test(c) ? cur.match(/[0-9０-９°×%％]+$/)?.[0] ?? "" : "";
         // A closing mark never starts a line: carry the trailing closers (e.g. "）」") and the character before them.
         const carry = /[、。，．！？）」』】]/.test(c) ? cur.match(/[、。，．！？）」』】]*$/)![0].length + 1
           : /[（「『【]$/.test(cur) ? 1 : 0; // nor does an opening mark end one
-        if (carry && cur.length > carry) { lines.push(cur.slice(0, -carry)); cur = cur.slice(-carry); }
-        else if (run && run.length < cur.length) { lines.push(cur.slice(0, -run.length)); cur = run; } // keep "45°" and "5×5" whole
-        else { lines.push(cur); cur = ""; }
+        let k = carry && cur.length > carry ? carry : run && run.length < cur.length ? run.length : 0;
+        if (k) {
+          // Keep "45°", "5×5" and "100%" whole even when a closing mark pulls them down ("（100%）"), with an opening mark before them.
+          const num = /[0-9０-９°×%％]/;
+          if (num.test(cur[cur.length - k])) while (k < cur.length - 1 && num.test(cur[cur.length - k - 1])) k++;
+          while (k < cur.length - 1 && /[（「『【]/.test(cur[cur.length - k - 1])) k++;
+          lines.push(cur.slice(0, -k)); cur = cur.slice(-k);
+        } else { lines.push(cur); cur = ""; }
       }
       cur += c;
     }
@@ -485,7 +498,7 @@ function stageIntroduction(vi: number, asIntro = false) {
   text(page, c.fresh, x, 47.5 + dy + off, 15, "heading");
   const order = volumes.map((item, i) => ({ item, i })).filter(({ i }) => perVolume ? i === vi : pairKey(i) === pairKey(vi)).map(({ item, i }) => {
     const qs = questions.filter((q) => q.volumeIndex === i);
-    return perVolume ? `${qs[0].number}〜${qs[11].number}ばん（${qs[0].page}〜${qs[11].page}ページ）` : `${short(item.set.task)} ${qs[0].page}〜${qs[11].page}ページ`;
+    return perVolume ? `${qs[0].number}〜${qs[11].number}ばん（${introPage.get(introKey(i)) ?? qs[0].page}〜${qs[11].page}ページ）` : `${short(item.set.task)} ${qs[0].page}〜${qs[11].page}ページ`;
   }).join("  →  ");
   text(page, order, x + W - widthMm(order, 9, "heading"), 49 + dy + off, 9, "heading");
   const lead = asIntro ? 0 : leadProblems(vi);
@@ -509,7 +522,7 @@ function stageIntroduction(vi: number, asIntro = false) {
     return;
   }
   const noteTitle = which === "first" ? "利用上の注意" : "手が止まったら";
-  const noteBody = which === "first" ? "次のページの線や言葉が透けて見えることがあります。お子様が気にされる場合は、下敷きをひいてご利用ください。" : c.stuck;
+  const noteBody = which === "first" ? "次のページの線や言葉が透けて見えることがあります。お子さんが気になるときは、下敷きをひいてご利用ください。" : c.stuck;
   const boxY = whyEnd + 5, lines = wrap(noteBody, f.body, 9, W - 12).length, boxH = 12 + lines * 5;
   framedRect(page, x, boxY, W, boxH, grayscale(0.92));
   text(page, noteTitle, x + 7, boxY + 3, 10, "bold");
@@ -727,6 +740,7 @@ function benefitPage() {
 const COPY = PAGE_COPY[which];
 /** Resolves {page-id} references in copy to the planned page numbers: extra pages by id, fixed pages by kind. */
 const fillRefs = (s: string) => s.replace(/\{([a-z-]+)\}/g, (_, id: string) => {
+  if (id === "edition") return `${EDITION.year}年${EDITION.month}月`;
   // れいだいと解説のあるページ：本の最初の解説に、上がったレベルの説明ページ（intro）が加わる。
   if (id === "explanations") return [pageOf("explanations"), ...pages.map((p, i) => p.kind === "intro" ? i + 1 : 0).filter(Boolean)].join("・");
   const pn = extraPage.get(id) ?? pageOf(id);
@@ -775,10 +789,15 @@ function table(page: PDFPage, x: number, y: number, rows: readonly (readonly str
 }
 /** First problem (lowest D) of any published volume, for previews of the other book and the Web shelf. */
 /** The volume's problem of the given rank by D, easiest first. */
+/** The problem the book shows for a volume, where the easiest one is not the right face for it (rank 0 only).
+ * Solid: the easiest is a single cube, too plain to show what the task is; three stacked cubes show it (owner, 2026-12-13). */
+const SAMPLE_PICK: Record<string, string> = { "solid-lv3-vol1": "solid-lv3-vol1-p07" };
 function sampleOf(sku: string, rank = 0) {
   const set = PUBLISHED[sku], hit = volBySku(sku);
   if (!set || !hit) throw new Error(`Missing preview volume: ${sku}`);
-  const p = [...set.problems].sort((a, b) => (a.difficulty?.value ?? 0) - (b.difficulty?.value ?? 0))[rank];
+  const pick = rank === 0 && SAMPLE_PICK[sku] ? set.problems.find((q) => q.id === SAMPLE_PICK[sku]) : undefined;
+  if (rank === 0 && SAMPLE_PICK[sku] && !pick) throw new Error(`Sample ${SAMPLE_PICK[sku]} is not in ${sku}`);
+  const p = pick ?? [...set.problems].sort((a, b) => (a.difficulty?.value ?? 0) - (b.difficulty?.value ?? 0))[rank];
   const rendered = toRenderProblems({ ...set, problems: [p] })[0];
   return { p, rendered, hit };
 }
@@ -795,7 +814,8 @@ function preview(page: PDFPage, sku: string, x: number, y: number, w: number, h:
   paintProblemPdf(page, rendered, { x: x * MM, y: y * MM, width: w * MM, height: h * MM }, "horizontal",
     { minLineMm: LINE, monochrome: true, dotScale: 1, inkGray: INK, gapScale: rendered.compose ? 1 : 2.2, markerMaxPaneRatio: 0.23 });
 }
-const gridLabel = (sku: string) => { const g = PUBLISHED[sku].problems[0].grid; return g.type === "square" ? `${g.n}×${g.n}` : `${g.cols}×${g.rows}`; };
+// Solid boards differ problem by problem: label the one the book shows.
+const gridLabel = (sku: string) => { const g = PUBLISHED[sku].problems[0].grid.type === "solid" ? sampleOf(sku).p.grid : PUBLISHED[sku].problems[0].grid; return g.type === "square" ? `${g.n}×${g.n}` : `${g.cols}×${g.rows}`; };
 const childTask = (task: string) => `${short(task)}（${task === "solid" ? "立体模写" : PRODUCT_NAME[task]}）`;
 const PRODUCT_NAME: Record<string, string> = { copy: "模写", fill: "欠け補完", mirror: "鏡", translate: "移動", rotate: "回転",
   overlay: "かさね", decompose: "分解", fold: "折り重ね", solid: "立体模写" };
@@ -915,7 +935,13 @@ function siblingPages() {
   paragraph(page, "収録問題から、各課題のはじめの1問を縮小して掲載しています。", x, BOTTOM - 4, 150, 8, 4.4);
 }
 /** First volume of each moving task on the Web shelf; the book stops at copying (kdp-paperback §2.4・§6). */
-const WEB_TASK_ENTRY = ["mirror-lv2-vol1", "translate-lv2-vol1", "rotate-lv2-vol1", "overlay-lv2-vol1", "decompose-lv2-vol1", "fold-lv2-vol1", "solid-lv3-vol1"];
+/** Each of the seven tasks' first volume on the Web shelf (its lowest level, first volume): the trial problem, and the level and
+ * board printed with it. Read from the shelf, so the pages follow when the solid volumes are rebuilt (4 → 10 volumes). */
+const firstOnShelf = (task: string) => {
+  const live = LAUNCH_TASKS.find((t) => t.slug === task)!.vols.filter((v) => v.status === "live");
+  return live.filter((v) => v.lv === Math.min(...live.map((v) => v.lv)))[0].sku;
+};
+const WEB_TASK_ENTRY = ["mirror", "translate", "rotate", "overlay", "decompose", "fold", "solid"].map(firstOnShelf);
 function webTasksPages() {
   const c = PAGE_COPY.first.webTasks;
   {
@@ -1654,7 +1680,12 @@ function lineupA4Pages() {
   });
   fillRect(page, x, y + 0.5, 6, 4, grayscale(0.14)); text(page, c.legendBook, x + 8, y, 8.4);
   strokeRect(page, x + 30, y + 0.5, 6, 4, grayscale(0.6)); text(page, c.legendWeb, x + 38, y, 8.4);
-  if (y + 8 > 210) throw new Error(`Shelf overflows: ${(y + 8).toFixed(1)}`);
+  // 棚の巻数は書き出した月の Web の品ぞろえ。発売後に巻が増えても本は刷り直さないので、時点を添える。
+  // 凡例の右に置く（棚の下には QR の箱までの余白しかない）。
+  const nx = x + 38 + widthMm(c.legendWeb, 8.4) + 8, note = wrap(fillRefs(a.shelfNote), f.body, 7.6, x + w - nx);
+  note.forEach((l, i) => text(page, l, nx, y + i * 4.2, 7.6, "body", grayscale(0.4)));
+  const end = y + Math.max(8, (note.length - 1) * 4.2 + 4);
+  if (end > 210) throw new Error(`Shelf overflows: ${end.toFixed(1)}`);
   qrBox(page, x, 212, w, 22, c.moreTitle, c.moreBody, "https://tenzu.jp/products");
 }
 function lineupPage() {
@@ -1850,7 +1881,7 @@ function pricesPage() {
     stepBadge(page, i + 1, x, y - 0.6, 3);
     y = paragraph(page, st, x + 9, y, w - 9, 9.2, 5.2) + 2.4;
   });
-  y = paragraph(page, c.note, x, y + 1.5, w, 7.8, 4.2);
+  y = paragraph(page, fillRefs(c.note), x, y + 1.5, w, 7.8, 4.2);
   if (y > 203) throw new Error(`Prices page overflows: ${y.toFixed(1)}`);
   qrBox(page, x, 207, w, 27, c.shelfTitle, c.shelfBody, "https://tenzu.jp/products");
 }
@@ -1874,7 +1905,7 @@ function surveyPage() {
   text(page, c.couponFor, x + 5, y + 4, 8.5, "bold", white);
   text(page, c.couponTitle, x + 5, y + 10.5, 15, "bold", white);
   body.forEach((l, i) => text(page, l, x + 5, y + 21 + i * 4.8, 8.6, "body", white));
-  y = paragraph(page, c.note, x, y + bh + 4, w, 7.8, 4.2);
+  y = paragraph(page, fillRefs(c.note), x, y + bh + 4, w, 7.8, 4.2);
   if (y > 200) throw new Error(`Survey page overflows: ${y.toFixed(1)}`);
   qrBox(page, x, 204, w, 30, c.qrTitle, c.qrBody, "https://tenzu.jp/book/hajimete/bookenq");
 }
@@ -2071,8 +2102,8 @@ function afterwordColophon() {
   line(page, x, top, x + w, top, grayscale(0.14));
   text(page, SB.title, x, top + 6.4, 12, "bold");
   text(page, SB.subtitle, x, top + 13.7, 9.2);
-  text(page, "著者・編集・発行 TENZU / 初版 / 2026年", x, top + 22.5, 8.8);
-  text(page, "© 2026 TENZU. All rights reserved.", x, top + 28.8, 8, "body", grayscale(0.4));
+  text(page, `著者・編集・発行 TENZU / 初版 / ${EDITION.year}年`, x, top + 22.5, 8.8);
+  text(page, `© ${EDITION.year} TENZU. All rights reserved.`, x, top + 28.8, 8, "body", grayscale(0.4));
   const contact = "https://tenzu.jp/contact";
   urlText(page, contact, x + w - widthMm(contact, 8, "mono"), top + 28.4, 8);
   const end = paragraph(page, c.notice, x, top + 37.6, w, 8.2, 4.4);
@@ -2090,8 +2121,8 @@ function colophon() {
   paragraph(page, "TENZUは、点図形（点描写）プリントの専門店です。形を写す、動かす、重ねる。点の位置を考えながら線を引く時間を、家庭で無理なく続けられるように。", x, 95, 145, 10.5, 6.3);
   text(page, SB.title, x, 190, 12, "heading");
   text(page, SB.subtitle, x, 199, 8.5);
-  text(page, "著者・編集・発行 TENZU / 初版 / 2026年", x, 210, 7.5);
-  text(page, "© 2026 TENZU. All rights reserved. お問い合わせ：tenzu.jp/contact", x, 218, 7.5);
+  text(page, `著者・編集・発行 TENZU / 初版 / ${EDITION.year}年`, x, 210, 7.5);
+  text(page, `© ${EDITION.year} TENZU. All rights reserved. お問い合わせ：tenzu.jp/contact`, x, 218, 7.5);
   paragraph(page, "本書と特典PDFの転載・再配布・販売を禁じます。特典PDFは購入者の家庭内で、何度でも印刷して使えます。教室等での利用はお問い合わせください。", x, 226, 132, 7.5, 3.8);
 }
 

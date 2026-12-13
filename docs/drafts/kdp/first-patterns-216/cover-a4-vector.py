@@ -95,7 +95,8 @@ def clean(img, boxes):
         a[Y0:Y1, X0:X1] = reg
     return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 
-FRONT_BOXES = [((110, 44, 565, 74, 'fill') if LOGO else (270, 44, 400, 74, 'k')), (85, 108, 604, 160, 'k'), (64, 176, 664, 306, 'k'), (4, 304, 712, 458, 'k'),
+# The TENZU line and the rules beside it are erased together and redrawn centered on the front (the art sits about 7 mm left).
+FRONT_BOXES = [(110, 44, 565, 74, 'fill'), (85, 108, 604, 160, 'k'), (64, 176, 664, 306, 'k'), (4, 304, 712, 458, 'k'),
                # The original circle spans view x 550–705, y 460–610: erase a little wider, filling from the background around it
                (42, 488, 524, 564, 'k'), (540, 448, 724, 622, 'k'), (178, 850, 672, 922, 'k')]
 PILLS = [(64, 293, 143, 318), (170, 293, 250, 318), (279, 293, 355, 318), (389, 293, 468, 318), (492, 293, 576, 318), (602, 293, 688, 318)]
@@ -189,11 +190,17 @@ UF, UFy = (TRIM_W + BLEED) / 100, TRIM_H / 138.75
 fx = lambda c: FX0 + c * UF
 fy = lambda c: BLEED + c * UFy
 fs = lambda c: c * UF
+# The title and the TENZU line sit on the center of the trimmed front, not where the generated art put them: the art is
+# composed about 7 mm left, which left the title 5 mm from the spine fold. The art itself cannot move (the age circle is
+# 6 mm from the right trim), so only these lines move. Title: 11.9 mm from the spine, 12.1 mm from the right trim.
+TC = FX0 + TRIM_W / 2
 if not LOGO:
-    centered([{'t': 'T E N Z U', 's': fs(3), 'c': INK, 'f': 'plexb', 'tr': 0.1}], fx(45.4), top=fy(6.4))
+    centered([{'t': 'T E N Z U', 's': fs(3), 'c': INK, 'f': 'plexb', 'tr': 0.1}], TC, top=fy(6.4))
+    for a, b in [(TC - 22.2 - 39.0, TC - 22.2), (TC + 22.2, TC + 22.2 + 39.0)]:   # the rules either side of TENZU
+        page.draw_line(fitz.Point(a * MM, fy(59 / 7.38) * MM), fitz.Point(b * MM, fy(59 / 7.38) * MM), color=INK, width=0.45 * MM)
 centered([{'t': '運筆ができるようになったらこの一冊', 's': fs(3.85), 'c': INK}], fx(45.8), top=fy(15.7))
-draw([{'t': 'はじめての', 's': fs(15.2), 'c': INK}], fx(10.4), top=fy(25.2))
-draw([{'t': '点図形(点描写)', 's': fs(13.4), 'c': RED, 'sy': 1.2, 'tr': -0.02, 'trch': {'(': -0.12, ')': -0.12}}], fx(1.6), top=fy(42.6))
+draw([{'t': 'はじめての', 's': fs(15.2), 'c': INK}], fx(10.4) + 1.5, top=fy(25.2))
+draw([{'t': '点図形(点描写)', 's': fs(13.4), 'c': RED, 'sy': 1.2, 'tr': -0.02, 'trch': {'(': -0.12, ')': -0.12}}], fx(1.6) + 7.05, top=fy(42.6))
 draw([{'t': 'たす', 's': fs(6.4), 'c': INK}, {'t': '→', 's': fs(6.4), 'c': RED}, {'t': 'うつす', 's': fs(6.4), 'c': INK},
       {'t': '144', 's': fs(8.6), 'c': RED}, {'t': '問', 's': fs(6.4), 'c': INK}], fx(6.4), top=fy(67.4) - 2.5, gap=fs(6.4) * 0.12)   # 帯（view y 479.5〜567.5）の縦中央にそろえる
 # Same center and size as the original circle (view x 627.5, y 535, radius 77.5 → cqw = view / 7.38)
