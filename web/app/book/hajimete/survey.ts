@@ -17,7 +17,7 @@ export const AGES_LEGACY: Choice[] = [
 export const REASONS: Choice[] = [
   { value: "steps", label: "6段階で少しずつ難しくなる" }, { value: "order", label: "「たす」から「うつす」へ進む順番" },
   { value: "pdf", label: "特典PDFでくり返し印刷できる" }, { value: "genre", label: "点図形（点描写）の問題集を探していた" },
-  { value: "preview", label: "中身の見本を見て" }, { value: "value", label: "コスパがよかった（質問数が多く収録されていた）" },
+  { value: "preview", label: "中身の見本を見て" }, { value: "value", label: "コスパがよかった（問題数が多く収録されていた）" },
   { value: "word", label: "人にすすめられて" }, { value: "other", label: "そのほか" },
 ];
 export const REASON_OTHER = "other";
