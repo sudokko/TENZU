@@ -5,7 +5,8 @@
  * （開店から 2026-12-10 まで立体の巻の購入は 0。GA4 の purchase の itemId で確認）。
  * candidates も同じ 12 問（採用済み・同じ順）に置き換え、atelier から公開し直しても同じ巻が出るようにする。
  * 発展は、角錐・角柱・ななめに切り取る（試作 pyramid1・prism1・cut1 の 36 問）を混ぜ、3 巻とも
- * 点線つきのお手本を点線ごと写す形（solidMode=trace）にする（2026-12-13）。例題・こたえのページは置かない。 */
+ * 点線つきのお手本を点線ごと写す形（solidMode=trace）にする（2026-12-13）。例題・こたえのページは置かない。
+ * 基礎の 3 巻は、写したあと積み木の数をかぞえる問いをつける（solidMode=count・solidCount＝個数・こたえは巻の最後）。 */
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { writeCandidates, writePublished } from "../app/api/atelier/io";
@@ -28,7 +29,7 @@ const ADVANCED: { sku: string; picks: string[] }[] = [
 ];
 const POOL: Record<string, string> = { p: "pyramid1", r: "prism1", c: "cut1" };
 type ProtoProblem = {
-  no: number; label: string; theme?: string; note?: string; example?: boolean;
+  no: number; label: string; cubes?: number; theme?: string; note?: string; example?: boolean;
   grid: { type: "solid"; cols: number; rows: number }; solidEdges: SolidEdge[];
 };
 const CREATED = "2026-12-09";
@@ -42,6 +43,8 @@ for (const { sku, prefix } of VOLUMES) {
     grid: q.grid,
     edges: [],
     solidEdges: q.solidEdges,
+    // 基礎（積み木）は、写したあと積み木の数をかぞえる。個数は試作の cubes（見えない積み木もふくむ）
+    ...(prefix.startsWith("cubes") && q.cubes && { solidMode: "count" as const, solidCount: q.cubes }),
     metrics: undefined as unknown as Problem["metrics"], // writePublished（migrateSet）が辺から引き直す
     provenance: { source: "blank", createdAt: CREATED, label: q.label },
     gen: { kind: "manual" },

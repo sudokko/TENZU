@@ -557,10 +557,10 @@ async function preview(outDir: string, specs: string[]) {
 }
 
 /* ---- 基礎 Vol.1「立方体 1〜4 個」: 写すだけ・継ぎ目あり ----
-   立方体 1 個＝正面 2×2・奥行き 1（マス目 i,j,k に置く）。1 問目だけ大きい立方体を点線つきで出す。 */
+   立方体 1 個＝正面 2×2・奥行き 1（マス目 i,j,k に置く）。積み木の大きさは全問そろえる（1 問目の 1 個も同じ大きさ）。 */
 const cube = (i: number, j: number, k: number) => box(2 * i, j, 2 * k, 2 * i + 2, j + 1, 2 * k + 2);
 const CUBES1: { label: string; n: number; prims: Prim[]; hidden?: boolean }[] = [
-  { label: "立方体", n: 1, prims: [box(0, 0, 0, 4, 2, 4)] },
+  { label: "立方体", n: 1, prims: [cube(0, 0, 0)] },
   { label: "よこに 2こ", n: 2, prims: [cube(0, 0, 0), cube(1, 0, 0)] },
   { label: "うえに 2こ", n: 2, prims: [cube(0, 0, 0), cube(0, 0, 1)] },
   { label: "おくに 2こ", n: 2, prims: [cube(0, 0, 0), cube(0, 1, 0)] },

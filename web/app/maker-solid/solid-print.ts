@@ -103,11 +103,12 @@ export function solidPaneSvgString(
   return s;
 }
 
-/* no・mode は発展だけが使う。mode 未設定＝基礎・応用（見出しなし）。
-   trace＝点線つきのお手本を点線ごと写す（見出しに番号と「点線も点線のまま」の指示を出す） */
+/* no・mode・count は基礎と発展が使う。mode 未設定＝応用（見出しなし）。
+   trace＝発展。点線つきのお手本を点線ごと写す（見出しに番号と「点線も点線のまま」の指示を出す）
+   count＝基礎。写したあと積み木の数をかぞえる（見出しに答えを書く（　）。こたえは巻の最後） */
 export type SolidPageProblem = {
   cols: number; rows: number; edges: SEdge[];
-  no?: number; mode?: "trace";
+  no?: number; mode?: "trace" | "count"; count?: number;
 };
 export type SolidUnit = { cols: number; rows: number };
 
@@ -130,10 +131,20 @@ function fitText(x: number, y: number, t: string, size: number, maxW: number, fi
 export function solidCaption(p: SolidPageProblem): [string, string] | null {
   if (!p.mode) return null;
   const no = p.no ? `もんだい ${p.no}` : "もんだい";
+  if (p.mode === "count") return [`${no}　うつしたら、つみきが なんこ あるか かぞえよう。`, "見えない ところにも つみきが あるかも。うかんで いる つみきは ないよ。"];
   return [`${no}　点線も 点線の まま うつそう。`, "点線は、うしろに かくれて 見えない 辺。"];
 }
 const CAP_FS = 3.4, NOTE_FS = 2.9;
 const CAPTION_H = CAP_FS * 1.35 + NOTE_FS * 1.35 + 1.2;
+// 積み木の数を書く欄（書き込む点の欄の下・大きめの枠と「こ」）。幅＝「こたえ」15＋枠 24＋「こ」8
+const ANSWER_BOX_W = 24, ANSWER_BOX_H = 12, ANSWER_H = ANSWER_BOX_H + 4, ANSWER_ROW_W = 15 + ANSWER_BOX_W + 8;
+function answerBoxSvg(x: number, y: number): string {
+  let s = fitText(x, y + ANSWER_BOX_H * 0.68, "こたえ", 4, 20, "#222222", true);
+  const bx = x + 15;
+  s += `<rect x="${bx}" y="${y}" width="${ANSWER_BOX_W}" height="${ANSWER_BOX_H}" rx="1.5" fill="none" stroke="${PRINT_INK}" stroke-width="0.4"/>`;
+  s += fitText(bx + ANSWER_BOX_W + 2, y + ANSWER_BOX_H * 0.75, "こ", 6, 10, "#222222", true);
+  return s;
+}
 
 export function buildSolidPageSvg(opts: {
   paper: typeof PAPER[PaperKey];
@@ -157,7 +168,9 @@ export function buildSolidPageSvg(opts: {
   // セル割りは、このページで最も横長な図形のアスペクトに合わせる（幅広図形も収まるよう）。
   const pageAr = opts.unit ? gridAspect(opts.unit.cols, opts.unit.rows)
     : problems.reduce((m, p) => Math.max(m, gridAspect(p.cols, p.rows)), 0.1);
-  const capH = problems.some((p) => p.mode) ? CAPTION_H : 0;
+  // 見出しは上、答えの欄は下にとる（capH＝上下を合わせた、図に使えない高さ）
+  const topH = problems.some((p) => p.mode) ? CAPTION_H : 0;
+  const capH = topH + (problems.some((p) => p.mode === "count") ? ANSWER_H : 0);
   const { cols: gcols, rows: grows } = solidGridFor(problemsPerPage, pairLayout, W, H - footerH - nameH, marginMm, pageAr);
   const cellW = (W - marginMm * 2) / gcols;
   const cellH = (H - marginMm * 2 - footerH - nameH) / grows;
@@ -184,7 +197,7 @@ export function buildSolidPageSvg(opts: {
       body += fitText(tx, cy0 + pad + CAP_FS, cap[0], CAP_FS, tw, "#222222", true);
       if (cap[1]) body += fitText(tx, cy0 + pad + CAP_FS * 1.35 + NOTE_FS, cap[1], NOTE_FS, tw, "#666666");
     }
-    const cy = cy0 + capH;
+    const cy = cy0 + topH;
     if (pairLayout === "horizontal") {
       const pairW = pw * 2 + gap;
       const sx = cx + (cellW - pairW) / 2;
@@ -192,6 +205,7 @@ export function buildSolidPageSvg(opts: {
       body += solidPaneSvgString(sx, sy, pw, ph, p.cols, p.rows, p.edges, true, dotScale, showDots, false, step);
       body += solidPaneSvgString(sx + pw + gap, sy, pw, ph, p.cols, p.rows, [], false, dotScale, showDots, opts.noDots, step);
       body += `<path d="M0 0 L${aSize} 0 M${aSize - hd} ${-hd} L${aSize} 0 L${aSize - hd} ${hd}" transform="translate(${sx + pw + (gap - aSize) / 2},${sy + ph / 2})" fill="none" stroke="${PRINT_INK}" stroke-width="${Math.max(0.35, aSize * 0.04)}" stroke-linejoin="round" stroke-linecap="round"/>`;
+      if (p.mode === "count") body += answerBoxSvg(sx + pw + gap + (pw - ANSWER_ROW_W) / 2, sy + ph + 3);
     } else {
       const pairH = ph * 2 + gap;
       const sx = cx + (cellW - pw) / 2;
@@ -199,6 +213,7 @@ export function buildSolidPageSvg(opts: {
       body += solidPaneSvgString(sx, sy, pw, ph, p.cols, p.rows, p.edges, true, dotScale, showDots, false, step);
       body += solidPaneSvgString(sx, sy + ph + gap, pw, ph, p.cols, p.rows, [], false, dotScale, showDots, opts.noDots, step);
       body += `<path d="M0 0 L0 ${aSize} M${-hd} ${aSize - hd} L0 ${aSize} L${hd} ${aSize - hd}" transform="translate(${sx + pw / 2},${sy + ph + (gap - aSize) / 2})" fill="none" stroke="${PRINT_INK}" stroke-width="${Math.max(0.35, aSize * 0.04)}" stroke-linejoin="round" stroke-linecap="round"/>`;
+      if (p.mode === "count") body += answerBoxSvg(sx + (pw - ANSWER_ROW_W) / 2, sy + pairH + 3);
     }
   });
 
@@ -220,4 +235,46 @@ function pageSvgDoc(W: number, H: number, inner: string): string {
   const pxW = Math.round(W * PX_PER_MM);
   const pxH = Math.round(H * PX_PER_MM);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${pxW}" height="${pxH}"><rect width="${W}" height="${H}" fill="#FFFFFF"/>${inner}</svg>`;
+}
+
+/* ===================== 基礎のこたえ（巻の最後にまとめる） =====================
+   積み木の数をかぞえる問題（mode="count"）のお手本と個数を 1 枚に 8 問（たて 2×4・よこ 4×2）。
+   図の点の間隔は巻の中でそろえる（unit）。 */
+const ANSWERS_PER_PAGE = 8;
+export function solidAnswerProblems(problems: SolidPageProblem[]): SolidPageProblem[] {
+  return problems.filter((p) => p.mode === "count" && p.count !== undefined);
+}
+export function solidAnswerPageCount(problems: SolidPageProblem[]): number {
+  return Math.ceil(solidAnswerProblems(problems).length / ANSWERS_PER_PAGE);
+}
+export function buildSolidAnswerPageSvg(opts: {
+  paper: typeof PAPER[PaperKey];
+  problems: SolidPageProblem[];   // 巻の全問（個数のある問題だけを拾う）
+  answerPage: number;             // こたえの何枚目か（1 から）
+  pageNo: number;
+  pageCount: number;
+  marginMm: number;
+  dotScale: number;
+  logo: LogoInfo | null;
+  unit?: SolidUnit;
+}): string {
+  const { paper, marginMm, dotScale, logo } = opts;
+  const W = paper.w, H = paper.h;
+  const list = solidAnswerProblems(opts.problems).slice((opts.answerPage - 1) * ANSWERS_PER_PAGE, opts.answerPage * ANSWERS_PER_PAGE);
+  const cols = paper.landscape ? 4 : 2, rows = paper.landscape ? 2 : 4;
+  const headH = 14, footerH = 12, labelH = 6;
+  const cellW = (W - marginMm * 2) / cols, cellH = (H - marginMm * 2 - headH - footerH) / rows;
+  const u = opts.unit ?? solidUnitOf(list) ?? { cols: 2, rows: 2 };
+  const ar = gridAspect(u.cols, u.rows);
+  const pad = Math.min(cellW, cellH) * CELL_PAD;
+  const ph = Math.min((cellW - pad * 2) / ar, cellH - pad * 2 - labelH), pw = ph * ar;
+  const step = gridGeometry(0, 0, pw, ph, u.cols, u.rows).step;
+  let body = fitText(marginMm, marginMm + 6, "こたえ", 6, W - marginMm * 2, "#222222", true);
+  body += fitText(marginMm, marginMm + 11.5, "つみきの かず（見えない つみきも かぞえる）", 3.4, W - marginMm * 2, "#444444");
+  list.forEach((p, i) => {
+    const x = marginMm + (i % cols) * cellW, y = marginMm + headH + Math.floor(i / cols) * cellH;
+    body += fitText(x + pad, y + pad + 4, `${p.no ? `もんだい ${p.no}` : "もんだい"}　${p.count}こ`, 4, cellW - pad * 2, "#222222", true);
+    body += solidPaneSvgString(x + (cellW - pw) / 2, y + pad + labelH, pw, ph, p.cols, p.rows, p.edges, true, dotScale, true, false, step);
+  });
+  return pageSvgDoc(W, H, body + footerSvg(W, H, marginMm, logo, opts.pageNo, opts.pageCount));
 }

@@ -8,51 +8,29 @@
    "id": "solid-lv3-vol1-p01",
    "grid": {
     "type": "solid",
-    "cols": 9,
-    "rows": 9
+    "cols": 6,
+    "rows": 6
    },
    "edges": [],
    "solidEdges": [
     {
      "a": {
       "c": 1,
-      "r": 7
+      "r": 4
      },
      "b": {
-      "c": 5,
-      "r": 7
+      "c": 3,
+      "r": 4
      },
      "style": "solid"
     },
     {
      "a": {
-      "c": 5,
-      "r": 7
+      "c": 3,
+      "r": 4
      },
      "b": {
-      "c": 7,
-      "r": 5
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 5,
-      "r": 3
-     },
-     "b": {
-      "c": 7,
-      "r": 1
-     },
-     "style": "solid"
-    },
-    {
-     "a": {
-      "c": 1,
-      "r": 3
-     },
-     "b": {
-      "c": 5,
+      "c": 4,
       "r": 3
      },
      "style": "solid"
@@ -60,10 +38,10 @@
     {
      "a": {
       "c": 3,
-      "r": 1
+      "r": 2
      },
      "b": {
-      "c": 7,
+      "c": 4,
       "r": 1
      },
      "style": "solid"
@@ -71,48 +49,72 @@
     {
      "a": {
       "c": 1,
-      "r": 3
+      "r": 2
      },
      "b": {
       "c": 3,
+      "r": 2
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 2,
+      "r": 1
+     },
+     "b": {
+      "c": 4,
       "r": 1
      },
      "style": "solid"
     },
     {
      "a": {
-      "c": 5,
-      "r": 7
+      "c": 1,
+      "r": 2
      },
      "b": {
-      "c": 5,
-      "r": 3
+      "c": 2,
+      "r": 1
+     },
+     "style": "solid"
+    },
+    {
+     "a": {
+      "c": 3,
+      "r": 4
+     },
+     "b": {
+      "c": 3,
+      "r": 2
      },
      "style": "solid"
     },
     {
      "a": {
       "c": 1,
-      "r": 7
+      "r": 4
      },
      "b": {
       "c": 1,
-      "r": 3
+      "r": 2
      },
      "style": "solid"
     },
     {
      "a": {
-      "c": 7,
-      "r": 5
+      "c": 4,
+      "r": 3
      },
      "b": {
-      "c": 7,
+      "c": 4,
       "r": 1
      },
      "style": "solid"
     }
    ],
+   "solidMode": "count",
+   "solidCount": 1,
    "metrics": {
     "lines": 9,
     "diagonals": 3,
@@ -125,8 +127,8 @@
     "pointsUsed": 7,
     "symmetry": [],
     "hiddenLines": 0,
-    "bboxW": 7,
-    "bboxH": 7
+    "bboxW": 4,
+    "bboxH": 4
    },
    "provenance": {
     "source": "blank",
@@ -138,11 +140,11 @@
    },
    "difficulty": {
     "task": "solid",
-    "value": 17.5,
-    "auto": 17.5,
+    "value": 14.5,
+    "auto": 14.5,
     "parts": {
      "E": 10.5,
-     "G": 7,
+     "G": 4,
      "hidden": 0
     }
    }
@@ -278,6 +280,8 @@
      "style": "solid"
     }
    ],
+   "solidMode": "count",
+   "solidCount": 2,
    "metrics": {
     "lines": 11,
     "diagonals": 4,
@@ -443,6 +447,8 @@
      "style": "solid"
     }
    ],
+   "solidMode": "count",
+   "solidCount": 2,
    "metrics": {
     "lines": 11,
     "diagonals": 4,
@@ -608,6 +614,8 @@
      "style": "solid"
     }
    ],
+   "solidMode": "count",
+   "solidCount": 2,
    "metrics": {
     "lines": 11,
     "diagonals": 3,
@@ -795,6 +803,8 @@
      "style": "solid"
     }
    ],
+   "solidMode": "count",
+   "solidCount": 3,
    "metrics": {
     "lines": 13,
     "diagonals": 5,
@@ -982,6 +992,8 @@
      "style": "solid"
     }
    ],
+   "solidMode": "count",
+   "solidCount": 3,
    "metrics": {
     "lines": 13,
     "diagonals": 5,
@@ -1180,6 +1192,8 @@
      "style": "solid"
     }
    ],
+   "solidMode": "count",
+   "solidCount": 3,
    "metrics": {
     "lines": 14,
     "diagonals": 5,
@@ -1389,6 +1403,8 @@
      "style": "solid"
     }
    ],
+   "solidMode": "count",
+   "solidCount": 3,
    "metrics": {
     "lines": 15,
     "diagonals": 5,
@@ -1576,6 +1592,8 @@
      "style": "solid"
     }
    ],
+   "solidMode": "count",
+   "solidCount": 3,
    "metrics": {
     "lines": 13,
     "diagonals": 4,
@@ -1763,6 +1781,8 @@
      "style": "solid"
     }
    ],
+   "solidMode": "count",
+   "solidCount": 4,
    "metrics": {
     "lines": 13,
     "diagonals": 5,
@@ -2005,6 +2025,8 @@
      "style": "solid"
     }
    ],
+   "solidMode": "count",
+   "solidCount": 4,
    "metrics": {
     "lines": 18,
     "diagonals": 6,
@@ -2280,6 +2302,8 @@
      "style": "solid"
     }
    ],
+   "solidMode": "count",
+   "solidCount": 4,
    "metrics": {
     "lines": 21,
     "diagonals": 7,

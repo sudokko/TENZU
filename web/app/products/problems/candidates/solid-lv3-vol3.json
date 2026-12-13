@@ -266,6 +266,8 @@
      "style": "solid"
     }
    ],
+   "solidMode": "count",
+   "solidCount": 12,
    "metrics": {
     "lines": 23,
     "diagonals": 6,
@@ -609,6 +611,8 @@
      "style": "solid"
     }
    ],
+   "solidMode": "count",
+   "solidCount": 12,
    "metrics": {
     "lines": 27,
     "diagonals": 10,
@@ -952,6 +956,8 @@
      "style": "solid"
     }
    ],
+   "solidMode": "count",
+   "solidCount": 9,
    "metrics": {
     "lines": 27,
     "diagonals": 9,
@@ -1240,6 +1246,8 @@
      "style": "solid"
     }
    ],
+   "solidMode": "count",
+   "solidCount": 12,
    "metrics": {
     "lines": 22,
     "diagonals": 8,
@@ -1605,6 +1613,8 @@
      "style": "solid"
     }
    ],
+   "solidMode": "count",
+   "solidCount": 9,
    "metrics": {
     "lines": 29,
     "diagonals": 11,
@@ -1992,6 +2002,8 @@
      "style": "solid"
     }
    ],
+   "solidMode": "count",
+   "solidCount": 11,
    "metrics": {
     "lines": 31,
     "diagonals": 13,
@@ -2291,6 +2303,8 @@
      "style": "solid"
     }
    ],
+   "solidMode": "count",
+   "solidCount": 10,
    "metrics": {
     "lines": 23,
     "diagonals": 8,
@@ -2601,6 +2615,8 @@
      "style": "solid"
     }
    ],
+   "solidMode": "count",
+   "solidCount": 10,
    "metrics": {
     "lines": 24,
     "diagonals": 10,
@@ -2955,6 +2971,8 @@
      "style": "solid"
     }
    ],
+   "solidMode": "count",
+   "solidCount": 10,
    "metrics": {
     "lines": 28,
     "diagonals": 9,
@@ -3276,6 +3294,8 @@
      "style": "solid"
     }
    ],
+   "solidMode": "count",
+   "solidCount": 12,
    "metrics": {
     "lines": 25,
     "diagonals": 8,
@@ -3652,6 +3672,8 @@
      "style": "solid"
     }
    ],
+   "solidMode": "count",
+   "solidCount": 11,
    "metrics": {
     "lines": 30,
     "diagonals": 11,
@@ -4039,6 +4061,8 @@
      "style": "solid"
     }
    ],
+   "solidMode": "count",
+   "solidCount": 9,
    "metrics": {
     "lines": 31,
     "diagonals": 11,

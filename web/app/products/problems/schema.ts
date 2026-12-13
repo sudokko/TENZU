@@ -94,9 +94,11 @@ export type Problem = {
      solidEdges へ復帰する。紙面・サムネ・D はすべて solidEdges だけを見るので、
      ここに退避した時点で「出題では隠れ線なし・D も点線 0」になる（decisions §3.107）。 */
   solidHiddenParked?: SolidEdge[];
-  /* 立体の発展（点線つきのお手本を点線ごと写す巻）だけ "trace"。紙面に問題番号と点線の意味を出す。
-     未設定＝基礎・応用（見出しなし） */
-  solidMode?: "trace";
+  /* 立体の紙面の見出し。未設定＝応用（見出しなし）。
+     trace＝発展（点線つきのお手本を点線ごと写す。問題番号と点線の意味を出す）
+     count＝基礎（写したあと、積み木の数をかぞえる。こたえ＝solidCount は巻の最後にまとめる） */
+  solidMode?: "trace" | "count";
+  solidCount?: number;         // 基礎の積み木の数（見えない積み木もふくむ。うかんでいる積み木はない、と考える）
   inputB?: EdgeT[];            // 2図目（折り重ね fold の問題2 等）。単一図タスクは持たない
   answer?:
     | { mode: "explicit"; edges: EdgeT[] }
