@@ -94,11 +94,9 @@ export type Problem = {
      solidEdges へ復帰する。紙面・サムネ・D はすべて solidEdges だけを見るので、
      ここに退避した時点で「出題では隠れ線なし・D も点線 0」になる（decisions §3.107）。 */
   solidHiddenParked?: SolidEdge[];
-  /* 立体の発展（見えない辺をかきたす巻）専用。未設定＝お手本を点線ごと写す（基礎・応用）。
-     example＝例題（点線つきのお手本を点線ごと写す）／add＝お手本は見える辺だけ・写した図に見えない辺を
-     点線でかきたす（solidEdges の点線がこたえ・こたえは巻の最後にまとめる） */
-  solidMode?: "example" | "add";
-  solidNote?: string;          // 発展の紙面に出す形の名前と、答えを決める手がかり（「四角錐。底は 長方形」）
+  /* 立体の発展（点線つきのお手本を点線ごと写す巻）だけ "trace"。紙面に問題番号と点線の意味を出す。
+     未設定＝基礎・応用（見出しなし） */
+  solidMode?: "trace";
   inputB?: EdgeT[];            // 2図目（折り重ね fold の問題2 等）。単一図タスクは持たない
   answer?:
     | { mode: "explicit"; edges: EdgeT[] }

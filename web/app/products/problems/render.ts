@@ -40,10 +40,10 @@ export function composeKindOf(task: string): ComposeKind | undefined {
   return COMPOSE_TASKS.has(task) ? (task as ComposeKind) : undefined;
 }
 
-/* 立体の紙面描画単位。no・mode・note は発展（見えない辺をかきたす巻）だけが使う。 */
+/* 立体の紙面描画単位。no・mode は発展だけが使う（schema の solidMode）。 */
 export type SolidRenderProblem = {
   cols: number; rows: number; edges: SolidEdge[];
-  no?: number; mode?: "example" | "add"; note?: string;
+  no?: number; mode?: "trace";
 };
 
 /* published の立体セット → 紙面描画用の配列（商品詳細とサンクスページの共用）。 */
@@ -51,7 +51,6 @@ export function toSolidRenderProblems(set: SkuProblemSet): SolidRenderProblem[] 
   return set.problems.flatMap((p, i) => p.grid.type !== "solid" ? [] : [{
     cols: p.grid.cols, rows: p.grid.rows, edges: p.solidEdges ?? [], no: i + 1,
     ...(p.solidMode && { mode: p.solidMode }),
-    ...(p.solidNote && { note: p.solidNote }),
   }]);
 }
 

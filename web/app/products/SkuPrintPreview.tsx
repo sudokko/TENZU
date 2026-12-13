@@ -20,7 +20,7 @@ import {
 } from "./print";
 import { mirrorEdges, type EdgeT, type Pt } from "./problems/schema";
 import { composeKindOf, composeTriple, gapEdgesOf, type RenderProblem } from "./problems/render";
-import { buildSolidPageSvg, buildSolidAnswerPageSvg, solidAnswerPageCount, solidUnitOf, svgToPng, loadLogo } from "../maker-solid/solid-print";
+import { buildSolidPageSvg, solidUnitOf, svgToPng, loadLogo } from "../maker-solid/solid-print";
 import type { SolidRenderProblem } from "./problems/render";
 import { saveFile, isIOS } from "../lib/save-file";
 
@@ -585,21 +585,15 @@ function SolidPrintPreview({
     for (let i = 0; i < problems.length; i += effPerPage) ps.push(problems.slice(i, i + effPerPage));
     return ps.length ? ps : [[]];
   }, [problems, effPerPage]);
-  // 巻の中で点の間隔をそろえる基準の盤面。発展（かきたす巻）は巻の最後にこたえのページを足す。
+  // 巻の中で点の間隔をそろえる基準の盤面
   const unit = useMemo(() => solidUnitOf(problems), [problems]);
-  const answerPages = solidAnswerPageCount(problems);
-  const pageCount = pages.length + answerPages;
+  const pageCount = pages.length;
 
   const pageSvg = (page: SolidRenderProblem[], pageNo: number, logo: Awaited<ReturnType<typeof loadLogo>> | null = null) =>
-    pageNo > pages.length
-      ? buildSolidAnswerPageSvg({
-        paper, problems, answerPage: pageNo - pages.length, pageNo, pageCount, marginMm: MARGIN_MM, dotScale, logo, unit,
-      })
-      : buildSolidPageSvg({
-        paper, problems: page, pageNo, pageCount, marginMm: MARGIN_MM,
-        problemsPerPage: effPerPage, pairLayout: pair, nameField, dotScale, logo, noDots, unit,
-      });
-  const allPages = [...pages, ...Array.from({ length: answerPages }, () => [] as SolidRenderProblem[])];
+    buildSolidPageSvg({
+      paper, problems: page, pageNo, pageCount, marginMm: MARGIN_MM,
+      problemsPerPage: effPerPage, pairLayout: pair, nameField, dotScale, logo, noDots, unit,
+    });
 
   const selectPaper = (k: PaperKey) => {
     setPaperKey(k);
@@ -614,9 +608,9 @@ function SolidPrintPreview({
       const orientation = paper.landscape ? "landscape" : "portrait";
       const format: [number, number] = [Math.min(paper.w, paper.h), Math.max(paper.w, paper.h)];
       const doc = new jsPDF({ orientation, unit: "mm", format });
-      for (let pi = 0; pi < allPages.length; pi++) {
+      for (let pi = 0; pi < pages.length; pi++) {
         if (pi > 0) doc.addPage(format, orientation);
-        const svg = pageSvg(allPages[pi], pi + 1, logo);
+        const svg = pageSvg(pages[pi], pi + 1, logo);
         const png = await svgToPng(svg, paper.w, paper.h);
         doc.addImage(png, "PNG", 0, 0, paper.w, paper.h, undefined, "FAST");
       }
@@ -710,7 +704,7 @@ function SolidPrintPreview({
 
       <div className="spv-main">
         <div className="spv-pages">
-          {allPages.map((page, pi) => (
+          {pages.map((page, pi) => (
             <div key={`${paperKey}-${pair}-${effPerPage}-${nameField}-${dotSize}-${pi}`}
               className="spv-page" style={{ width: `${(Math.max(paper.w, paper.h) / 420) * 100 * (paper.w / Math.max(paper.w, paper.h))}%` }}
               dangerouslySetInnerHTML={{ __html: pageSvg(page, pi + 1) }} />
