@@ -177,7 +177,7 @@ export default function BookLanding({ children, banner }: { children: ReactNode;
   return <><SiteHeader />{banner}<main className="booklp">
     <section className="booklp-hero" aria-labelledby="booklp-title">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="booklp-cover" src={BOOK.cover} width={1075} height={1519} alt={`${BOOK.title}の表紙`} />
+      <img className="booklp-cover" src={BOOK.cover} width={1075} height={1520} alt={`${BOOK.title}の表紙`} />
       <h1 id="booklp-title">{BOOK.title}</h1>
       <p className="booklp-sub">{BOOK.subtitle}</p>
       <p className="booklp-price">¥{BOOK.price.toLocaleString("ja-JP")}<span>税込</span></p>
