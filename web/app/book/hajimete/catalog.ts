@@ -8,7 +8,7 @@ export const BOOK = {
   /** 売り場の表示価格（税込）。kdp-paperback.md §4 */
   price: 1320,
   /** Amazon の商品ページ。空にすると、紹介ページ（/book）は購入ボタンが「近日発売」になり検索に出ない。 */
-  amazonUrl: "https://www.amazon.co.jp/dp/B0HW7LGL27",
+  amazonUrl: "",
   lpHref: "/book",
   cover: "/assets/book/hajimete-cover.jpg",
   /** The page of the book that prints the receiving code (the owner's benefit page). */
