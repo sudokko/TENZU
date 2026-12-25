@@ -1,4 +1,4 @@
-/* Stripe Webhook（支払い確定 → 購入完了メール配送）。
+/* Stripe Webhook（支払い確定 → 購入完了メール配送＋オーナーへの購入通知）。
    - 署名検証には raw body が必須 → req.text() で生のまま取得（JSON パースしない）
    - 宛先メールは Stripe Checkout が収集した customer_details.email を使う
    - プリント（metadata.skus）= DL ページのリンクをメール（再 DL 用）
@@ -22,7 +22,7 @@
 import { NextRequest } from "next/server";
 import Stripe from "stripe";
 import { volBySku, volTitle } from "../../../products/data";
-import { sendPurchaseEmail, sendRestoreLink } from "../../../lib/email";
+import { sendOwnerPurchaseNotice, sendPurchaseEmail, sendRestoreLink } from "../../../lib/email";
 import { signMagic } from "../../../lib/auth";
 import { parseMakers } from "../../../lib/billing";
 import { makerByKey } from "../../../products/makers";
@@ -61,35 +61,61 @@ export async function POST(req: NextRequest) {
     event.type === "checkout.session.async_payment_succeeded"
   ) {
     const session = event.data.object as Stripe.Checkout.Session;
+    const email = session.customer_details?.email;
+    // 後払いの「申込だけ（unpaid）」はここで落ちる＝入金後の 2 通目で配送される
+    if (session.payment_status !== "paid" || !email) {
+      return Response.json({ received: true });
+    }
+
+    const skus = (session.metadata?.skus ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+    const makers = parseMakers(session.metadata);
+    const kind = skus.length > 0 ? "print" : makers.length > 0 ? "maker" : null;
+    const items =
+      kind === "print"
+        ? skus
+            .map((sku) => { const r = volBySku(sku); return r ? volTitle(r.task, r.vol) : null; })
+            .filter((t): t is string => Boolean(t))
+        : makers
+            .map((k) => makerByKey(k)?.name)
+            .filter((n): n is string => Boolean(n));
+
     try {
-      const email = session.customer_details?.email;
-      // 後払いの「申込だけ（unpaid）」はここで落ちる＝入金後の 2 通目で配送される
-      if (session.payment_status !== "paid" || !email) {
-        return Response.json({ received: true });
-      }
-
-      const skus = (session.metadata?.skus ?? "").split(",").map((s) => s.trim()).filter(Boolean);
-      const makers = parseMakers(session.metadata);
       const base = process.env.SITE_URL ?? req.nextUrl.origin;
-
-      if (skus.length > 0) {
+      if (kind === "print") {
         // プリント（payment mode・¥200）→ 再 DL ページのリンク。
-        const items = skus
-          .map((sku) => { const r = volBySku(sku); return r ? volTitle(r.task, r.vol) : null; })
-          .filter((t): t is string => Boolean(t));
         const downloadUrl = `${base}/checkout/success?session_id=${session.id}`;
         await sendPurchaseEmail({ to: email, downloadUrl, items });
-      } else if (makers.length > 0) {
+      } else if (kind === "maker") {
         // メーカー買い切り → 別端末復元のマジックリンク（所有は Stripe 履歴から再構成）。
-        const items = makers
-          .map((k) => makerByKey(k)?.name)
-          .filter((n): n is string => Boolean(n));
         const restoreUrl = `${base}/restore?t=${signMagic(email)}`;
         await sendRestoreLink({ to: email, restoreUrl, items });
       }
     } catch (e) {
       // 送信失敗してもエンドポイントを生かすため 200 で返す（運用はログで検知）
       console.error("[stripe webhook] purchase email failed:", e);
+    }
+
+    /* オーナーへの購入通知。購入者あてのメールとは別の try に分ける＝片方が落ちても
+       もう片方は送る。購入者あてを先に送るのは、届かないと困るのがそちらだから。 */
+    if (kind) {
+      try {
+        await sendOwnerPurchaseNotice({
+          kind,
+          items,
+          amount: session.amount_total,
+          discount: session.total_details?.amount_discount || undefined,
+          buyerEmail: email,
+          buyerName: session.customer_details?.name,
+          paidAt: new Date(event.created * 1000),
+          paymentId:
+            typeof session.payment_intent === "string"
+              ? session.payment_intent
+              : session.payment_intent?.id,
+          livemode: event.livemode,
+        });
+      } catch (e) {
+        console.error("[stripe webhook] owner notice failed:", e);
+      }
     }
   }
 

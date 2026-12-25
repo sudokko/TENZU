@@ -233,6 +233,86 @@ export async function sendSurveyMail(rows: [string, string][]): Promise<void> {
   await deliver({ to, subject: "【TENZU】本のアンケートに回答", text: textBody, html: htmlBody });
 }
 
+/* 購入が入ったことをオーナーへ知らせる（プリント・メーカー共通）。宛先は問い合わせと同じ
+   CONTACT_NOTIFY_EMAILS。Stripe Webhook が入金確定のたびに呼ぶ。
+   Reply-To は付けない＝この通知への返信が、うっかり購入者へ飛ばないようにする
+   （購入者へ連絡するときは本文のメールアドレスへ、窓口のアドレスから送る）。
+   テストモードの決済（staging・ローカル）は件名に（テスト）を付けて本番と見分ける。 */
+export async function sendOwnerPurchaseNotice(opts: {
+  kind: "print" | "maker";
+  items: string[]; // 巻名またはメーカー名
+  amount: number | null; // 支払い合計（円）
+  discount?: number; // 割引額（円・クーポンやまとめ買い）
+  buyerEmail: string;
+  buyerName?: string | null;
+  paidAt: Date;
+  paymentId?: string | null; // pi_...（Stripe 管理画面のリンク用）
+  livemode: boolean;
+}): Promise<void> {
+  const to = (process.env.CONTACT_NOTIFY_EMAILS ?? "tenzu.info@gmail.com,k-sudou@hotmail.co.jp")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (to.length === 0) throw new Error("CONTACT_NOTIFY_EMAILS 未設定");
+
+  const yen = (n: number) => `¥${n.toLocaleString("ja-JP")}`;
+  const amountLabel = opts.amount == null ? "（不明）" : yen(opts.amount);
+  const list = opts.items.length ? opts.items : ["（商品名を復元できませんでした）"];
+  const when = new Intl.DateTimeFormat("ja-JP", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit",
+  }).format(opts.paidAt);
+  const stripeUrl = opts.paymentId
+    ? `https://dashboard.stripe.com/${opts.livemode ? "" : "test/"}payments/${opts.paymentId}`
+    : null;
+
+  const rows: [string, string][] = [
+    ["日時", when],
+    ["種類", opts.kind === "maker" ? "メーカー買い切り" : "プリント"],
+    ["金額", opts.discount ? `${amountLabel}（割引 ${yen(opts.discount)}）` : amountLabel],
+    ["購入者", opts.buyerName ? `${opts.buyerName}（${opts.buyerEmail}）` : opts.buyerEmail],
+  ];
+  const test = opts.livemode ? "" : "（テスト）";
+  const lead = `TENZU で購入が入りました${test}。`;
+
+  const textBody = [
+    lead,
+    "",
+    ...rows.map(([k, v]) => `${k}: ${v}`),
+    "",
+    "商品:",
+    ...list.map((t) => `・${t}`),
+    ...(stripeUrl ? ["", "Stripe の取引:", stripeUrl] : []),
+    "",
+    "— TENZU 購入通知（Stripe Webhook）",
+  ].join("\n");
+
+  const htmlBody = `
+    <div style="font-family:sans-serif;line-height:1.7;color:#3A424E">
+      <p>${esc(lead)}</p>
+      <table style="border-collapse:collapse">
+        ${rows
+          .map(
+            ([k, v]) =>
+              `<tr><td style="padding:4px 16px 4px 0;color:#9AA0AA;white-space:nowrap">${esc(k)}</td><td style="padding:4px 0">${esc(v)}</td></tr>`,
+          )
+          .join("")}
+      </table>
+      <p style="margin-top:16px;color:#9AA0AA">商品:</p>
+      <ul>${list.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+      ${stripeUrl ? `<p><a href="${esc(stripeUrl)}" style="color:#2C6E7F">Stripe の取引を開く</a></p>` : ""}
+      <p style="font-size:12px;color:#9AA0AA">— TENZU 購入通知（Stripe Webhook）</p>
+    </div>`;
+
+  await deliver({
+    to,
+    subject: `【TENZU】購入が入りました${test} — ${amountLabel}・${list[0]}${list.length > 1 ? ` ほか${list.length - 1}点` : ""}`,
+    text: textBody,
+    html: htmlBody,
+  });
+}
+
 /* 購入したメーカーの別端末復元リンク（マジックリンク）。
    買い切り（payment mode）完了時・別端末からの復元時に送る。
    リンク先 = /restore?t=...（説明ページ → ボタンで POST /api/auth/verify → 所有を再 mint）。
