@@ -54,22 +54,11 @@ export default async function Home() {
         <Intro problem={sample.problems[3]} />
         <section id="news" className="spot inner">
           <h2>注目のお知らせ</h2>
-          <div className="announcements">
-            <Link href={BOOK.lpHref}>
-              <Image src={BOOK.cover} width={128} height={181} alt="" />
-              <div><em>TENZUの本</em><h3>{BOOK.title}</h3><p>{BOOK.subtitle}</p></div>
-              <span aria-hidden>›</span>
-            </Link>
-            <Link href="/articles/print-settings-guide">
-              <svg className="devices" viewBox="0 0 96 88" aria-hidden="true" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round" fill="none">
-                <rect x="5" y="12" width="74" height="52" rx="4" fill="white" />
-                <path d="M5 23H79M12 18h3m4 0h3m4 0h3M41 64v10M24 74h34M22 44l12-12 12 12v12H22z" />
-                <rect x="59" y="35" width="30" height="46" rx="4" fill="white" /><path d="M70 75h8M66 56l8-8 8 8-8 8z" />
-              </svg>
-              <div><em>印刷ガイド</em><h3>その子にちょうどいい<br />一枚の作り方</h3></div>
-              <span aria-hidden>›</span>
-            </Link>
-          </div>
+          <Link className="book-notice" href={BOOK.lpHref}>
+            <Image src={BOOK.cover} width={128} height={181} alt="" />
+            <div><em>TENZUの本</em><h3>{BOOK.title}</h3><p>{BOOK.subtitle}</p></div>
+            <span aria-hidden="true">›</span>
+          </Link>
         </section>
         <Samples samples={samples} />
         <Types />

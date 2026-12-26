@@ -59,21 +59,24 @@ function Pair({ problem, empty }: { problem: RenderProblem; empty?: boolean }) {
 }
 
 const demos = [
-  ["copy", "写す", "この形、写せるかな？", "お手本をよく見て、同じ位置の点を結びます。"],
-  ["rotate", "回す", "回すと、どんな形？", "右に90度回した形を思い浮かべて描きます。"],
-  ["overlay", "重ねる", "重ねると、どうなる？", "ふたつの形を重ねて、線を一枚に写します。"],
+  ["copy", "写す", "お手本をよく見て、同じ位置の点を結びます。"],
+  ["rotate", "回す", "右に90度回した形を思い浮かべて描きます。"],
+  ["overlay", "重ねる", "ふたつの形を重ねて、線を一枚に写します。"],
 ];
 
 export function Intro({ problem }: { problem: RenderProblem }) {
   const [kind, pick] = useState(0);
-  const [slug, , title, caption] = demos[kind];
+  const [slug, , caption] = demos[kind];
   return (
     <section className="opening">
       <div className="spread inner">
-        <div className="headline" aria-live="polite">
+        <div className="headline">
           <p className="eyebrow">幼児・小学生のためのプリント　全{TOTAL_KINDS}種類</p>
-          <h1>{title}</h1>
-          <p>{caption}</p>
+          <h1>見て、考えて、書く力を、<br />点図形（点描写）から。</h1>
+          <p className="intro-copy">
+            <span aria-live="polite">{caption}</span><br />
+            1枚の問題数や点の大きさも選べます。
+          </p>
         </div>
         <div className="board">
           <div className="sheet">{kind === 0 ? <Pair problem={problem} /> : <ProblemDemo slug={slug} />}</div>
@@ -82,12 +85,12 @@ export function Intro({ problem }: { problem: RenderProblem }) {
           </div>
         </div>
         <div className="entry">
-          <div className="promise">
-            <p>点図形（点描写）は、<br /><strong>見て、考えて、書く練習です。</strong></p>
-            <p>1枚の問題数や点の大きさも選べます。</p>
-          </div>
-          <div className="cost">1巻 <strong>{PRICE}</strong>円<span>全{QUESTIONS_PER_VOL}問・PDF</span><span>購入前に全問公開</span></div>
           <a className="primary" href="#start">今、描ける形から問題を選ぶ<Arrow direction="down" /></a>
+          <div className="cost">
+            <span>1巻 {PRICE}円</span>
+            <span>全{QUESTIONS_PER_VOL}問・PDF</span>
+            <span>購入前に全問公開</span>
+          </div>
         </div>
       </div>
     </section>
