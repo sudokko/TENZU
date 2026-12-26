@@ -378,7 +378,6 @@ export default function MakerFillApp() {
     setSelected(null);
     hist.resetHistory({ edges: p.edges, rEdges: p.rEdges });
     setEditingId(id);
-    hist.rerender();
   }
   // 編集をやめて新規モードへ（変更は破棄）
   function cancelEdit() {

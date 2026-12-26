@@ -3,21 +3,22 @@
 /* 屋号ページ本体。SNS プロフィールからの流入 UTM（utm_*）を内部リンクへ引き継ぐ。
    ここで UTM が切れると SNS 流入が GA4 上「参照元なし」に落ちるため（phase-1-todo §2）。 */
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import SiteHeader from "../SiteHeader";
 import { SiteFooter } from "../catalog";
 import SnsLinks from "../components/SnsLinks";
 
+function subscribeToUrl(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  return () => window.removeEventListener("popstate", onChange);
+}
+
 /** 現在 URL の utm_* パラメータだけを取り出したクエリ文字列（無ければ空） */
 function useUtmQuery(): string {
-  const [q, setQ] = useState("");
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const keep = new URLSearchParams();
-    for (const [k, v] of params) if (k.startsWith("utm_")) keep.set(k, v);
-    setQ(keep.toString());
-  }, []);
-  return q;
+  const search = useSyncExternalStore(subscribeToUrl, () => window.location.search, () => "");
+  const keep = new URLSearchParams();
+  for (const [k, v] of new URLSearchParams(search)) if (k.startsWith("utm_")) keep.set(k, v);
+  return keep.toString();
 }
 
 const withUtm = (href: string, utm: string) =>

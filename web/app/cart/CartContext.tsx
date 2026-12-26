@@ -8,8 +8,9 @@
    ========================================================================= */
 
 import {
-  createContext, useCallback, useContext, useEffect, useMemo, useState,
+  createContext, useCallback, useContext, useEffect, useMemo,
 } from "react";
+import { useBrowserState } from "../lib/useBrowserState";
 
 const STORAGE_KEY = "tenzu_cart";
 
@@ -27,20 +28,10 @@ type CartValue = {
 const CartContext = createContext<CartValue | null>(null);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [items, setItems] = useState<string[]>([]);
-  const [ready, setReady] = useState(false);
-
-  // mount 後に localStorage から復元（SSR と初期描画を空に揃える）
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) setItems(parsed.filter((x) => typeof x === "string"));
-      }
-    } catch { /* 壊れた値は無視 */ }
-    setReady(true);
-  }, []);
+  const [items, setItems, ready] = useBrowserState<string[]>([], () => {
+    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
+    return Array.isArray(parsed) ? parsed.filter((x) => typeof x === "string") : [];
+  });
 
   // 変更を localStorage に反映（復元前は書かない）
   useEffect(() => {
@@ -50,7 +41,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const add = useCallback((sku: string) => {
     setItems((prev) => (prev.includes(sku) ? prev : [...prev, sku]));
-  }, []);
+  }, [setItems]);
   /* 既にある SKU は飛ばして末尾へ足す。1 件も増えないときは参照を変えない。 */
   const addMany = useCallback((skus: string[]) => {
     setItems((prev) => {
@@ -58,11 +49,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       for (const sku of skus) if (!next.includes(sku)) next.push(sku);
       return next.length === prev.length ? prev : next;
     });
-  }, []);
+  }, [setItems]);
   const remove = useCallback((sku: string) => {
     setItems((prev) => prev.filter((x) => x !== sku));
-  }, []);
-  const clear = useCallback(() => setItems([]), []);
+  }, [setItems]);
+  const clear = useCallback(() => setItems([]), [setItems]);
   const has = useCallback((sku: string) => items.includes(sku), [items]);
 
   const value = useMemo<CartValue>(

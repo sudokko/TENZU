@@ -7,6 +7,7 @@
    各カード上部に設問 1 問目のサムネイル（VolThumb・published 連動）。
    ========================================================================= */
 
+import Link from "next/link";
 import SiteHeader from "../SiteHeader";
 import AddPresetButton from "../cart/AddPresetButton";
 import { catalogTaskBySlug } from "../catalog";
@@ -50,7 +51,7 @@ export default function TaskListPage({ task }: { task: ProductTask }) {
 
       <div className="wrap">
         <nav className="crumb" aria-label="パンくず">
-          <a href="/products">商品</a><span className="sep">/</span>
+          <Link href="/products">商品</Link><span className="sep">/</span>
           <a href={cat ? `/products#cat-g${cat.groupIdx + 1}` : "/products"}>{cat?.group.label}</a><span className="sep">/</span>
           <span className="cur">{task.name}</span>
         </nav>
@@ -191,7 +192,7 @@ export default function TaskListPage({ task }: { task: ProductTask }) {
               </p>
               <div className="plp-foot-actions">
                 <a className="btn-medium" href="/level-guide">レベル選びガイドへ →</a>
-                <a className="btn-weak" href="/products">ほかの種類を見る →</a>
+                <Link className="btn-weak" href="/products">ほかの種類を見る →</Link>
               </div>
             </div>
           </div>

@@ -1,729 +1,220 @@
-/* =========================================================================
-   /top-rich 専用スタイル（Brilliant 寄せ 1.5・比較版）
-   方針: rev.5 の静けさ（墨と石板・余白・鉛筆筆致）を保ったまま、構成の厚みと
-   「署名となる動き一つ」だけを足す。色・トーンは tokens.css / landing.css を踏襲。
-   クラスは tr-/sig-/method-/rtb-/steps-/close- で前置し正本と衝突させない。
-   ========================================================================= */
-
-/* ---- Hero ---- */
-.tr-hero { padding: 64px 0 40px; }
-.tr-hero-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 48px;
-  align-items: center;
-}
-@media (max-width: 880px) {
-  .tr-hero-grid { grid-template-columns: 1fr; gap: 24px; }
-  /* スマホ＝署名アニメ（右カラム）を Hero メッセージの上へ */
-  .tr-hero-grid > div:last-child { order: -1; }
-}
-
-.tr-hero h1 {
-  font-family: var(--font-tier1-klee);
-  font-weight: 600;
-  font-size: clamp(24px, 4vw, 42px);
-  line-height: 1.32;
-  letter-spacing: 0.01em;
-  color: var(--fg);
-  margin: 0 0 14px;
-}
-/* コアタグライン（brand.md §12・Hero サブ位置） */
-.tr-hero-tagline {
-  font-family: var(--font-tier1-klee);
-  font-weight: 600;
-  font-size: clamp(19px, 2.4vw, 24px);
-  line-height: 1.5;
-  color: var(--fg);
-  margin: 0 0 12px;
-}
-.tr-hero-sub {
-  font-family: var(--font-tier2-pencil);
-  font-size: 17px;
-  line-height: 1.85;
-  color: var(--fg-2);
-  margin: 0 0 10px;
-}
-.tr-hero-sub { margin-bottom: 26px; }
-
-/* スマホは 4vw だと下限張り付きで弱い。ここは base 定義より後段に置いて確実に上書きする
-   （早い段の @media 内に書くと、後段の無条件 .tr-hero h1 に再度潰されるため注意）。
-   Brilliant 級の押し出し＝画面幅に対してかなり大きく・行間を詰める。 */
-@media (max-width: 880px) {
-  .tr-hero h1 {
-    font-size: clamp(34px, 10.5vw, 44px);
-    line-height: 1.18;
-    letter-spacing: 0;
+/* 03 通常表示。遷移後も残るスタイルを TOP に限定する。 */
+.storefront {
+  font: 16px/1.8 var(--sans);
+  letter-spacing: .022em;
+  h1,h2,h3,p { margin: 0; }
+  button,a { font: inherit; letter-spacing: inherit; text-decoration: none; border: 0; padding: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  button { line-height: 1.5; }
+  @media (hover:hover){button:enabled:hover,a:hover { opacity: .8; }}
+  img { height: auto; }
+  img,svg { display: block; max-width: 100%; }
+  .icon { width: 1.14em; height: 1.14em; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .inner { width: min(89%,610px); margin-inline: auto; }
+  h1,h2 { font: 600 26px/1.5 var(--serif); color: var(--navy); letter-spacing: .03em; }
+  h2 { font-size: clamp(21px,5.7vw,28px); text-align: center; text-wrap: balance; }
+  h3 { font-family: var(--sans); font-size: 18px; line-height: 1.6; color: var(--deep); letter-spacing: .01em; }
+  p { line-height: 1.85; text-wrap: pretty; }
+  .block,.band { padding-block: 46px; }
+  .band { background: var(--pale); }
+  .lead { margin: 13px auto 24px; max-width: 605px; }
+  .eyebrow { font-weight: 600; font-size: 14px; letter-spacing: .055em; color: var(--tone); }
+  .primary,.link,.outline,.option { display: flex; align-items: center; justify-content: center; gap: 7px; color: var(--navy); font-weight: 600; min-height: 46px; margin-inline: auto; line-height: 1.6; }
+  .link .icon { width: 15px; }
+  .primary,.outline { position: relative; border: 1px solid var(--navy); border-radius: 4px; font-size: 16px; letter-spacing: .025em; text-align: center; background: var(--navy); color: white; min-height: 54px; width: min(100%,400px); padding: 11px 24px; }
+  .primary>.icon,.outline>.icon { position: absolute; right: 15px; width: 16px; }
+  .outline { background: #fff; color: var(--navy); }
+  .link { padding: 9px 0; font-size: 15px; }
+  .pair { display: flex; align-items: center; justify-content: center; gap: 8%; text-align: center; color: var(--sub); margin: 12px auto; font: 600 14px/1.55 var(--sans); }
+  .pair>div { width: min(34%,145px); }
+  .pair>.icon { width: 25px; height: 25px; color: #6685a5; margin-bottom: 21px; }
+  .grid { width: 100%; aspect-ratio: 1; }
+  .write { color: var(--tone); }
+  .pair span { display: block; white-space: nowrap; }
+  .sheet { background: url(/assets/print-paper.webp) center/cover; aspect-ratio: 1586/992; display: grid; place-items: center; }
+  .sheet .pair { width: 70%; margin: 0; gap: 5%; font-size: 14px; }
+  .sheet .pair>div { width: 37%; }
+  .sheet .pair>.icon { width: 20px; }
+  .carousel { display: flex; justify-content: center; align-items: center; gap: clamp(4px,calc(20vw - 60px),22px); white-space: nowrap; min-height: 52px; font-size: 15px; color: var(--deep); font-variant-numeric: tabular-nums; }
+  @media (max-width:380px){.samplebody .carousel { gap: 4px; font-size: 14px; letter-spacing: 0; }}
+  .carousel button { display: grid; place-items: center; color: var(--navy); width: 44px; height: 44px; }
+  .carousel button .icon { width: 30px; height: 30px; border: 1px solid #c2d4e8; padding: 5px; border-radius: 50%; }
+  .choices { display: grid; gap: 12px; margin: 22px 0 12px; }
+  .choices a { background: white; display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 5px; }
+  .choices .grid { width: 56px; flex: none; }
+  .choices a>.icon { margin-left: auto; color: var(--tone); width: 18px; }
+  .choices span { display: grid; gap: 2px; }
+  .choices b { font-size: 16px; color: var(--navy); line-height: 1.55; }
+  .choices small { font-size: 14px; color: var(--sub); }
+  .tabs,.typelist>div { display: grid; grid-template-columns: repeat(5,1fr); }
+  .tabs button,.typelist button { min-height: 49px; font: 600 15px/1.4 var(--sans); border: 1px solid var(--line); border-right: none; color: var(--navy); letter-spacing: 0; background: white; }
+  .tabs button:last-child,.typelist button:last-child { border-right: 1px solid var(--line); }
+  [aria-pressed=true]:is(.tabs button,.typelist button) { background: var(--navy); color: white; border-color: var(--navy); }
+  .samplebody { border: 1px solid var(--line); border-top: none; padding: 17px 5% 10px; }
+  .samplebody .pair { margin: 0 auto 9px; }
+  .samplebody>div+div { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 20px; }
+  .samplebody h3 { font-size: 21px; margin: 4px 0; }
+  .amount { margin: 12px 0; font-weight: bold; }
+  .typelist>div { grid-template-columns: repeat(3,1fr); }
+  .typelist>div+div button { border-top: 0; }
+  .cstudio-svg { display: block; width: min(100%,390px); margin: 12px auto; }
+  .cstudio-svg text { font-size: 15px; fill: var(--sub); }
+  .cs-seg { stroke-dasharray: 101; stroke: var(--tone); }
+  @media (prefers-reduced-motion:no-preference) { .cs-seg { opacity: 0; } }
+  .stage { padding: 14px 0 0; }
+  .availability { margin-top: 10px; font-size: 14px; color: var(--sub); text-align: center; }
+  .stage p { text-align: center; }
+  #types .outline { margin-top: 12px; }
+  .author h2 { text-align: left; margin-bottom: 19px; }
+  .author p+p { margin-top: 14px; }
+  .author .link { justify-content: start; }
+  .also { border-top: 1px solid var(--line); padding: 30px 0; }
+  .book { display: flex; align-items: center; gap: 7%; margin-bottom: 20px; }
+  .book img { width: 28%; max-width: 128px; box-shadow: 2px 3px 12px #162a4822; }
+  .book a.link { justify-content: start; }
+  .also .inner>div+div .link { border-top: 1px solid var(--line); padding-block: 16px; justify-content: space-between; }
+  .option { margin-top: 11px; text-align: left; padding: 12px 14px; justify-content: space-between; border: 1px solid var(--line); width: 100%; min-height: 52px; border-radius: 4px; }
+  dialog .primary { margin-top: 15px; }
+  .allgrids { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 16px; }
+  .allgrids button { border: 1px solid var(--line); padding: 4px 10px; color: var(--navy); font-size: 14px; }
+  .allgrids .grid { max-width: 88px; margin: auto; }
+  @media (max-width:365px) {
+    .tabs button,.typelist button { font-size: 14px; }
+    .choices a { padding: 12px 9px; gap: 10px; }
+    .choices b { font-size: 15px; }
+    .primary,.outline { font-size: 15px; }
   }
-  .tr-hero-tagline {
-    font-size: clamp(23px, 7.5vw, 28px);
-    line-height: 1.4;
+  @media (min-width:900px) {
+    .inner { width: min(88%,1100px); }
+    .block,.band { padding-block: 76px; }
+    h2 { font-size: 31px; }
+    .lead { text-align: center; margin: 18px auto 34px; }
+    .samplebody,.types,.also .inner,.author { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center; }
+    .choices { grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .choices a { padding: 23px 15px; gap: 10px; }
+    .choices .grid { width: clamp(38px,4vw,58px); }
+    .choices b { font-size: clamp(14px,1.3vw,17px); }
+    .samplebody,.types { padding: 36px 6%; gap: 8%; }
+    .samplebody>div+div { border: 0; margin: 0; padding: 0; }
+    #sample,.types { max-width: 980px; margin-inline: auto; }
+    .types { border: 1px solid var(--line); margin-bottom: 24px; }
+    .stage { padding: 0; }
+    .author .link { margin: 10px 0 0; }
+    .also { padding: 48px 0; }
+    .book { justify-content: center; margin: 0; }
   }
-}
-/* ---- 店主紹介文（Hero 畳み込み・知育村型・visual-identity §8.1） ----
-   旧サブタグラインの枠に置換。無記名・ラベルなし。淡い teal 敷き＋accent 左罫で白地から浮かせ、
-   タグラインとは別の「店の紹介＝作り手の声」だと分かる形に。 */
-.tr-hero-note {
-  margin-top: 24px;
-  background: #EAF2F3;                    /* 淡い teal 敷き＝白地 Hero から浮かせて目立たせる */
-  border: 1px solid var(--accent-mute);
-  border-left: 3px solid var(--accent);
-  border-radius: var(--radius-soft);
-  padding: 16px 20px;
-  max-width: 52ch;
-}
-.tr-hero-note-body {
-  font-family: var(--font-tier2-pencil);
-  font-size: 15px;
-  line-height: 1.85;
-  color: var(--fg);
-  margin: 0;
-}
-.tr-hero-note-body b { font-weight: 600; color: var(--accent-ink); }
-/* Hero note は淡い teal 地なので、マーカーは一段濃いストロークにして埋もれさせない。 */
-.tr-hero-note .tr-mark {
-  background: linear-gradient(transparent 55%, #A9CFD6 55%);
-}
-@media (max-width: 880px) {
-  .tr-hero-note { margin-top: 20px; padding: 14px 16px; }
-  .tr-hero-note-body { font-size: 14.5px; line-height: 1.8; }
-}
-
-.tr-cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
-.tr-hero-cta { margin-top: 22px; }
-@media (max-width: 880px) { .tr-hero-cta { margin-top: 18px; } }
-
-.tr-btn-primary {
-  font-family: var(--font-tier3-sans);
-  font-size: 15px;
-  color: #fff;
-  background: var(--fg);
-  border: 1px solid var(--fg);
-  border-radius: var(--radius-soft);
-  padding: 13px 22px;
-  text-decoration: none;
-  transition: background var(--dur-fast) var(--ease-line);
-}
-.tr-btn-primary:hover { background: #10141d; }
-.tr-btn-ghost {
-  font-family: var(--font-tier3-sans);
-  font-size: 15px;
-  color: var(--accent);
-  background: transparent;
-  border: 1px solid var(--line-thin);
-  border-radius: var(--radius-soft);
-  padding: 13px 22px;
-  text-decoration: none;
-  transition: border-color var(--dur-fast) var(--ease-line);
-}
-.tr-btn-ghost:hover { border-color: var(--accent); }
-
-/* ---- 署名アニメ（点→形の線描ループ） ---- */
-.sig-wrap {
-  border: 1px dashed var(--line-thin);
-  border-radius: var(--radius-soft);
-  background: #fff;
-  padding: 18px;
-}
-.sig-draw { display: block; width: 100%; height: auto; }
-/* polyline を 1 本ずつ「引いていく」: dashoffset を 0 へ */
-/* 線・点・鉛筆の動きは SMIL（page.tsx 内の animate / animateMotion）で駆動。
-   単一 SVG クロックに乗るため、線（dashoffset）と鉛筆（motion）がデバイス上でも
-   フレーム同期する（CSS の paint 系×compositor 系の別クロック問題を回避）。
-   ここはアニメではなく「初期状態＋見た目」のみを定義。*/
-.sig-path {
-  fill: none;
-  stroke: #3A424E; /* グラファイト（teal は「到達＝点」専用に戻す） */
-  stroke-width: 2.7;
-  stroke-linejoin: round;
-  stroke-linecap: butt; /* 端をフラットにし、描画先端を鉛筆の芯にピタリ合わせる */
-  stroke-dasharray: 360;
-  stroke-dashoffset: 360; /* 初期＝未描画。SMIL が driving */
-}
-/* 筆圧のにじみ層：太く・薄く・本体の背後で同じ描画 */
-.sig-bloom {
-  stroke-width: 6;
-  opacity: 0.12;
-}
-.sig-dot {
-  fill: var(--accent);
-  opacity: 0; /* 初期＝消灯。SMIL が点灯 */
-}
-.sig-pencil {
-  opacity: 0; /* 初期＝非表示。SMIL が animateMotion ＋ fade */
-}
-.sig-caption {
-  font-family: var(--font-tier2-pencil);
-  font-size: 13px;
-  color: var(--fg-3);
-  text-align: center;
-  margin: 10px 0 0;
-}
-/* 見て→書く の流れ矢印（パネル間・D2 相当の静かな線） */
-.sig-arrow path {
-  fill: none;
-  stroke: var(--fg-3);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-/* お手本＝最初から描いてある（線を引くアニメをかけず完成状態で常時表示） */
-.sig-static { stroke-dashoffset: 0; }
-/* パネル名（お手本／かいてみる・静的） */
-.sig-panel-label {
-  font-family: var(--font-tier3-mono);
-  font-size: 22px;
-  letter-spacing: 0.06em;
-  fill: var(--fg-3);
-}
-/* かいてみる側の巡回タスク単語（模写・鏡・回転・SVG text・SMIL で表示切替） */
-.sig-word-label {
-  font-family: var(--font-tier1-klee);
-  font-weight: 600;
-  font-size: 24px;
-  letter-spacing: 0.04em;
-  fill: var(--fg);
-  opacity: 0; /* 初期＝非表示。SMIL がフェーズ毎に点灯 */
-}
-
-/* ---- セクション見出し（共通・静か） ---- */
-.tr-sec { padding: 56px 0; }
-/* alt 背景は #FAF8F3 だと白と判別不能 → 温かい紙 #F4F2ED で静かな緩急を出す */
-.tr-sec-alt { background: var(--bg-2, #F4F2ED); }
-.tr-sec-head { margin-bottom: 28px; }
-.tr-sec-kicker {
-  font-family: var(--font-tier3-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  color: var(--accent);
-  margin: 0 0 8px;
-}
-.tr-sec-head h2 {
-  font-family: var(--font-tier1-klee);
-  font-weight: 600;
-  font-size: clamp(22px, 3vw, 30px);
-  line-height: 1.35;
-  color: var(--fg);
-  margin: 0;
-}
-.tr-lead {
-  font-family: var(--font-tier2-pencil);
-  font-size: 17px;
-  line-height: 1.9;
-  color: var(--fg-2);
-  max-width: 64ch;
-  margin: 0 0 8px;
-}
-
-/* 強調＝蛍光ペン風マーカー（1文1本・teal は focus/achievement 専用の原則を守り、
-   行の下 58% だけ薄い teal を敷く手描き風）＋ 前置き（対比）は muted 一段落とし。 */
-.tr-mark {
-  background: linear-gradient(transparent 58%, var(--accent-mute) 58%);
-  padding: 0 0.1em;
-  font-weight: 600;
-  color: var(--accent-ink);
-}
-.tr-lead-in { color: var(--fg-3); }
-
-/* ---- ② なぜ、点描写なのか（左に大きな絵・右に散文） ---- */
-.tr-why-grid {
-  display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
-  gap: clamp(28px, 4.5vw, 60px);
-  align-items: center;
-}
-@media (max-width: 860px) {
-  .tr-why-grid { grid-template-columns: 1fr; gap: 26px; }
-}
-.tr-why-illus {
-  aspect-ratio: 4 / 3;
-  border-radius: 8px;
-  background-color: var(--bg-3);
-  background-image: radial-gradient(circle, rgba(26, 31, 42, 0.10) 1px, transparent 1.6px);
-  background-size: 22px 22px;
-  background-position: center;
-  border: 1px solid var(--line-thin);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-.tr-why-illus .tr-why-svg { width: 84%; height: auto; display: block; }
-.tr-why-illus img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.tr-why-copy .tr-sec-head { margin-bottom: 20px; }
-.tr-why-copy .tr-lead { margin-bottom: 0; }
-
-/* ---- ⑤ 自分で作る（左＝工房の挿絵・右＝散文の 2 カラム・2026-07-21） ---- */
-.tr-maker-grid {
-  display: grid;
-  grid-template-columns: 1.04fr 0.96fr;
-  gap: clamp(28px, 4.5vw, 60px);
-  align-items: center;
-}
-@media (max-width: 860px) {
-  .tr-maker-grid { grid-template-columns: 1fr; gap: 26px; }
-}
-/* alt 背景（温かい紙）の上に、点格子の白い作業台を浮かせる */
-.tr-maker-illus {
-  border: 1px solid var(--line-thin);
-  border-radius: 8px;
-  background-color: #fff;
-  background-image: radial-gradient(circle, rgba(26, 31, 42, 0.07) 1px, transparent 1.6px);
-  background-size: 22px 22px;
-  background-position: center;
-  padding: clamp(12px, 2vw, 22px);
-}
-.tr-maker-illus svg { display: block; width: 100%; height: auto; }
-.tr-maker-copy .tr-sec-head { margin-bottom: 20px; }
-.tr-maker-copy .tr-lead { margin-bottom: 0; }
-.tr-maker-copy .tr-cta-row { margin-top: 22px; }
-
-/* ---- ★ TENZU 3 つの特長（数・公開・印刷） ---- */
-/* 番号バッジ＝小さな teal 丸。強調は number でなく「棚・公開・印刷」の中身に置く。 */
-.tr-feat-lead {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-.tr-feat-no {
-  flex: none;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: #fff;
-  font-family: var(--font-tier3-mono);
-  font-size: 14px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.tr-feat-name {
-  font-family: var(--font-tier1-klee);
-  font-weight: 600;
-  font-size: clamp(17px, 2.4vw, 21px);
-  line-height: 1.4;
-  color: var(--fg);
-  margin: 0;
-  text-wrap: balance;
-}
-
-/* 特長1: 品ぞろえ＝白帯。左に棚コピー＋タスク名チップ、右にレベル目安表。 */
-.tr-feat--shelf {
-  background: #fff;
-  border: 1px solid var(--line-thin);
-  border-radius: var(--radius-soft);
-  padding: clamp(20px, 3vw, 28px);
-  margin-top: 28px;
-}
-.tr-shelf {
-  display: grid;
-  grid-template-columns: 1.02fr 0.98fr;
-  gap: clamp(20px, 3.5vw, 40px);
-  align-items: start;
-}
-@media (max-width: 820px) {
-  .tr-shelf { grid-template-columns: 1fr; gap: 24px; }
-}
-.tr-shelf-headline {
-  font-family: var(--font-tier2-pencil);
-  font-size: clamp(18px, 2.6vw, 23px);
-  line-height: 1.55;
-  color: var(--fg);
-  margin: 0;
-}
-.tr-shelf-headline b {
-  font-weight: 700;
-  color: var(--accent-ink);
-  font-variant-numeric: tabular-nums;
-}
-.tr-shelf-honest {
-  font-family: var(--font-tier2-pencil);
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--fg-2);
-  margin: 10px 0 0;
-}
-.tr-taskchips {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  margin-top: 16px;
-}
-.tr-tcgroup {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.tr-tclabel {
-  flex: none;
-  font-family: var(--font-tier3-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.04em;
-  color: var(--fg-3);
-  min-width: 84px;
-}
-.tr-tclist { display: flex; flex-wrap: wrap; gap: 6px; }
-.tr-tc {
-  font-family: var(--font-tier3-sans);
-  font-size: 12.5px;
-  color: var(--fg-2);
-  background: var(--bg-3);
-  border: 1px solid var(--line-thin);
-  border-radius: 999px;
-  padding: 2px 10px;
-  white-space: nowrap;
-}
-/* レベル目安表側。820px 以上では左に区切り線を入れて棚コピーと分ける。 */
-.tr-shelf-graph { min-width: 0; }
-@media (min-width: 821px) {
-  .tr-shelf-graph { border-left: 1px solid var(--line-thin); padding-left: clamp(20px, 3.5vw, 40px); }
-}
-.tr-shelf-graph-label {
-  font-family: var(--font-tier3-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  color: var(--fg-3);
-  margin: 0 0 10px;
-}
-.tr-shelf-graph .lvgraph { max-width: 100%; }
-
-/* 特長2・3: 白カード 2 枚。 */
-.tr-feat-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  margin-top: 18px;
-}
-@media (max-width: 720px) {
-  .tr-feat-pair { grid-template-columns: 1fr; }
-}
-.tr-feat--card {
-  background: #fff;
-  border: 1px solid var(--line-thin);
-  border-radius: var(--radius-soft);
-  padding: clamp(18px, 2.6vw, 24px);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.tr-feat--card .tr-feat-lead { margin-bottom: 0; }
-/* ビジュアル枠＝点格子敷き（②なぜ点描写の illus と同じ質感）。SVG/画像どちらも収める。 */
-.tr-feat-visual {
-  aspect-ratio: 2 / 1;
-  border-radius: var(--radius-soft);
-  background-color: var(--bg-3);
-  background-image: radial-gradient(circle, rgba(26, 31, 42, 0.08) 1px, transparent 1.6px);
-  background-size: 20px 20px;
-  background-position: center;
-  border: 1px solid var(--line-thin);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-.tr-feat-svg { width: 92%; height: auto; display: block; }
-.tr-feat-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.tr-feat-point {
-  font-family: var(--font-tier2-pencil);
-  font-size: 14.5px;
-  line-height: 1.7;
-  color: var(--fg-2);
-  margin: 0;
-}
-.tr-feat-cta {
-  font-family: var(--font-tier3-sans);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--accent);
-  text-decoration: none;
-  margin-top: auto;
-  transition: opacity var(--dur-fast) var(--ease-line);
-}
-.tr-feat-cta:hover { opacity: 0.7; }
-/* 品ぞろえ節への橋渡し。9 種類 → 3 つの力 の数字衝突を言葉で接続。 */
-/* ---- 品ぞろえ予告編（地図3カード＝landing.css .cat-map 共用・下は CTA のみ） ---- */
-.tr-teaser-foot { display: flex; justify-content: flex-end; margin-top: 20px; }
-
-/* ---- 品ぞろえ Studio（Brilliant 型・力ピル × タスク実演） ---- */
-.cstudio-head { text-align: center; }
-.cstudio-lead {
-  font-family: var(--font-tier2-pencil);
-  font-size: 16px;
-  line-height: 1.9;
-  color: var(--fg-2);
-  max-width: 54ch;
-  margin: 14px auto 0;
-}
-.cstudio-pills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin: 26px 0 24px;
-}
-.cstudio-pill {
-  font-family: var(--font-tier3-sans);
-  font-size: 15px;
-  padding: 9px 20px;
-  border-radius: 9999px;
-  border: 1px solid var(--line-mid);
-  background: #fff;
-  color: var(--fg-2);
-  cursor: pointer;
-  transition: border-color var(--dur-fast) var(--ease-line), background var(--dur-fast) var(--ease-line);
-}
-.cstudio-pill:hover:not(.on) { border-color: var(--fg-3); }
-.cstudio-pill.on { background: var(--fg); color: #fff; border-color: var(--fg); }
-
-.cstudio-card {
-  display: grid;
-  grid-template-columns: 0.82fr 1.18fr;
-  border: 1px solid var(--line-thin);
-  border-radius: 16px;
-  overflow: hidden;
-  background: var(--bg-3);
-}
-@media (max-width: 820px) { .cstudio-card { grid-template-columns: 1fr; } }
-
-.cstudio-list {
-  padding: clamp(18px, 2.6vw, 30px);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.cstudio-list-cap {
-  font-family: var(--font-tier2-pencil);
-  font-size: 14px;
-  line-height: 1.7;
-  color: var(--fg-2);
-  margin: 0 0 10px;
-}
-.cstudio-taskbtn {
-  text-align: left;
-  background: transparent;
-  border: none;
-  border-radius: 8px;
-  padding: 12px 14px;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  transition: background var(--dur-fast) var(--ease-line), box-shadow var(--dur-fast) var(--ease-line);
-}
-.cstudio-taskbtn:hover:not(.on) { background: rgba(26, 31, 42, 0.035); }
-.cstudio-taskbtn.on { background: #fff; box-shadow: inset 2.5px 0 0 var(--accent); }
-.cstudio-taskname {
-  font-family: var(--font-tier1-klee);
-  font-weight: 600;
-  font-size: 17px;
-  color: var(--fg);
-}
-.cstudio-taskdesc {
-  font-family: var(--font-tier2-pencil);
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--fg-3);
-}
-.cstudio-taskbtn.on .cstudio-taskdesc { color: var(--fg-2); }
-
-.cstudio-stage {
-  background: #fff;
-  border-left: 1px solid var(--line-thin);
-  padding: clamp(20px, 3vw, 36px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-}
-@media (max-width: 820px) {
-  .cstudio-stage { border-left: none; border-top: 1px solid var(--line-thin); }
-}
-.cstudio-svg { width: 100%; max-width: 440px; height: auto; display: block; }
-/* 実演「かく」線＝1 本 1 path（pathLength=100 前提・dasharray は末尾の
-   丸め欠け対策で 101）。基底＝非表示。描き上げ→保持→消去のループは
-   CoverageStudio.tsx の WAAPI が線分ごとに時差を付けて駆動する。 */
-.cstudio-svg .cs-seg {
-  stroke-dasharray: 101;
-  stroke-dashoffset: 101;
-}
-@media (prefers-reduced-motion: reduce) {
-  .cstudio-svg .cs-seg { stroke-dashoffset: 0; }
-}
-.cstudio-meta { text-align: center; }
-.cstudio-meta h3 {
-  font-family: var(--font-tier1-klee);
-  font-weight: 600;
-  font-size: 20px;
-  color: var(--fg);
-  margin: 0 0 6px;
-}
-.cstudio-meta > p {
-  font-family: var(--font-tier2-pencil);
-  font-size: 15px;
-  line-height: 1.75;
-  color: var(--fg-2);
-  margin: 0 0 14px;
-}
-.cstudio-lv {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-  margin-bottom: 16px;
-}
-.cstudio-lvchip {
-  font-family: var(--font-tier3-mono);
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  padding: 4px 9px;
-  border-radius: 9999px;
-  background: #EEF0F2;
-  color: var(--fg-4);
-}
-.cstudio-lvchip.on { background: var(--accent-mute); color: var(--accent-ink); }
-.cstudio-golink {
-  font-family: var(--font-tier3-sans);
-  font-size: 14px;
-  color: var(--accent);
-  text-decoration: none;
-  transition: opacity var(--dur-fast) var(--ease-line);
-}
-.cstudio-golink:hover { opacity: 0.7; }
-.cstudio-foot { display: flex; justify-content: center; margin-top: 26px; }
-
-/* ---- 大切にしている 4 つ（図解カード） ---- */
-.val-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  margin-top: 24px;
-}
-@media (max-width: 720px) { .val-grid { grid-template-columns: 1fr; } }
-.val-card {
-  display: flex;
-  gap: 18px;
-  align-items: flex-start;
-  border: 1px dashed var(--line-thin);
-  border-left: 2px solid var(--fg-2);
-  border-radius: var(--radius-soft);
-  background: #fff;
-  padding: 20px 22px;
-}
-.val-fig { flex: 0 0 auto; }
-.val-svg { width: 104px; height: auto; display: block; }
-.val-svg-tag { font-family: var(--font-tier2-pencil); fill: var(--accent-ink); }
-.val-tag-faint { fill: var(--fg-3); }
-.val-body h3 {
-  font-family: var(--font-tier1-klee);
-  font-weight: 600;
-  font-size: 18px;
-  line-height: 1.45;
-  color: var(--fg);
-  margin: 2px 0 9px;
-}
-.val-body p {
-  font-family: var(--font-tier2-pencil);
-  font-size: 15px;
-  line-height: 1.78;
-  color: var(--fg-2);
-  margin: 0;
-}
-@media (max-width: 440px) { .val-card { flex-direction: column; gap: 12px; } }
-
-/* 3 枚版・アイコン大きめ（縦積みカード／icon-compare・値カード3枚） */
-.val-grid-3 { grid-template-columns: repeat(3, 1fr); }
-@media (max-width: 860px) { .val-grid-3 { grid-template-columns: 1fr; } }
-.val-grid-3 .val-card { flex-direction: column; align-items: flex-start; gap: 14px; }
-.val-grid-3 .val-svg { width: 150px; }
-
-/* ---- ⑤ 続け方フロー（案B 縦タイムライン） ---- */
-.flow-icon { width: 40px; height: 40px; display: block; flex: 0 0 auto; }
-.flow-title { font-family: var(--font-tier1-klee); font-weight: 600; color: var(--fg); }
-.flow-desc { font-family: var(--font-tier2-pencil); color: var(--fg-2); line-height: 1.7; }
-.flowB { position: relative; margin-top: 8px; }
-.flowB-step { position: relative; padding: 0 0 26px 50px; }
-.flowB-step::before {
-  content: ""; position: absolute; left: 17px; top: 4px; bottom: -4px; width: 2px; background: var(--line-thin);
-}
-.flowB-step:last-child { padding-bottom: 0; }
-.flowB-step:last-child::before { bottom: auto; height: 14px; }
-.flowB-dot {
-  position: absolute; left: 6px; top: 0; width: 24px; height: 24px; border-radius: 50%;
-  background: var(--accent); color: #fff; font-size: 11px; font-weight: 600;
-  display: flex; align-items: center; justify-content: center; font-family: var(--font-tier3-mono); z-index: 1;
-}
-.flowB-head { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
-.flowB-head .flow-title { font-size: 16px; margin: 0; }
-.flowB .flow-desc { font-size: 13px; margin: 0; }
-/* 手順のあとの一言（番号を振らない＝順序ではないもの）。2026-08-08 に旧 STEP 05 をここへ。 */
-.flowB-coda {
-  margin: 20px 0 0 50px; padding-top: 16px; border-top: 1px dashed var(--line-thin);
-  font-family: var(--font-tier2-pencil); color: var(--fg-2); font-size: 14px; line-height: 1.85;
-}
-
-/* ---- 家庭での続け方（STEP） ---- */
-.steps-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-top: 24px;
-}
-@media (max-width: 900px) { .steps-grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 520px) { .steps-grid { grid-template-columns: 1fr; } }
-.step-card { }
-.step-no {
-  font-family: var(--font-tier3-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  color: var(--accent);
-  margin: 0 0 6px;
-}
-.step-card h3 {
-  font-family: var(--font-tier1-klee);
-  font-weight: 600;
-  font-size: 16px;
-  color: var(--fg);
-  margin: 0 0 6px;
-}
-.step-card p {
-  font-family: var(--font-tier2-pencil);
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--fg-2);
-  margin: 0;
-}
-
-/* ---- レベルで選ぶ（旧・締めCTA を品ぞろえ直後へ昇格・2026-07-21） ---- */
-.tr-close { padding: 64px 0; text-align: center; }
-.tr-close h2 {
-  font-family: var(--font-tier1-klee);
-  font-weight: 600;
-  font-size: clamp(22px, 3vw, 30px);
-  line-height: 1.4;
-  color: var(--fg);
-  margin: 0 0 14px;
-}
-.tr-close p {
-  font-family: var(--font-tier2-pencil);
-  font-size: 15px;
-  line-height: 1.8;
-  color: var(--fg-2);
-  max-width: 52ch;
-  margin: 0 auto 26px;
-}
-.tr-close .tr-cta-row { justify-content: center; }
-
-/* ---- アクセシビリティ: モーション抑制設定を尊重 ---- */
-@media (prefers-reduced-motion: reduce) {
-  /* フェーズ0（模写）の左右ペアだけ完成静止・他フェーズは隠す（重なり回避） */
-  .sig-phase-1, .sig-phase-2 { display: none; }
-  .sig-path { animation: none; stroke-dashoffset: 0; }
-  .sig-dot { animation: none; opacity: 1; }
-  .sig-pencil { animation: none; opacity: 0; }
-  .sig-word-label { opacity: 0; }
-  .sig-word-label.sig-word-0 { opacity: 1; }
+  @media (prefers-reduced-motion:reduce){.write path,.cs-seg { stroke-dasharray: none!important; }}
+  .opening { background: var(--pale); }
+  .spread { display: grid; grid-template-areas: 'title board' 'links board'; grid-template-columns: 44% 51%; gap: 0 5%; padding: 42px 0; align-items: center; }
+  .headline { grid-area: title; align-self: end; }
+  .headline h1 { font-size: clamp(29px,2.75vw,43px); margin: 10px 0; color: var(--navy); }
+  .headline .eyebrow { letter-spacing: .065em; font-size: 15px; }
+  .headline p:last-child { font-size: clamp(16px,1.28vw,18px); letter-spacing: 0; }
+  .entry { grid-area: links; align-self: start; max-width: 425px; width: 100%; }
+  .entry .primary { width: 100%; }
+  .cost,.switches { display: flex; justify-content: center; align-items: center; }
+  .cost { border-top: 1px solid #bfcfe2; margin: 19px auto 4px; padding-top: 15px; line-height: 1.3; gap: 4px; font-weight: bold; color: var(--navy); justify-content: start; letter-spacing: 0; }
+  .cost strong { font: 700 31px/1.3 Georgia; }
+  .cost span { font-weight: 500; font-size: 15px; padding-left: 8px; }
+  .cost span+span { margin-left: 9px; border-left: 1px solid #b0c3d6; padding-left: 15px; }
+  .board { grid-area: board; background: white; box-shadow: 0 5px 22px #102b471a; }
+  .board .sheet .cstudio-svg { width: 70%; max-height: 95%; margin: 0; }
+  .board .sheet .pair { font-size: 16px; }
+  .switches button { flex: 1; height: 54px; color: var(--navy); font-size: 17px; font-weight: 600; border-bottom: 3px solid transparent; }
+  .switches button+button { border-left: 1px solid var(--line); }
+  .switches button[aria-pressed=true] { border-color: var(--tone); color: var(--tone); background: #e7f2fe; }
+  .spot { padding: 30px 0 44px; }
+  .spot h2,.changes h2 { text-align: left; font-size: 24px; letter-spacing: .06em; display: flex; align-items: center; gap: 12px; }
+  .spot h2:before,.changes h2:before { content: ""; width: 5px; height: 1em; background: #cc8b38; }
+  .announcements { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 16px; }
+  .announcements>a { background: #fff6e5; min-height: 138px; display: flex; align-items: center; gap: 6%; padding: 14px 5%; text-align: left; color: var(--navy); line-height: 1.5; }
+  .announcements>a:last-child { background: #eaf4f3; }
+  .devices { color: #267474; width: 19%; }
+  .announcements img { width: clamp(60px,6vw,79px); box-shadow: 2px 4px 8px #43270029; transform: rotate(-5deg); }
+  .announcements span { margin-left: auto; }
+  .announcements em { font-style: normal; font-size: 14px; color: #8c520d; letter-spacing: .065em; font-weight: bold; }
+  .announcements a:last-child em { color: #16655e; }
+  .announcements h3 { font-size: clamp(18px,1.55vw,22px); margin-top: 3px; line-height: 1.45; }
+  .announcements p { font-size: 15px; line-height: 1.6; margin-top: 2px; }
+  #types { padding-top: 48px; }
+  .promise { margin-top: 14px; font-size: 17px; }
+  .promise p:first-child { line-height: 1.5; font-family: var(--serif); color: var(--deep); font-weight: 600; }
+  .promise strong { font-size: 1.18em; letter-spacing: .035em; }
+  .promise p+p { margin-top: 6px; font-size: 15px; color: var(--sub); line-height: 1.6; }
+  .announcements h3 { word-break: keep-all; overflow-wrap: anywhere; }
+  .cost { margin-block: 16px; }
+  #start { background: var(--pale); }
+  #start .choices a { background: white; }
+  .entry { padding-bottom: 4px; }
+  .demo-note { text-align: center; margin: 0 auto; max-width: 585px; }
+  .changes { display: grid; grid-template-columns: 23% 1fr; border-block: 1px solid var(--line); padding: 42px 0; align-items: start; }
+  .changes h2 { margin-top: 12px; }
+  .changes h2:before { background: var(--tone); }
+  .changes a { display: grid; grid-template-columns: 110px 110px 1fr 24px; align-items: center; min-height: 60px; gap: 10px; color: var(--deep); padding: 12px 0; }
+  .changes a+a { border-top: 1px solid var(--line); }
+  .changes b { font-size: 14px; color: var(--tone); }
+  .changes time { font-size: 15px; color: var(--sub); }
+  @media (min-width:900px) {
+    .author { grid-template-columns: 39% 54%; }
+    .samplebody,.types { grid-template-columns: 46% 46%; }
+    .also .inner { grid-template-columns: 46% 46%; }
+  }
+  @media (max-width:899px) {
+    .promise { margin-top: 16px; font-size: 16px; text-align: center; }
+    .cost { margin: 9px auto 14px; }
+    .entry { padding-bottom: 13px; }
+    .opening { background: white; border-bottom: 1px solid var(--line); }
+    .spread { width: 100%; grid-template-areas: 'title' 'board' 'links'; grid-template-columns: 100%; padding: 0 0 10px; }
+    .headline { background: var(--navy); color: white; text-align: center; padding: 16px 8px 17px; }
+    .headline h1 { font-size: clamp(23px,6.55vw,32px); color: white; margin: 4px auto; }
+    .headline .eyebrow { font-size: 14px; color: #d9ebff; }
+    .headline p:last-child { font-size: clamp(14px,3.85vw,17px); line-height: 1.6; }
+    .board { box-shadow: none; }
+    .switches button { height: 47px; font-size: 16px; border-bottom: 1px solid var(--line); }
+    .switches button[aria-pressed=true] { border-bottom: 3px solid var(--tone); }
+    .board .sheet .pair { font-size: 14px; }
+    .entry { width: 90%; margin: 0 auto; }
+    .cost { justify-content: center; margin: 10px 0 0; padding: 0; border: 0; font-size: 15px; gap: 2px; }
+    .cost strong { font-size: 26px; }
+    .cost span { font-size: 14px; padding-left: 5px; }
+    .cost span+span { margin-left: 6px; padding-left: 9px; }
+    .spot { padding: 21px 0 26px; }
+    .spot h2,.changes h2 { font-size: 21px; gap: 9px; }
+    .announcements { grid-template-columns: 1fr; gap: 11px; margin-top: 12px; }
+    .announcements>a { gap: 5%; min-height: 102px; padding: 10px 4.5%; }
+    .announcements h3 { font-size: 17px; }
+    .announcements em,.announcements p { font-size: 14px; }
+    .announcements img,.devices { width: 54px; flex: none; }
+    #types { padding-top: 34px; }
+    .demo-note { text-align: left; }
+    .changes { display: block; padding: 25px 0; }
+    .changes h2 { margin: 0 0 6px; }
+    .changes a { grid-template-columns: auto 1fr 18px; gap: 2px 14px; }
+    .changes a span:not([aria-hidden]) { grid-column: 1/3; }
+    .changes span[aria-hidden] { grid-column: 3; grid-row: 1/3; }
+  }
+  @media (max-width:366px) {
+    .promise { font-size: 15px; letter-spacing: 0; }
+    .headline p:last-child { font-size: 14px; }
+    .cost span { font-size: 13px; }
+    .announcements p { font-size: 13px; }
+    .announcements img,.devices { width: 45px; }
+    .announcements h3 { font-size: 16px; }
+    .announcements>a { gap: 4%; }
+  }
+  @media (min-width:590px) and (max-width:899px){.spread { max-width: 550px; }
+  .opening { background: var(--pale); }
+  .entry { background: white; max-width: none; width: 100%; padding: 8px 8%; }
+  .spot .announcements { grid-template-columns: 1fr 1fr; }
+  .announcements p { font-size: 13px; }
+  .announcements h3 { font-size: 15px; }}
+  .announcements span,.changes span[aria-hidden] { font-size: 24px; line-height: 1; }
+  .lead { font: inherit; line-height: 1.85; color: var(--text); }
+  #sample:focus-visible { outline: 2px solid var(--line); outline-offset: 3px; }
+  #start,#print,#news,#types,#updates { scroll-margin-top: 12px; }
+  @media (max-width:899px) {
+    .lead { text-align: left; }
+  }
+  @media (min-width:900px) {
+    .lead { text-align: center; }
+  }
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PrintRecovery from "../components/PrintRecovery";
 import SiteHeader from "../SiteHeader";
 import AccountActions from "./AccountActions";
 import { readOwned } from "../lib/auth";
@@ -45,12 +46,12 @@ export default async function AccountPage() {
           ) : (
             <>
               <p className="mem-msg">
-                この端末には購入済みのメーカーがありません。<br />
-                別の端末で購入された方は、メールに届いた復元リンク、または下の「購入を復元」からどうぞ。
+                このブラウザには購入済みのメーカーが登録されていません。<br />
+                別の端末で購入した方は、購入時のメールアドレスで復元できます。
               </p>
               <hr className="account-actions acc-sep" />
               <div className="account-actions">
-                <a className="mem-btn" href="/login">購入を復元</a>
+                <a className="mem-btn" href="/login">メーカーを復元する</a>
                 <a className="mem-btn ghost" href="/makers">メーカーを見る</a>
               </div>
             </>
@@ -60,6 +61,7 @@ export default async function AccountPage() {
         <p className="mem-note">
           メーカーに戻る → <a href="/makers">点描写メーカー一覧</a>
         </p>
+        <PrintRecovery />
       </main>
 
       <SiteFooterMini />

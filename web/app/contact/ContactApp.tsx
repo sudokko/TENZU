@@ -1,10 +1,11 @@
 "use client";
 
-/* 問い合わせフォーム（全項目任意・POST /api/contact）。
+/* 問い合わせフォーム（返信先メールアドレスと本文は必須・POST /api/contact）。
    教員・塾講師の個別相談（faq-teacher-license / faq-commercial-use から誘導）を
    はじめ、サイト全般の問い合わせ窓口。website はハニーポット（CSS で非表示・
    人間は触らない。bot 対策の第一防壁 — api/contact/route.ts 参照）。 */
 
+import Link from "next/link";
 import { useState } from "react";
 import SiteHeader from "../SiteHeader";
 import { SiteFooter } from "../catalog";
@@ -44,11 +45,12 @@ export default function ContactApp() {
       });
       if (!res.ok) {
         const d = await res.json().catch(() => ({}));
-        throw new Error(d.error ?? "送信に失敗しました");
+        setError(res.status < 500 && d.error ? d.error : "送信できませんでした。少し待ってからもう一度お試しください。");
+        return;
       }
       setSent(true);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "送信に失敗しました");
+    } catch {
+      setError("通信環境を確認して、もう一度お試しください。入力した内容は残っています。");
     } finally {
       setBusy(false);
     }
@@ -57,7 +59,7 @@ export default function ContactApp() {
   return (
     <>
       <SiteHeader />
-      <main className="mem-wrap">
+      <main className="mem-wrap contact-page">
         <div className="mem-head">
           <h1>お問い合わせ</h1>
           <p>
@@ -69,40 +71,43 @@ export default function ContactApp() {
 
         <div className="mem-panel">
           {sent ? (
-            <p className="mem-msg ok">
+            <p className="mem-msg ok" role="status">
               お問い合わせを受け付けました。ありがとうございます。<br />
               内容を確認のうえ、ご記入のメールアドレスへお返事いたします。
             </p>
           ) : (
-            <form onSubmit={submit}>
+            <form onSubmit={submit} onChange={() => setError(null)}>
               <div className="mem-field">
-                <label htmlFor="ct-company">会社名・団体名（任意）</label>
-                <input id="ct-company" type="text" autoComplete="organization"
-                  value={company} onChange={(e) => setCompany(e.target.value)} />
-              </div>
-              <div className="mem-field">
-                <label htmlFor="ct-name">お名前（任意）</label>
-                <input id="ct-name" type="text" autoComplete="name"
-                  value={name} onChange={(e) => setName(e.target.value)} />
-              </div>
-              <div className="mem-field">
-                <label htmlFor="ct-email">メールアドレス（必須・お返事に使います）</label>
+                <label htmlFor="ct-email">返信先メールアドレス（必須）</label>
                 <input id="ct-email" type="email" autoComplete="email" inputMode="email"
                   required aria-required="true"
                   placeholder="you@example.com"
                   value={email} onChange={(e) => setEmail(e.target.value)} />
               </div>
               <div className="mem-field">
-                <label htmlFor="ct-phone">電話番号（任意）</label>
-                <input id="ct-phone" type="tel" autoComplete="tel" inputMode="tel"
-                  value={phone} onChange={(e) => setPhone(e.target.value)} />
-              </div>
-              <div className="mem-field">
                 <label htmlFor="ct-message">お問い合わせ内容（必須）</label>
-                <textarea id="ct-message" rows={3}
+                <textarea id="ct-message" rows={5}
                   required aria-required="true"
                   value={message} onChange={(e) => setMessage(e.target.value)} />
               </div>
+              <details className="contact-optional">
+                <summary>会社名・お名前・電話番号を添える（任意）</summary>
+                <div className="mem-field">
+                  <label htmlFor="ct-company">会社名・団体名（任意）</label>
+                  <input id="ct-company" type="text" autoComplete="organization"
+                    value={company} onChange={(e) => setCompany(e.target.value)} />
+                </div>
+                <div className="mem-field">
+                  <label htmlFor="ct-name">お名前（任意）</label>
+                  <input id="ct-name" type="text" autoComplete="name"
+                    value={name} onChange={(e) => setName(e.target.value)} />
+                </div>
+                <div className="mem-field">
+                  <label htmlFor="ct-phone">電話番号（任意）</label>
+                  <input id="ct-phone" type="tel" autoComplete="tel" inputMode="tel"
+                    value={phone} onChange={(e) => setPhone(e.target.value)} />
+                </div>
+              </details>
               {/* honeypot: 画面外に置き、人間には見えない・触れない */}
               <div aria-hidden="true"
                 style={{ position: "absolute", left: "-9999px", width: 1, height: 1, overflow: "hidden" }}>
@@ -120,8 +125,8 @@ export default function ContactApp() {
 
         <p className="mem-note">
           プリントの利用範囲については
-          <a href="/articles/faq-commercial-use">商業利用の FAQ</a>・
-          <a href="/articles/faq-teacher-license">教員・指導者向けの FAQ</a> もご覧ください。
+          <Link href="/articles/faq-commercial-use">商業利用の FAQ</Link>・
+          <Link href="/articles/faq-teacher-license">教員・指導者向けの FAQ</Link> もご覧ください。
         </p>
       </main>
       <SiteFooter />

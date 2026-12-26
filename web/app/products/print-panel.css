@@ -1,0 +1,61 @@
+.print-panel { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); max-width: 980px; margin: 0 auto; width: 100%; background: white; align-items: start; border: 1px solid var(--line); }
+.storefront .print-panel { margin: 24px auto; }
+@media (max-width:899px){.print-panel { grid-template-columns: 100%; }}
+.print-panel {
+  .view { background: #dce7f0; position: sticky; top: 12px; align-self: start; padding-top: 24px; }
+  .preview { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; height: 385px; width: 100%; cursor: zoom-in; }
+  .preview span { position: absolute; top: 6px; right: 8px; font-size: 14px; color: var(--navy); background: white; padding: 5px 10px; border: 1px solid var(--line); border-radius: 4px; }
+  .preview:hover { opacity: 1; }
+  .preview .spv-page { width: min(92%,var(--paper-width)); max-width: 100%; }
+  .preview .spv-page svg { height: auto; width: 100%; max-height: 380px; }
+  .bigpaper { background: #e5edf5; padding: 8px; margin-top: 22px; }
+  .bigpaper .spv-page { width: 100%; max-width: none; }
+  .spv-page { box-shadow: 0 3px 10px #223f592e; max-width: 92%; background: white; }
+  .spv-page svg { width: 100%; height: auto; }
+  .pager { gap: 12px; padding: 4px; font-weight: 600; color: var(--deep); }
+  .pager button { width: 44px; height: 44px; }
+  .pager button:disabled { opacity: .22; }
+  .settings { padding: 24px 8%; }
+  .settings h3 { font-size: 21px; }
+  .setting { margin-top: 13px; }
+  .setting b { font-size: 15px; }
+  .setting>div { gap: 6px; margin-top: 3px; }
+  .setting button { min-height: 44px; border: 1px solid #b4c8db; color: var(--navy); border-radius: 3px; font-size: 15px; }
+  .setting button[aria-pressed=true] { color: white; background: var(--navy); border-color: var(--navy); }
+  .limit { font-size: 14px; margin: 8px 0 10px; color: var(--sub); }
+  .settings .paired { display: grid; grid-template-columns: 3fr 2fr; column-gap: 16px; }
+  .settings .setting>div { display: grid; grid-template-columns: repeat(2,1fr); }
+  .settings .setting>div:has(>button:nth-child(3)) { grid-template-columns: repeat(3,1fr); }
+  .settings .setting>div:has(>button:nth-child(4)) { grid-template-columns: repeat(4,1fr); }
+  .settings .setting button:disabled { color: #768493; background: #f2f5f7; border-color: #e1e6ea; cursor: not-allowed; opacity: 1; }
+  .settings .setting:focus-within b { color: var(--tone); }
+  @media (max-width:899px) {
+    .settings .paired { column-gap: 12px; }
+    .setting>div { gap: 4px; }
+    .settings .setting button { font-size: 14px; }
+    .view { top: 0; }
+    .preview { height: min(55vw,26dvh,228px); }
+    .setting { scroll-margin-top: min(55vw + 65px,26dvh + 65px,293px); }
+    .view { z-index: 1; top: 0; padding-top: 12px; }
+    .preview .spv-page { max-width: 96%; }
+    .settings { padding: 18px 5%; }
+    .pager { padding: 0; font-size: 14px; }
+  }
+  @media (max-width:366px) {
+    .settings .paired { column-gap: 8px; }
+    .settings .setting b { font-size: 14px; }
+  }
+  @media (max-height:540px){.view { position: relative; }}
+  :where(button) { font: inherit; cursor: pointer; border: 0; background: none; padding: 0; color: inherit; }
+  .pager,.pager button { display: flex; justify-content: center; align-items: center; }
+  .pager button { font-size: 30px; }
+  .pager button:disabled { cursor: default; }
+  .spv-page svg { display: block; }
+  .settings h3 { margin: 0; color: var(--deep); font-family: var(--sans); }
+  .view { --paper-width: 268px; }
+  .view.landscape { --paper-width: 538px; }
+  @media (max-width:899px) {
+    .view { --paper-width: min(39vw,18.4dvh,161px); }
+    .view.landscape { --paper-width: min(78vw,36.8dvh,322px); }
+  }
+}

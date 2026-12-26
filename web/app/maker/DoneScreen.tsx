@@ -8,6 +8,7 @@
    3×3 のみ斜め有無で起点が分岐（#1 直線のみ / #2 ななめ導入）。
    ========================================================================= */
 
+import Link from "next/link";
 import {
   taskBySlug, volHref, volTitle, LEVEL_NAMES, PRICE, QUESTIONS_PER_VOL, type Vol,
 } from "../products/data";
@@ -138,7 +139,7 @@ export function DoneScreen({
 
         <div className="done-actions">
           <button type="button" className="done-back" onClick={onBack}>← つづきを作る</button>
-          <a className="done-home" href="/">お店を見る →</a>
+          <Link className="done-home" href="/">お店を見る →</Link>
         </div>
 
       </div>

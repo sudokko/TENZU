@@ -16,7 +16,7 @@ import SiteFooterMini from "../components/SiteFooterMini";
 export const metadata: Metadata = {
   title: "記事",
   description:
-    "点描写が何を育てるのか、どこから始めるのか。空間認知の土台づくりを家庭で読むための記事一覧。",
+    "点図形（点描写）が何を育てるのか、どこから始めるのか。空間認知の土台づくりを家庭で読むための記事一覧。",
   alternates: {
     canonical: "/articles",
     // alternates は子で丸ごと上書きされるため、RSS を明示的に再掲する。
@@ -35,6 +35,8 @@ export default async function ArticlesIndex() {
     (a): a is ArticleFrontmatter => Boolean(a),
   ).slice(0, 3);
 
+  const themes = GENRES.filter(g => g.slugs.some(slug => bySlug.has(slug)));
+
   // ジャンルに割り当て済みの slug 集合
   const assigned = new Set<string>([
     ...GENRES.flatMap((g) => g.slugs),
@@ -47,62 +49,82 @@ export default async function ArticlesIndex() {
     <>
       <SiteHeader currentNav="読みもの" />
 
-      <div className="wrap-article">
-        <header className="article-meta">
-          <div className="kicker">記事</div>
-          <h1>選ぶ前に、読んでおく。</h1>
-          <p className="lead">
-            点描写が何を育てるのか、どこから始めるのか。お悩みの棚から、お選びください。
-          </p>
-        </header>
-      </div>
+      <main className="reading-index">
+        <div className="wrap-article">
+          <header className="article-meta">
+            <div className="kicker">読みもの</div>
+            <h1>選ぶ前に、読んでおく。</h1>
+            <p className="lead">
+              点図形（点描写）ってどんな練習？　最初の一枚の選び方から、家庭での声のかけ方まで、気になるところから読めます。
+            </p>
+            <nav className="reading-jumps" aria-label="お悩み・テーマから探す">
+              {themes.map(g => <a key={g.id} href={`#theme-${g.id}`}>{g.name}</a>)}
+              {unassigned.length > 0 && <a href="#theme-new">新着・その他</a>}
+            </nav>
+          </header>
+        </div>
 
-      {/* ---- よく読まれる記事 ---- */}
-      {popular.length > 0 && (
-        <section className="s-article s-most-read">
-          <div className="wrap">
-            <h2 className="index-label">よく読まれる記事</h2>
-            <div className="most-read">
-              {popular.map((a, i) => (
-                <a className="mr-card" href={`/articles/${a.slug}`} key={a.slug}>
-                  <span className="mr-rank" aria-label={`第${i + 1}位`}>
-                    <span className="rank-dots" aria-hidden="true">
-                      {[0, 1, 2].map((d) => (
-                        <i key={d} className={d <= i ? "on" : ""} />
-                      ))}
-                    </span>
-                    第{["1", "2", "3"][i]}位
-                  </span>
-                  <span className="mr-title">{a.title_main ?? a.title}</span>
-                  {a.lead && <span className="mr-lead">{a.lead}</span>}
-                </a>
-              ))}
+        {/* ---- よく読まれる記事 ---- */}
+        {popular.length > 0 && (
+          <section className="s-article s-most-read">
+            <div className="wrap">
+              <h2 className="index-label">はじめに読みたい記事</h2>
+              <div className="most-read">
+                {popular.map((a, i) => (
+                  <a className="mr-card" href={`/articles/${a.slug}`} key={a.slug}>
+                    <span className="mr-rank" aria-hidden="true">0{i + 1}</span>
+                    <span className="mr-title">{a.title_main ?? a.title}</span>
+                    {a.lead && <span className="mr-lead">{a.lead}</span>}
+                  </a>
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        )}
 
-      {/* ---- ジャンル箱 ---- */}
-      <section className="s-article">
-        <div className="wrap">
-          {/* 英字ラベル（MOST READ / BROWSE BY THEME）は撤去（2026-08-08）。
-              日本語見出しで足りており、意味のない英字併記は AI 生成LPの定型だった。 */}
-          <h2 className="index-label">お悩み・テーマから探す</h2>
-          <div className="genre-grid">
-            {GENRES.map((g) => {
-              const items = g.slugs
-                .map((s) => bySlug.get(s))
-                .filter((a): a is ArticleFrontmatter => Boolean(a));
-              if (items.length === 0) return null;
-              return (
-                <section className="genre-box" key={g.id}>
+        {/* ---- ジャンル箱 ---- */}
+        <section className="s-article">
+          <div className="wrap">
+            {/* 英字ラベル（MOST READ / BROWSE BY THEME）は撤去（2026-08-08）。
+                日本語見出しで足りており、意味のない英字併記は AI 生成LPの定型だった。 */}
+            <h2 className="index-label">お悩み・テーマから探す</h2>
+            <div className="genre-grid">
+              {themes.map((g) => {
+                const items = g.slugs
+                  .map((s) => bySlug.get(s))
+                  .filter((a): a is ArticleFrontmatter => Boolean(a));
+                if (items.length === 0) return null;
+                return (
+                  <section className="genre-box" id={`theme-${g.id}`} key={g.id}>
+                    <h3 className="genre-name">
+                      <span>{g.name}</span>
+                      <span className="genre-count">{items.length}本</span>
+                    </h3>
+                    <p className="genre-lead">{g.lead}</p>
+                    <ul className="title-list">
+                      {items.map((a) => (
+                        <li key={a.slug}>
+                          <a href={`/articles/${a.slug}`}>
+                            {a.title_main ?? a.title}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                );
+              })}
+
+              {unassigned.length > 0 && (
+                <section className="genre-box" id="theme-new">
                   <h3 className="genre-name">
-                    <span>{g.name}</span>
-                    <span className="genre-count">{items.length}本</span>
+                    <span>新着・その他</span>
+                    <span className="genre-count">{unassigned.length}本</span>
                   </h3>
-                  <p className="genre-lead">{g.lead}</p>
+                  <p className="genre-lead">
+                    最近追加した記事や、ほかのテーマをまとめて読めます。
+                  </p>
                   <ul className="title-list">
-                    {items.map((a) => (
+                    {unassigned.map((a) => (
                       <li key={a.slug}>
                         <a href={`/articles/${a.slug}`}>
                           {a.title_main ?? a.title}
@@ -111,33 +133,12 @@ export default async function ArticlesIndex() {
                     ))}
                   </ul>
                 </section>
-              );
-            })}
-
-            {unassigned.length > 0 && (
-              <section className="genre-box">
-                <h3 className="genre-name">
-                  <span>新着・その他</span>
-                  <span className="genre-count">{unassigned.length}本</span>
-                </h3>
-                <p className="genre-lead">
-                  ジャンル整理前の新しい記事です。
-                </p>
-                <ul className="title-list">
-                  {unassigned.map((a) => (
-                    <li key={a.slug}>
-                      <a href={`/articles/${a.slug}`}>
-                        {a.title_main ?? a.title}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
+              )}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
+      </main>
       <SiteFooterMini variant="article" />
     </>
   );

@@ -10,7 +10,10 @@ export default function CartBadge() {
   const n = ready ? count : 0;
   return (
     <a className="cart-button" href="/cart" aria-label={`カート（${n} 冊）`}>
-      カート ({n})
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" fill="none" strokeWidth="1.6" strokeLinejoin="round">
+        <path d="M1 3h3l3.5 13h12L22 6H5" /><circle cx="9" cy="20" r="1.3" /><circle cx="18" cy="20" r="1.3" />
+      </svg>
+      カート{n > 0 && ` (${n})`}
     </a>
   );
 }

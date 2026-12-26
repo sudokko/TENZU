@@ -9,39 +9,35 @@
    挙動・axis/factor の焼き付け・並びの書き戻し等）ため各メーカー側に残す。
    ========================================================================= */
 
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 
 export function useEditorHistory<S>(emptySnap: S, applySnap: (s: S) => void) {
-  const historyRef = useRef<S[]>([emptySnap]);
-  const histIdxRef = useRef<number>(0);
-  const [, forceRender] = useState(0);
-  const rerender = () => forceRender((v) => v + 1);
+  const [history, setHistory] = useState({ stack: [emptySnap], index: 0 });
+  const { stack, index } = history;
 
   function pushHistory(next: S) {
-    historyRef.current = historyRef.current.slice(0, histIdxRef.current + 1);
-    historyRef.current.push(next);
-    histIdxRef.current = historyRef.current.length - 1;
+    setHistory((prev) => ({
+      stack: [...prev.stack.slice(0, prev.index + 1), next],
+      index: prev.index + 1,
+    }));
   }
-  function canUndo() { return histIdxRef.current > 0; }
-  function canRedo() { return histIdxRef.current < historyRef.current.length - 1; }
+  function canUndo() { return index > 0; }
+  function canRedo() { return index < stack.length - 1; }
   function undo() {
     if (!canUndo()) return;
-    histIdxRef.current -= 1;
-    applySnap(historyRef.current[histIdxRef.current]);
-    rerender();
+    setHistory({ stack, index: index - 1 });
+    applySnap(stack[index - 1]);
   }
   function redo() {
     if (!canRedo()) return;
-    histIdxRef.current += 1;
-    applySnap(historyRef.current[histIdxRef.current]);
-    rerender();
+    setHistory({ stack, index: index + 1 });
+    applySnap(stack[index + 1]);
   }
   /* 履歴を初期化して s を現在状態にする（グリッド変更・保存後リセット・編集開始） */
   function resetHistory(s: S) {
-    historyRef.current = [s];
-    histIdxRef.current = 0;
+    setHistory({ stack: [s], index: 0 });
   }
-  return { pushHistory, canUndo, canRedo, undo, redo, resetHistory, rerender };
+  return { pushHistory, canUndo, canRedo, undo, redo, resetHistory };
 }
 
 export function useSavedList<P extends { id: string; selected: boolean }>() {

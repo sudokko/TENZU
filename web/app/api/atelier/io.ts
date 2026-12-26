@@ -19,10 +19,11 @@ export function devGuard(): Response | null {
   return null;
 }
 
-const PROBLEMS_DIR = () => path.join(process.cwd(), "app", "products", "problems");
-const CAND_DIR = () => path.join(PROBLEMS_DIR(), "candidates");
-const PUB_DIR = () => path.join(PROBLEMS_DIR(), "published");
-const LADDER_PATH = () => path.join(PROBLEMS_DIR(), "ladder.json");
+// 作業ディレクトリ全体を追跡しないよう、開発用データの参照範囲を固定する。
+const PROBLEMS_DIR = path.join(process.cwd(), "app", "products", "problems");
+const CAND_DIR = path.join(PROBLEMS_DIR, "candidates");
+const PUB_DIR = path.join(PROBLEMS_DIR, "published");
+const LADDER_PATH = path.join(PROBLEMS_DIR, "ladder.json");
 
 /* ラダー（巻の難易度基準）の dev 読み書き。gen/ladder.ts は静的 import で読むが、
    atelier の編集 UI はここで disk から直に読み（編集直後の値を即返す）・書き戻す。
@@ -30,17 +31,17 @@ const LADDER_PATH = () => path.join(PROBLEMS_DIR(), "ladder.json");
 export type LadderFile = { schemaVersion: number } & Record<string, unknown>;
 
 export async function readLadder(): Promise<LadderFile> {
-  const raw = await fs.readFile(LADDER_PATH(), "utf8");
+  const raw = await fs.readFile(LADDER_PATH, "utf8");
   return JSON.parse(raw) as LadderFile;
 }
 
 export async function writeLadder(data: LadderFile): Promise<void> {
-  await fs.writeFile(LADDER_PATH(), JSON.stringify(data, null, 2) + "\n", "utf8");
+  await fs.writeFile(LADDER_PATH, JSON.stringify(data, null, 2) + "\n", "utf8");
 }
 
 /* atelier から追加した Vol の置き場（既存 data.ts PRODUCT_TASKS は不変のまま合流する）。
    add-vol API が書き、data.ts が読み込み時に該当タスクへ append する。 */
-const CATALOG_EXTRA_PATH = () => path.join(process.cwd(), "app", "products", "catalog-extra.json");
+const CATALOG_EXTRA_PATH = path.join(process.cwd(), "app", "products", "catalog-extra.json");
 /* status は持たない＝published/{sku}.json の有無から導出する（data.ts）。 */
 export type CatalogExtraVol = {
   task: string; sku: string; lv: number; volNo: number; grid: string;
@@ -58,14 +59,14 @@ export type CatalogExtra = { vols: CatalogExtraVol[]; patches?: CatalogPatch[] }
 
 export async function readCatalogExtra(): Promise<CatalogExtra> {
   try {
-    return JSON.parse(await fs.readFile(CATALOG_EXTRA_PATH(), "utf8")) as CatalogExtra;
+    return JSON.parse(await fs.readFile(CATALOG_EXTRA_PATH, "utf8")) as CatalogExtra;
   } catch {
     return { vols: [] };
   }
 }
 
 export async function writeCatalogExtra(data: CatalogExtra): Promise<void> {
-  await fs.writeFile(CATALOG_EXTRA_PATH(), JSON.stringify(data, null, 2) + "\n", "utf8");
+  await fs.writeFile(CATALOG_EXTRA_PATH, JSON.stringify(data, null, 2) + "\n", "utf8");
 }
 
 /* 表示メタの上書きを catalog-extra に反映する。scaffold Vol（extra.vols に居る sku）は
@@ -96,7 +97,7 @@ export function safeSku(sku: unknown): string | null {
 
 export async function readCandidates(sku: string): Promise<CandidateFile | null> {
   try {
-    const raw = await fs.readFile(path.join(CAND_DIR(), `${sku}.json`), "utf8");
+    const raw = await fs.readFile(path.join(CAND_DIR, `${sku}.json`), "utf8");
     // 読み取り境界で v1→v2 昇格（difficulty/provenance 補完）。全ルートがここを通る。
     return migrateCandidateFile(JSON.parse(raw) as CandidateFile);
   } catch {
@@ -105,9 +106,9 @@ export async function readCandidates(sku: string): Promise<CandidateFile | null>
 }
 
 export async function writeCandidates(file: CandidateFile): Promise<void> {
-  await fs.mkdir(CAND_DIR(), { recursive: true });
+  await fs.mkdir(CAND_DIR, { recursive: true });
   await fs.writeFile(
-    path.join(CAND_DIR(), `${file.sku}.json`),
+    path.join(CAND_DIR, `${file.sku}.json`),
     JSON.stringify(file, null, 1),
     "utf8",
   );
@@ -118,9 +119,9 @@ export async function writePublished(set: SkuProblemSet): Promise<string[]> {
   const migrated = migrateSet(set);
   const errs = validateProblemSet(migrated);
   if (errs.length > 0) return errs;
-  await fs.mkdir(PUB_DIR(), { recursive: true });
+  await fs.mkdir(PUB_DIR, { recursive: true });
   await fs.writeFile(
-    path.join(PUB_DIR(), `${migrated.sku}.json`),
+    path.join(PUB_DIR, `${migrated.sku}.json`),
     JSON.stringify(migrated, null, 1),
     "utf8",
   );
@@ -134,12 +135,11 @@ export async function writePublished(set: SkuProblemSet): Promise<string[]> {
    2 ファイルに割るのは、data.ts が全ページから import されるため。index.ts を読ませると
    全 SKU の問題 JSON が TOP のバンドルにまで載る。 */
 export async function regenerateIndex(): Promise<void> {
-  const files = (await fs.readdir(PUB_DIR()))
+  const files = (await fs.readdir(PUB_DIR))
     .filter((f) => f.endsWith(".json"))
     .sort();
   const skus = files.map((f) => f.replace(/\.json$/, ""));
-  await fs.writeFile(path.join(PUB_DIR(), "skus.ts"), `/* eslint-disable */
-/* =========================================================================
+  await fs.writeFile(path.join(PUB_DIR, "skus.ts"), `/* =========================================================================
    AUTO-GENERATED — /api/atelier/publish が再生成する。手で編集しない。
    入稿済み（published/{sku}.json がある）sku の一覧。
    カタログの公開状態（live / scaffold）はこの配列から導出する（products/data.ts）。
@@ -154,8 +154,7 @@ ${skus.map((s) => `  "${s}",`).join("\n")}
   const entries = files
     .map((f, i) => `  "${f.replace(/\.json$/, "")}": j${i} as unknown as SkuProblemSet,`)
     .join("\n");
-  const src = `/* eslint-disable */
-/* =========================================================================
+  const src = `/* =========================================================================
    AUTO-GENERATED — /api/atelier/publish が再生成する。手で編集しない。
    published/{sku}.json の静的レジストリ（SSG・クライアント双方で bundle される）
    ========================================================================= */
@@ -169,7 +168,7 @@ export function publishedSet(sku: string): SkuProblemSet | undefined {
   return PUBLISHED[sku];
 }
 `;
-  await fs.writeFile(path.join(PUB_DIR(), "index.ts"), src, "utf8");
+  await fs.writeFile(path.join(PUB_DIR, "index.ts"), src, "utf8");
 }
 
 export function answerModeOf(task: string) {
@@ -196,16 +195,16 @@ export async function readSiblingShapeSignatures(task: string, exceptSku: string
       if (src && src.length > 0) sigs.add(shapeSignature(src));
     }
   };
-  for (const dir of [CAND_DIR(), PUB_DIR()]) {
+  for (const subdir of ["candidates", "published"]) {
     let files: string[] = [];
     try {
-      files = (await fs.readdir(dir)).filter(
+      files = (await fs.readdir(path.join(PROBLEMS_DIR, subdir))).filter(
         (f) => f.startsWith(`${task}-`) && f.endsWith(".json") && f !== `${exceptSku}.json`,
       );
     } catch { continue; }
     for (const f of files) {
       try {
-        const raw = JSON.parse(await fs.readFile(path.join(dir, f), "utf8"));
+        const raw = JSON.parse(await fs.readFile(path.join(PROBLEMS_DIR, subdir, f), "utf8"));
         collect(raw.candidates ?? raw.problems ?? []);
       } catch { /* 壊れたファイルは無視（publish 時に validate される） */ }
     }
@@ -221,16 +220,16 @@ export async function readSiblingVariantKeys(task: string, exceptSku: string): P
       if (p.gen?.variant) keys.add(p.gen.variant);
     }
   };
-  for (const dir of [CAND_DIR(), PUB_DIR()]) {
+  for (const subdir of ["candidates", "published"]) {
     let files: string[] = [];
     try {
-      files = (await fs.readdir(dir)).filter(
+      files = (await fs.readdir(path.join(PROBLEMS_DIR, subdir))).filter(
         (f) => f.startsWith(`${task}-`) && f.endsWith(".json") && f !== `${exceptSku}.json`,
       );
     } catch { continue; }
     for (const f of files) {
       try {
-        const raw = JSON.parse(await fs.readFile(path.join(dir, f), "utf8"));
+        const raw = JSON.parse(await fs.readFile(path.join(PROBLEMS_DIR, subdir, f), "utf8"));
         collect(raw.candidates ?? raw.problems ?? []);
       } catch { /* 壊れたファイルは無視（publish 時に validate される） */ }
     }

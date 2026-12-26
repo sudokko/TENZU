@@ -20,7 +20,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   PAPER, COUNT_OPTIONS, paperMax, gridFor, PRINT_INK, SCREEN_DOT, edgeWidth,
-  type PaperKey, type LayoutPerPage, type PairLayout,
+  type PaperKey, type PairLayout,
 } from "../products/print";
 import { PairChipIcon } from "../products/SkuPrintPreview";
 import { useAuth } from "../AuthContext";
@@ -33,7 +33,7 @@ import {
 } from "../maker/core/geometry";
 import { buildPageSvgFrame, paneFrameSvgString, paneSvgString, type LogoInfo } from "../maker/core/page-svg";
 import { exportPdf } from "../maker/core/pdf-export";
-import { PreviewPage, PreviewPane } from "../maker/core/PaperSVG";
+import { PreviewPage, PreviewPane, PrintFooter } from "../maker/core/PaperSVG";
 import {
   chunkPages, editorTitle, useEditorHistory, useSavedList,
 } from "../maker/core/useMakerEditor";
@@ -481,7 +481,6 @@ export default function MakerDecomposeApp() {
     setBWarn(false);
     hist.resetHistory({ edgesA: p.edgesA, edgesB: p.edgesB });
     setEditingId(id);
-    hist.rerender();
   }
   // 編集をやめて新規モードへ（変更は破棄）
   function cancelEdit() {
@@ -979,11 +978,7 @@ function PrintPage({
             </div>
           ))}
         </div>
-        <div className="print-page-footer">
-          <img className="print-logo" src="/assets/logo-horizontal.png"
-            alt="点描写プリントの専門店 TENZU" />
-          <span>P {pageNo} / {pageCount}</span>
-        </div>
+        <PrintFooter pageNo={pageNo} pageCount={pageCount} />
       </div>
     </div>
   );

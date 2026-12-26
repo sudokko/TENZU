@@ -27,7 +27,10 @@ function FailShell({ message }: { message: string }) {
       <SiteHeader />
       <main className="wrap success-wrap">
         <div className="success-fail">
+          <h1>ご購入を確認できませんでした</h1>
           <p>{message}</p>
+          <p>お支払い済みの方は、購入確認メールのリンクから開き直してください。</p>
+          <a className="btn-cart-link" href="/contact">お問い合わせ</a>
           <a className="btn-cart-link" href="/cart">カートに戻る →</a>
         </div>
       </main>
@@ -69,7 +72,7 @@ export default async function CheckoutSuccessPage({
 
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) {
-    return <FailShell message="決済の確認設定が未完了です（STRIPE_SECRET_KEY）。" />;
+    return <FailShell message="現在、お支払いの確認ができません。しばらくしてからお試しください。" />;
   }
 
   let paid = false;
@@ -94,6 +97,9 @@ export default async function CheckoutSuccessPage({
     .map((sku) => ({ sku, resolved: volBySku(sku) }))
     .filter((r) => r.resolved);
 
+  // 購入済みの巻が未入稿になった場合、サンプルのPDFを渡さない。
+  const available = purchased.filter(({ sku }) => publishedSet(sku)?.problems.length);
+
   return (
     <>
       <ClearCartOnSuccess />
@@ -111,42 +117,41 @@ export default async function CheckoutSuccessPage({
       <SiteHeader />
       <main className="wrap success-wrap">
         <div className="success-head">
-          <span className="success-check" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
-              strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M4 12.5l5 5 11-11" />
-            </svg>
-          </span>
           <h1>ご購入ありがとうございます</h1>
-          <p>用紙・問題数・並びを選んで、PDF をダウンロードしてください。</p>
-          <p className="success-revisit">このページのリンクはご購入確認メールにも届いています。ブックマークすれば、いつでも・別の端末からでも再ダウンロードできます。<br />
-          メールが見当たらないときは、迷惑メールフォルダもご確認ください（届かない場合もこのページから何度でもダウンロードできます）。</p>
+          <p>そのままPDFを保存するか、巻ごとに用紙や問題数を選べます。</p>
+          <p className="success-revisit"><b>後で印刷するときは</b>、このページをブックマークするか、購入確認メールのリンクを開いてください。別の端末からもダウンロードできます。メールが見当たらない場合は、迷惑メールフォルダもご確認ください。</p>
         </div>
 
-        <QuickDownload
-          items={purchased.map(({ sku, resolved }) => ({ sku, title: volTitle(resolved!.task, resolved!.vol) }))}
-        />
+        {(!available.length || available.length !== skus.length) && (
+          <p className="cart-error" role="alert">表示できない巻があります。再購入せず、<a href="/contact">お問い合わせ</a>ください。</p>
+        )}
+        {available.length > 0 && (
+          <QuickDownload
+            items={available.map(({ sku, resolved }) => ({ sku, title: volTitle(resolved!.task, resolved!.vol) }))}
+          />
+        )}
 
-        {purchased.map(({ sku, resolved }) => {
+        {available.map(({ sku, resolved }) => {
           const { vol } = resolved!;
-          const set = publishedSet(sku);
+          const set = publishedSet(sku)!;
           const isSolid = resolved!.task.slug === "solid";
           /* 写像は商品詳細と同じ problems/render.ts（SSOT）。ここを独自写像にすると
              「商品ページは指示子つき・購入後 PDF は指示子なし」の食い違いが再発する */
-          const problems: RenderProblem[] | undefined = isSolid || !set
+          const problems: RenderProblem[] | undefined = isSolid
             ? undefined : toRenderProblems(set);
           const solidProblems: SolidRenderProblem[] | undefined = isSolid
-            ? (set ? toSolidRenderProblems(set) : undefined)
+            ? toSolidRenderProblems(set)
             : undefined;
-          const qn = set?.problems.length ?? 12;
+          const qn = set.problems.length;
           return (
-            <section className="success-sku" key={sku}>
+            <section className="success-sku" id={`settings-${sku}`} tabIndex={-1} key={sku}>
               <div className="success-sku-head">
                 <span className="success-sku-stamp">購入済み</span>
                 <h2 className="success-sku-name">{volTitle(resolved!.task, vol)}</h2>
                 <p className="success-sku-meta">{vol.grid} · 全 {qn} 問 · ¥{PRICE}（税込）</p>
               </div>
               <SkuPrintPreview sku={sku} grid={vol.grid} problems={problems} solidProblems={solidProblems} purchased />
+              {available.length > 1 && <a className="success-back" href="#downloads">↑ 購入したプリント一覧へ</a>}
             </section>
           );
         })}

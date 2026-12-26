@@ -23,17 +23,21 @@ export default function MakerBuy({ makerKey, name, href }: { makerKey: MakerKey;
         body: JSON.stringify({ makers: [makerKey], ...(coupon ? { coupon: coupon.code, email } : {}) }),
       });
       const data = await res.json();
-      if (!res.ok || !data.url) throw new Error(data.error ?? "決済の開始に失敗しました");
-      window.location.href = data.url;
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "決済の開始に失敗しました");
+      if (!res.ok || !data.url) {
+        setError(res.status < 500 && data.error ? data.error : "決済を開始できませんでした。少し待ってからもう一度お試しください。");
+        setBusy(false);
+        return;
+      }
+      window.location.assign(data.url);
+    } catch {
+      setError("決済画面に接続できませんでした。通信環境を確認してもう一度お試しください。");
       setBusy(false);
     }
   };
 
   return (
     <>
-      <ul className="cart-list">
+      <ul className="cart-list maker-order">
         <li className="cart-item">
           <div className="cart-item-body">
             <a className="cart-item-name" href={href}>{name}（買い切り）</a>
@@ -44,6 +48,7 @@ export default function MakerBuy({ makerKey, name, href }: { makerKey: MakerKey;
           <span className="cart-item-price mono">¥{MAKER_PRICE}</span>
         </li>
       </ul>
+      <p className="maker-restore">すでに購入した方は、<a href="/login">購入時のメールアドレスで復元</a>できます。</p>
       <div className="cart-foot">
         <CouponField onChange={(c) => { setCoupon(c.coupon); setEmail(c.email); }} />
         {coupon && (
@@ -58,7 +63,7 @@ export default function MakerBuy({ makerKey, name, href }: { makerKey: MakerKey;
             </div>
           </>
         )}
-        <div className="cart-total">
+        <div className="cart-total" aria-live="polite" aria-atomic="true">
           <span>合計（税込）</span>
           <span className="cart-total-yen mono">¥{pay.toLocaleString()}</span>
         </div>

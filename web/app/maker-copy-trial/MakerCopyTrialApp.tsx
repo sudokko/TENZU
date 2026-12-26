@@ -204,7 +204,6 @@ export default function MakerCopyTrialApp() {
     setSelected(null);
     hist.resetHistory(p.edges);
     setEditingId(id);
-    hist.rerender();
   }
   // 編集をやめて新規モードへ（変更は破棄）
   function cancelEdit() {

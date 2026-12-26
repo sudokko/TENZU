@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { BOOK } from "./book/hajimete/catalog";
 import { absoluteUrl } from "./site";
 import { listArticles } from "./articles/articles-data";
 import { LAUNCH_TASKS, volBySku, type ProductTask } from "./products/data";
@@ -19,14 +20,14 @@ type StaticRoute = {
 const STATIC_ROUTES: StaticRoute[] = [
   { path: "/", changeFrequency: "weekly", priority: 1.0 },
   { path: "/products", changeFrequency: "weekly", priority: 0.9 },
-  { path: "/book", changeFrequency: "monthly", priority: 0.8 },
+  { path: BOOK.lpHref, changeFrequency: "monthly", priority: 0.8 },
   { path: "/book/hajimete", changeFrequency: "monthly", priority: 0.6 },
   { path: "/makers", changeFrequency: "monthly", priority: 0.8 },
   { path: "/level-guide", changeFrequency: "monthly", priority: 0.7 },
   { path: "/articles", changeFrequency: "weekly", priority: 0.7 },
   { path: "/pricing", changeFrequency: "monthly", priority: 0.5 },
   { path: "/products/design", changeFrequency: "monthly", priority: 0.5 },
-  { path: "/contact", changeFrequency: "yearly", priority: 0.3 },
+  // /contact は noindex のため掲載しない。
   { path: "/sudo-craft", changeFrequency: "monthly", priority: 0.4 },
   { path: "/tokushoho", changeFrequency: "yearly", priority: 0.2 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.2 },
@@ -40,7 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteModified = latestDate([catalogModified, articlesModified]);
 
   return [
-    ...STATIC_ROUTES.map((r) => {
+    ...STATIC_ROUTES.filter((r) => r.path !== BOOK.lpHref || BOOK.amazonUrl).map((r) => {
       const modified = staticModifiedAt(r.path, { catalogModified, articlesModified, siteModified });
       return {
         url: absoluteUrl(r.path),

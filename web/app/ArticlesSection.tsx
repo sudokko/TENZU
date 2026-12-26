@@ -5,6 +5,7 @@
    共有モジュールのため、node:fs を使う articles-data を混ぜられない。
    ========================================================================= */
 
+import Link from "next/link";
 import { listArticles } from "./articles/articles-data";
 
 /* TOP に載せる 4 本。slug のみ固定し、存在しない slug は自動スキップ。 */
@@ -41,7 +42,7 @@ export default async function ArticlesSection() {
           ))}
         </ul>
 
-        <a className="btn-weak more-all" href="/articles">記事をすべて見る →</a>
+        <Link className="btn-weak more-all" href="/articles">記事をすべて見る →</Link>
       </div>
     </section>
   );

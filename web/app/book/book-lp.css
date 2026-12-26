@@ -1,9 +1,9 @@
-/* 本の紹介ページ（/book）。スマホ幅を基準に組み、色は表紙のコーラルをこのページだけで使う（visual-identity.md §1.2）。 */
+/* 書籍の表紙を主役に、本文・購入導線は店頭と共通の配色にする。 */
 .booklp {
-  --book-coral: #C93A2F;      /* 表紙の赤を白文字 AA に下げた値 */
-  --book-coral-ink: #9E2A21;
-  --book-tint: #FDEFEB;
-  --book-line: #F3D3CC;
+  --book-coral: var(--navy);
+  --book-coral-ink: var(--tone);
+  --book-tint: var(--pale);
+  --book-line: var(--line);
   max-width: 600px;
   margin: 0 auto;
   color: var(--fg, #1a1f2a);
@@ -23,7 +23,7 @@
 .booklp-cover {
   width: 58%; max-width: 260px; height: auto;
   border-radius: 2px 6px 6px 2px;
-  box-shadow: 0 16px 30px rgba(120, 40, 30, .25);
+  box-shadow: 0 16px 30px rgba(17, 47, 86, .18);
 }
 .booklp-hero h1 { margin: 8px 0 0; font-size: 25px; line-height: 1.4; }
 .booklp-sub { margin: -4px 0 0; font-size: 14px; color: var(--fg-2, #424955); }
@@ -33,7 +33,7 @@
 .booklp-buy {
   display: flex; align-items: center; justify-content: center; gap: 10px;
   width: 100%; min-height: 56px; box-sizing: border-box;
-  border-radius: 12px; background: var(--book-coral); color: #fff;
+  border-radius: 4px; background: var(--book-coral); color: #fff;
   font-size: 18px; font-weight: 600; text-decoration: none;
 }
 .booklp-buy:hover { background: var(--book-coral-ink); color: #fff; }
@@ -42,7 +42,7 @@
 .booklp-buy-price { font-family: var(--font-tier3-mono); font-weight: 500; }
 
 .booklp-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 4px 20px 28px; }
-.booklp-fact { display: flex; flex-direction: column; gap: 2px; padding: 14px; border: 1.5px solid var(--book-line); border-radius: 12px; background: var(--bg, #fff); }
+.booklp-fact { display: flex; flex-direction: column; gap: 2px; padding: 14px; border: 1.5px solid var(--book-line); border-radius: 4px; background: var(--bg, #fff); }
 .booklp-fact-big { font-family: var(--font-tier3-mono); font-size: 26px; line-height: 1.3; color: var(--book-coral); }
 .booklp-fact-big small { margin-left: 2px; font-family: var(--font-tier3-sans); font-size: 15px; }
 .booklp-fact-note { font-size: 14px; font-weight: 600; line-height: 1.5; }
@@ -65,19 +65,19 @@
 .booklp-step-lv { font-family: var(--font-tier3-mono); font-size: 13px; color: var(--book-coral); }
 .booklp-step-line { font-size: 17px; font-weight: 600; line-height: 1.45; }
 .booklp-step-line b { font-weight: 600; background: linear-gradient(transparent 58%, var(--book-tint) 58%); }
-.booklp-sum { margin: 22px 20px 0; padding: 22px 18px; border-radius: 16px; background: var(--fg, #1a1f2a); color: #fff; text-align: center; }
+.booklp-sum { margin: 22px 20px 0; padding: 22px 18px; border-radius: 4px; background: var(--fg, #1a1f2a); color: #fff; text-align: center; }
 .booklp-sum p { margin: 0; }
 .booklp-sum-flow { margin-top: 4px !important; font-size: 24px; font-weight: 600; }
-.booklp-sum-flow b { color: #FFB8AE; font-weight: 600; }
-.booklp-sum-flow span { margin: 0 8px; color: #FFB8AE; }
+.booklp-sum-flow b { color: #abd9ff; font-weight: 600; }
+.booklp-sum-flow span { margin: 0 8px; color: #abd9ff; }
 .booklp-sum-note { margin-top: 6px !important; font-size: 14px; opacity: .85; }
 .booklp-sum-eq { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-top: 14px !important; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .2); font-family: var(--font-tier3-mono); font-size: 18px; }
-.booklp-sum-eq b { font-size: 34px; font-weight: 500; color: #FFB8AE; }
+.booklp-sum-eq b { font-size: 34px; font-weight: 500; color: #abd9ff; }
 
 /* 特典PDFでできること（2列のタイルで一気に見せる） */
 .booklp-pdf { padding: 28px 0 32px; background: var(--book-tint); }
 .booklp-can { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 20px 0; padding: 0; list-style: none; }
-.booklp-can li { display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 12px; background: var(--bg, #fff); }
+.booklp-can li { display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 4px; background: var(--bg, #fff); }
 .booklp-can li:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* 奇数枚のとき、最後の1枚を幅いっぱいに */
 .booklp-art { display: block; width: 108px; height: auto; margin-bottom: 6px; }
 .booklp-art--wide { width: 126px; }   /* 見本の並び：横と下を並べるぶん横長（同じ縮尺） */
@@ -89,7 +89,7 @@
 .booklp-fits { padding: 24px 20px; background: var(--bg-2, #f4f2ed); }
 .booklp-fits h2, .booklp-faq h2 { margin: 0 0 12px; font-size: 22px; }
 .booklp-fits ul { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.booklp-fits li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; background: var(--bg, #fff); font-weight: 600; line-height: 1.5; }
+.booklp-fits li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 4px; background: var(--bg, #fff); font-weight: 600; line-height: 1.5; }
 .booklp-check { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--book-coral); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
 .booklp-faq { padding: 24px 20px; }
@@ -101,10 +101,41 @@
 /* 本を買わない人の控えめな出口（CTA 中・visual-identity §7.1） */
 .booklp-try {
   display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 10px; padding: 0 12px;
-  border: 1px solid var(--fg, #1a1f2a); border-radius: 12px; background: var(--bg-3, #faf8f3);
+  border: 1px solid var(--fg, #1a1f2a); border-radius: 4px; background: var(--bg-3, #faf8f3);
   color: var(--fg, #1a1f2a); font-size: 14px; text-align: center; text-decoration: none;
 }
 .booklp-bottom a.booklp-try { color: var(--fg, #1a1f2a); }
 .booklp-try:hover { background: var(--bg-2, #f4f2ed); }
 .booklp-bottom .booklp-note { margin: 12px 0 0; text-align: center; }
 .booklp-bottom a { color: var(--book-coral-ink); text-underline-offset: 4px; }
+
+@media (min-width: 900px) {
+  .booklp { max-width: 1020px; width: 90%; }
+  .booklp-hero {
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    grid-template-rows: 1fr auto auto 1fr;
+    gap: 12px 6%;
+    padding: 38px 7%;
+    text-align: left;
+    background: var(--pale);
+  }
+  .booklp-hero .booklp-cover { grid-row: 1/5; width: 85%; justify-self: center; }
+  .booklp-hero h1 { align-self: end; font-size: clamp(26px, 2.4vw, 32px); }
+  .booklp-hero .booklp-sub { font-size: 16px; }
+  .booklp-purchase { align-self: start; }
+  .booklp-facts { grid-template-columns: repeat(4, 1fr); padding: 24px 0 44px; }
+  .booklp-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 5%; }
+  .booklp-steps::before { display: none; }
+  .booklp-head h2, .booklp-fits h2, .booklp-faq h2 { font-size: 28px; }
+  .booklp-can { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .booklp-can li:last-child:nth-child(odd) { grid-column: auto; }
+  .booklp-pdf, .booklp-fits, .booklp-faq { padding-block: 40px; }
+  .booklp-pdf > .booklp-buy, .booklp-bottom { max-width: 520px; margin-inline: auto; }
+  .booklp-pdf-foot { text-align: center; }
+}
+
+.booklp-purchase { width: 100%; text-align: center; }
+.booklp-receive { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; color: var(--tone); font-size: 15px; text-underline-offset: 4px; }
+.booklp-faq summary { display: list-item; padding: 10px 0; min-height: 44px; color: var(--navy); }
+.booklp-faq details { padding-block: 4px; }

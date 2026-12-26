@@ -7,8 +7,8 @@
 
 import type { Metadata } from "next";
 import SiteHeader from "../SiteHeader";
-import { GROUPS, LEVELS, LevelGraph, SiteFooter, TOTAL_KINDS, TOTAL_VOL } from "../catalog";
-import { TIERS } from "./data";
+import { GROUPS, LEVELS, LevelGraph, SiteFooter, TOTAL_KINDS, TOTAL_VOL, LIVE_VOL } from "../catalog";
+import { TIERS, PRICE } from "./data";
 import { TASK_MINIFIG } from "./task-minifigs";
 import ShelfStarter from "./ShelfStarter";
 import BookNotice from "../components/BookNotice";
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/products" },
   title: `商品一覧 — ${TOTAL_KINDS} 種類 × 5 段階`,
   description:
-    `点描写プリントの品ぞろえ。3 つの力 × ${TOTAL_KINDS} 種類 × 5 レベル・計 ${TOTAL_VOL} 巻。¥200 一律・サブスクなし。`,
+    `点図形（点描写）プリントの品ぞろえ。3 つの力 × ${TOTAL_KINDS} 種類 × 5 レベル・販売中 ${LIVE_VOL} 巻。¥${PRICE} 一律・サブスクなし。`,
 };
 
 /* レベルチップの短縮表記（Lv.1〜5 順） */
@@ -37,9 +37,10 @@ export default function ProductsHub() {
         <div className="wrap">
           <header className="plp-hub-head">
             <h1 className="plp-hub-lead">
-              3 つの力 × 各 3 タイプ × 5 レベル。今の手ごたえに合う一冊から。
+              描ける形から選ぶプリント
             </h1>
             {/* 1 画面目に値段・紙面・最初の 1 冊（広告の着地。¥200 を見て来た人へ、中身と入口を先に） */}
+            {LIVE_VOL < TOTAL_VOL && <p>全{TOTAL_VOL}巻のうち、{LIVE_VOL}巻を販売しています。</p>}
             <ShelfStarter />
             {/* まとめ買い割引＝料金ルール（オファーではない）。¥200 一律と同格の情報として置く。
                 「合計の冊数で決まります」が無いと縦串でそろえる買い方だと誤解される。 */}

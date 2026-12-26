@@ -54,7 +54,7 @@ export const QUESTIONS: Question[] = [
     q: "いちばんのきっかけ・目的は？",
     help: "「どの種類から始めるか」のおすすめに使います。",
     opts: [
-      { v: "first", label: "はじめての点描写。とにかく始めたい" },
+      { v: "first", label: "点図形（点描写）を初めて試したい" },
       { v: "tsunagi", label: "点つなぎ・運筆の「次」を探している" },
       { v: "struggle", label: "図形が苦手・つまずいた" },
       { v: "harder", label: "もっと頭を使う問題を" },

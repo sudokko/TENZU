@@ -7,10 +7,11 @@ import PreopenBanner from "./components/PreopenBanner";
 import { SITE_URL, SITE_NAME, IS_PREVIEW } from "./site";
 import "./tokens.css";
 import "./landing.css";
+import "./store.css";
 
-const SITE_TITLE = "TENZU — 点図形（点描写）プリントの専門店";
+const SITE_TITLE = "TENZU — 点図形（点描写）プリント専門店";
 const SITE_DESCRIPTION =
-  "見て、考えて、書く力を、点描写から。模写から対称・回転・立体まで、学びの土台を家庭で無理なく育てる、点図形（点描写）プリントの専門店。";
+  "点図形（点描写）は、見て、考えて、書く練習です。模写から回転、立体まで、購入前にすべての問題と印刷の仕上がりを確認できます。";
 
 export const metadata: Metadata = {
   // 絶対URLの基点。子セグメントの相対パス（canonical/OG 等）がここから解決される。

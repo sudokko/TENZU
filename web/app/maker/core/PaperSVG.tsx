@@ -9,6 +9,7 @@
    - PrintPage: window.print() 用の印刷シート（ペアの中身は renderPair で注入）
    ========================================================================= */
 
+import Image from "next/image";
 import {
   PAPER, paneSize, gridFor, KGAP, CELL_PAD, PRINT_INK, SCREEN_DOT, NAME_BAND_MM,
   nameBandSvgString, dotRadius, edgeWidth,
@@ -312,12 +313,20 @@ export function PrintPage<P extends { id: string }>({
             </div>
           ))}
         </div>
-        <div className="print-page-footer">
-          <img className="print-logo" src="/assets/logo-horizontal.png"
-            alt="点描写プリントの専門店 TENZU" />
-          <span>P {pageNo} / {pageCount}</span>
-        </div>
+        <PrintFooter pageNo={pageNo} pageCount={pageCount} />
       </div>
+    </div>
+  );
+}
+
+/** 印刷用の非表示シートでも、印刷を開く前に原寸ロゴを読み込む。 */
+export function PrintFooter({ pageNo, pageCount }: { pageNo: number; pageCount: number }) {
+  return (
+    <div className="print-page-footer">
+      <Image className="print-logo" src="/assets/logo-horizontal.png"
+        width={332} height={110} unoptimized loading="eager"
+        alt="点描写プリントの専門店 TENZU" />
+      <span>P {pageNo} / {pageCount}</span>
     </div>
   );
 }

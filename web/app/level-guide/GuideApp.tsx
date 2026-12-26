@@ -13,6 +13,7 @@
    「問題の中身を見る」で配線（decisions §4.9/§5.13・scaffold 巻は非表示）。
    ========================================================================= */
 
+import Link from "next/link";
 import { useState } from "react";
 import { GROUPS, LEVELS, LevelGraph, volOf, type Task } from "../catalog";
 import { taskBySlug } from "../products/data";
@@ -72,6 +73,25 @@ function resolveSku(task: Task, lvIndex: number): { idx: number; snapped: boolea
     }
   });
   return { idx: best, snapped: true };
+}
+
+export function recommend(answers: Record<string, string>) {
+  const lvIndex = computeLevelIndex(answers);
+  const levelName = LEVELS[lvIndex];
+
+  const map = MOKUTEKI_MAP[answers.mokuteki] ?? MOKUTEKI_MAP.first;
+  const primary = findTask(map.primary);
+  const { idx: skuIdx, snapped } = resolveSku(primary.task, lvIndex);
+
+  /* ★一冊のリンク先: 推奨 Lv の Vol.1 が live なら詳細、そうでなければ一覧の該当 Lv へ */
+  const dataTask = taskBySlug(primary.task.slug);
+  const pickVol = dataTask?.vols.find((x) => x.lv === skuIdx + 1 && x.volNo === 1);
+  const pickHref =
+    pickVol && pickVol.status === "live"
+      ? `/products/${pickVol.sku}`
+      : `/products/${primary.task.slug}#lv${skuIdx + 1}`;
+
+  return { levelName, map, primary, skuIdx, snapped, pickVol, pickHref };
 }
 
 export default function GuideApp() {
@@ -202,12 +222,7 @@ function Result({
   onReset: () => void;
   onBack: () => void;
 }) {
-  const lvIndex = computeLevelIndex(answers);
-  const levelName = LEVELS[lvIndex];
-
-  const map = MOKUTEKI_MAP[answers.mokuteki] ?? MOKUTEKI_MAP.first;
-  const primary = findTask(map.primary);
-  const { idx: skuIdx, snapped } = resolveSku(primary.task, lvIndex);
+  const { levelName, map, primary, skuIdx, snapped, pickVol, pickHref } = recommend(answers);
 
   // 関連 2-3（primary 除外・重複除外）
   const relatedNames = [...new Set(map.related.filter((n) => n !== map.primary))].slice(0, 3);
@@ -218,14 +233,6 @@ function Result({
     : null;
 
   const Fig = primary.task.Fig;
-
-  /* ★一冊のリンク先: 推奨 Lv の Vol.1 が live なら詳細、そうでなければ一覧の該当 Lv へ */
-  const dataTask = taskBySlug(primary.task.slug);
-  const pickVol = dataTask?.vols.find((x) => x.lv === skuIdx + 1 && x.volNo === 1);
-  const pickHref =
-    pickVol && pickVol.status === "live"
-      ? `/products/${pickVol.sku}`
-      : `/products/${primary.task.slug}#lv${skuIdx + 1}`;
 
   return (
     <section className="lg-result">
@@ -266,13 +273,13 @@ function Result({
             <p className="lg-pick-note">{primary.task.notes[skuIdx]}</p>
             {snapNote && <p className="lg-pick-snap">{snapNote}</p>}
             <div className="lg-pick-cta">
-              <a className="btn-medium" href={pickHref}>
+              <Link className="btn-medium" href={pickHref}>
                 この一冊を見る →
-              </a>
+              </Link>
               {pickVol?.status === "live" && (
-                <a className="btn-weak" href={`/products/${pickVol.sku}#preview`}>
+                <Link className="btn-weak" href={`/products/${pickVol.sku}#preview`}>
                   問題の中身を見る →
-                </a>
+                </Link>
               )}
             </div>
           </div>
@@ -286,10 +293,10 @@ function Result({
           <ul className="lg-related-list">
             {related.map((r) => (
               <li key={r.task.name}>
-                <a className="lg-related-item" href={`/products/${r.task.slug}`}>
+                <Link className="lg-related-item" href={`/products/${r.task.slug}`}>
                   <span className="lg-related-name">{r.task.name}</span>
                   <span className="lg-related-vol">全 {volOf(r.task.lv)} 巻</span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -302,9 +309,9 @@ function Result({
           このおすすめは、選びの目安です。中身を見て、お子さんに合いそうな一冊を選んでください。
         </p>
         <div className="lg-foot-actions">
-          <a className="btn-weak" href="/products">
+          <Link className="btn-weak" href="/products">
             ガイドを使わず、全部見る →
-          </a>
+          </Link>
           <button type="button" className="lg-redo" onClick={onReset}>
             もう一度やってみる
           </button>

@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEditorHistory } from "../maker/core/useMakerEditor";
+import { useBrowserState } from "../lib/useBrowserState";
+import { useEffect, useMemo, useState } from "react";
 import {
   PAPER, PAPER_KEYS, COUNT_OPTIONS, paperMax,
   type PaperKey, type LayoutPerPage, type PairLayout, type DotSize,
@@ -86,30 +88,12 @@ export default function MakerSolidApp() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const isEditing = editingId != null;
 
-  // history stack
-  const historyRef = useRef<Edge[][]>([[]]);
-  const histIdxRef = useRef<number>(0);
-  const [, force] = useState(0);
-  const rerender = () => force((v) => v + 1);
-  function pushHistory(next: Edge[]) {
-    historyRef.current = historyRef.current.slice(0, histIdxRef.current + 1);
-    historyRef.current.push(next);
-    histIdxRef.current = historyRef.current.length - 1;
-  }
-  function canUndo() { return histIdxRef.current > 0; }
-  function canRedo() { return histIdxRef.current < historyRef.current.length - 1; }
-  function undo() {
-    if (!canUndo()) return;
-    histIdxRef.current -= 1;
-    setEdges(historyRef.current[histIdxRef.current]);
-    setSelected(null); rerender();
-  }
-  function redo() {
-    if (!canRedo()) return;
-    histIdxRef.current += 1;
-    setEdges(historyRef.current[histIdxRef.current]);
-    setSelected(null); rerender();
-  }
+  const { pushHistory, canUndo, canRedo, undo, redo, resetHistory } =
+    useEditorHistory<Edge[]>([], (snapshot) => {
+      setEdges(snapshot);
+      setSelected(null);
+    });
+
   function clearAll() { pushHistory([]); setEdges([]); setSelected(null); }
 
   function handleDot(p: Point) {
@@ -149,7 +133,7 @@ export default function MakerSolidApp() {
     if ((nextCols === cols && nextRows === rows) || isEditing) return;
     setCols(nextCols); setRows(nextRows);
     setEdges([]); setSelected(null);
-    historyRef.current = [[]]; histIdxRef.current = 0;
+    resetHistory([]);
   }
 
   // ---- 用紙 / レイアウト ----
@@ -169,26 +153,16 @@ export default function MakerSolidApp() {
   }
 
   // ---- 保存済み作品（localStorage 永続） ----
-  const [works, setWorks] = useState<SolidWork[]>([]);
-  const [hydrated, setHydrated] = useState(false);
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.works)) {
-          // 旧形式（正方形 n）→ 矩形（cols/rows）へ移行
-          const migrated: SolidWork[] = parsed.works.map((w: SolidWork & { n?: number }) => ({
-            ...w,
-            cols: w.cols ?? w.n ?? DEFAULT_COLS,
-            rows: w.rows ?? w.n ?? DEFAULT_ROWS,
-          }));
-          setWorks(migrated);
-        }
-      }
-    } catch { /* 壊れた値は無視 */ }
-    setHydrated(true);
-  }, []);
+  const [works, setWorks, hydrated] = useBrowserState<SolidWork[]>([], () => {
+    const parsed = JSON.parse(localStorage.getItem(STORE_KEY) ?? "null");
+    if (!Array.isArray(parsed?.works)) return [];
+    // 旧形式（正方形 n）→ 矩形（cols/rows）へ移行
+    return parsed.works.map((w: SolidWork & { n?: number }) => ({
+      ...w,
+      cols: w.cols ?? w.n ?? DEFAULT_COLS,
+      rows: w.rows ?? w.n ?? DEFAULT_ROWS,
+    }));
+  });
   useEffect(() => {
     if (!hydrated) return;
     try { localStorage.setItem(STORE_KEY, JSON.stringify({ v: 1, works })); }
@@ -197,7 +171,7 @@ export default function MakerSolidApp() {
 
   function resetCanvas() {
     setEdges([]); setSelected(null);
-    historyRef.current = [[]]; histIdxRef.current = 0;
+    resetHistory([]);
   }
   function saveCurrent() {
     if (edges.length === 0) return;
@@ -222,8 +196,8 @@ export default function MakerSolidApp() {
       ? "編集中の変更は保存されていません。破棄して別の作品を編集しますか？"
       : "作りかけの作品があります。破棄して編集しますか？")) return;
     setCols(w.cols); setRows(w.rows); setEdges(w.edges); setSelected(null);
-    historyRef.current = [w.edges]; histIdxRef.current = 0;
-    setEditingId(id); rerender();
+    resetHistory(w.edges);
+    setEditingId(id);
   }
   function cancelEdit() { setEditingId(null); resetCanvas(); }
   function toggleSelectWork(id: string) {

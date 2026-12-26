@@ -181,7 +181,10 @@ export default function BookLanding({ children, banner }: { children: ReactNode;
       <h1 id="booklp-title">{BOOK.title}</h1>
       <p className="booklp-sub">{BOOK.subtitle}</p>
       <p className="booklp-price">¥{BOOK.price.toLocaleString("ja-JP")}<span>税込</span></p>
-      <BookBuyButton place="hero" />
+      <div className="booklp-purchase">
+        <BookBuyButton place="hero" />
+        <Link className="booklp-receive" href={BOOK.href}>本をお持ちの方は特典PDFを受け取る →</Link>
+      </div>
     </section>
 
     <section className="booklp-facts" aria-label="この本の特徴">

@@ -140,12 +140,12 @@
 /* ---- 買い切りカタログ（/pricing・PricingApp）---- */
 .buy-group { margin-top: 28px; }
 .buy-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 14px; margin-top: 14px;
 }
 .buy-card {
   display: flex; flex-direction: column; gap: 8px;
-  border: 1px solid var(--line-thin); border-radius: 12px; padding: 16px;
+  border: 1px solid var(--line-thin); border-radius: 4px; padding: 18px;
   background: var(--bg);
 }
 .buy-card .buy-name { font-weight: 700; color: var(--fg); font-size: 15px; }
@@ -174,3 +174,34 @@
 }
 .rst-points li:first-child::before { top: 8px; }
 .rst-points li b { font-weight: 600; color: var(--fg); }
+
+.mem-wrap:has(.print-recovery) { max-width: 640px; }
+.mem-wrap:has(.print-recovery) .mem-panel { max-width: none; padding: clamp(18px, 4vw, 32px); }
+.mem-wrap:has(.print-recovery) .mem-msg { font-size: 15px; line-height: 1.9; text-align: left; }
+.mem-wrap:has(.print-recovery) .mem-msg:first-child { margin: 0 0 18px; }
+.mem-wrap:has(.print-recovery) .mem-field label { font-size: 15px; }
+.mem-wrap:has(.print-recovery) .mem-btn { display: block; text-align: center; min-height: 48px; border-radius: 4px; font-size: 15px; }
+.mem-wrap:has(.print-recovery) .mem-btn:not(.ghost) { background: var(--navy); }
+.mem-wrap:has(.print-recovery) .mem-btn:not(.ghost):hover { background: var(--tone); }
+.print-recovery { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 24px; }
+.print-recovery h2 { font-size: 19px; line-height: 1.6; margin: 0; }
+.print-recovery p { font-size: 15px; line-height: 1.85; margin: 10px 0; }
+.print-recovery a { color: var(--tone); text-decoration: underline; text-underline-offset: 3px; }
+
+.mem-wrap.contact-page { max-width: 700px; }
+.contact-page .mem-panel { max-width: none; padding: clamp(18px, 4vw, 32px); }
+.contact-page .mem-head p { text-align: left; font-size: 16px; line-height: 1.85; }
+.contact-page .mem-field label { font-size: 15px; color: var(--navy); font-weight: 600; }
+.contact-page .mem-msg { margin: 0; font-size: 15px; line-height: 1.85; }
+.contact-page .mem-msg.err { margin-top: 12px; }
+.contact-page .mem-btn, .buy-card .plan-cta { min-height: 48px; font-size: 16px; border-radius: 4px; }
+.contact-page .mem-btn, .buy-card .plan-cta.primary { background: var(--navy); color: white; }
+.contact-page .mem-btn:hover, .buy-card .plan-cta.primary:hover { background: var(--tone); }
+.contact-optional { border-top: 1px solid var(--line-mid); margin: 16px 0; }
+.contact-optional summary { cursor: pointer; min-height: 48px; padding: 12px 0; color: var(--navy); font-size: 14px; }
+.contact-page .mem-note { font-size: 14px; }
+.buy-card .buy-name { font: 600 19px/1.5 var(--serif); color: var(--navy); }
+.buy-card .buy-desc { font-size: 15px; }
+.buy-card .buy-try { display: flex; min-height: 44px; align-items: center; justify-content: center; font-size: 15px; }
+.buy-group .mem-head { border-bottom: 2px solid var(--navy); text-align: left; margin: 32px 0 16px; padding-bottom: 10px; }
+.buy-group .mem-head p { margin-left: 0; }

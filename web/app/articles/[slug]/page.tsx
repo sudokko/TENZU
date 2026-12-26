@@ -6,10 +6,12 @@
    - デザインは app/articles/article.css を再利用
    ========================================================================= */
 
+import Link from "next/link";
 import type { Metadata } from "next";
 import SiteHeader from "../../SiteHeader";
 import { SITE_NAME, absoluteUrl } from "../../site";
 import { isListedSlug, isLiveSlug, listSlugs, loadArticle, type ArticleFrontmatter } from "../articles-data";
+import ArticleContents from "../ArticleContents";
 import "../article.css";
 import { SNS_SAME_AS } from "../../sns";
 import SiteFooterMini from "../../components/SiteFooterMini";
@@ -145,7 +147,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <span className="cur">{fm.title_main ?? fm.title}</span>
       </nav>
 
-      <div className="wrap-article">
+      <main className="wrap-article" key={slug}>
         <header className="article-meta">
           {fm.kicker ? <div className="kicker">{fm.kicker}</div> : null}
           <div className="pillar-bar">
@@ -162,10 +164,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           </div>
         </header>
 
+        <ArticleContents />
         <article className="article-body">
           <Body />
         </article>
-      </div>
+        <Link href="/articles" className="reading-back">← 読みもの一覧へ</Link>
+      </main>
 
       {related.length > 0 ? (
         <section className="s-article">

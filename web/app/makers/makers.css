@@ -11,18 +11,18 @@
 /* ---- Hero ---- */
 .makers-wrap .mk-hero {
   text-align: center;
-  padding: 44px 8px 36px;
-  border-bottom: 1px solid #E6E3DB;
+  padding: 36px 8px 12px;
+  border-bottom: 1px solid var(--line);
 }
 /* .mk-kicker は撤去（2026-08-08）。H1 と「点描写」が二重だったため。 */
 .makers-wrap .mk-h1 {
-  font-size: 30px; line-height: 1.3; color: #1A1F2A; margin: 0 0 14px;
+  font-size: 30px; line-height: 1.3; color: var(--navy); margin: 0 0 14px;
 }
 .makers-wrap .mk-lead {
   max-width: 620px; margin: 0 auto 22px;
-  font-size: 15.5px; line-height: 1.85; color: #4A4F58;
+  font-size: 15.5px; line-height: 1.85; color: var(--sub);
 }
-.makers-wrap .mk-lead b { color: #1A1F2A; }
+.makers-wrap .mk-lead b { color: var(--navy); }
 
 .makers-wrap .mk-hero-cta {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
@@ -31,12 +31,12 @@
   text-decoration: none; font-weight: 700; font-size: 15px;
   padding: 12px 26px; border-radius: 10px;
 }
-.makers-wrap .mk-btn.primary { background: #2C6E7F; color: #fff; }
-.makers-wrap .mk-btn.primary:hover { background: #245a68; }
+.makers-wrap .mk-btn.primary { background: var(--navy); color: #fff; }
+.makers-wrap .mk-btn.primary:hover { background: var(--tone); }
 .makers-wrap .mk-btn.ghost {
-  background: #fff; color: #2C6E7F; border: 1px solid #C9D6D8;
+  background: #fff; color: var(--navy); border: 1px solid #C9D6D8;
 }
-.makers-wrap .mk-btn.ghost:hover { border-color: #2C6E7F; }
+.makers-wrap .mk-btn.ghost:hover { border-color: var(--navy); }
 
 /* ---- プラン要約 ---- */
 .makers-wrap .mk-plans {
@@ -46,25 +46,25 @@
 .makers-wrap .mk-plan {
   display: flex; flex-direction: column; gap: 4px;
   padding: 16px 16px 16px 18px;
-  background: #fff; border: 1px solid #E6E3DB; border-left-width: 4px;
+  background: #fff; border: 1px solid var(--line); border-left-width: 4px;
   border-radius: 10px; text-decoration: none;
 }
-.makers-wrap .mk-plan:hover { border-color: #C9CDD3; }
-.makers-wrap .mk-plan.plan-guest { border-left-color: #C9CDD3; }
-.makers-wrap .mk-plan.plan-entry { border-left-color: #2C6E7F; }
-.makers-wrap .mk-plan.plan-full  { border-left-color: #1F5260; }
-.makers-wrap .mk-plan-name { font-weight: 700; color: #1A1F2A; font-size: 14.5px; }
-.makers-wrap .mk-plan-price { color: #2C6E7F; font-weight: 700; font-size: 13px; }
-.makers-wrap .mk-plan-note { color: #767D89; font-size: 12.5px; line-height: 1.5; }
+.makers-wrap .mk-plan:hover { border-color: var(--line-mid); }
+.makers-wrap .mk-plan.plan-guest { border-left-color: var(--line-mid); }
+.makers-wrap .mk-plan.plan-entry { border-left-color: var(--navy); }
+.makers-wrap .mk-plan.plan-full  { border-left-color: var(--deep); }
+.makers-wrap .mk-plan-name { font-weight: 700; color: var(--navy); font-size: 14.5px; }
+.makers-wrap .mk-plan-price { color: var(--navy); font-weight: 700; font-size: 15px; }
+.makers-wrap .mk-plan-note { color: var(--sub); font-size: 12.5px; line-height: 1.5; }
 
 /* ---- グループ ---- */
 .makers-wrap .mk-group { margin-top: 40px; }
 .makers-wrap .mk-group-head { margin-bottom: 16px; }
 .makers-wrap .mk-group-title {
-  font-size: 20px; color: #1A1F2A; margin: 0 0 4px;
-  padding-left: 12px; border-left: 4px solid #2C6E7F;
+  font-size: 23px; color: var(--navy); margin: 0 0 4px;
+  padding-left: 12px; border-left: 4px solid var(--navy);
 }
-.makers-wrap .mk-group-sub { color: #767D89; font-size: 13.5px; margin: 0 0 0 16px; }
+.makers-wrap .mk-group-sub { color: var(--sub); font-size: 15px; margin: 0 0 0 16px; }
 
 /* ---- カード ---- */
 .makers-wrap .mk-cards {
@@ -72,40 +72,40 @@
 }
 .makers-wrap .mk-card {
   display: flex; flex-direction: column;
-  background: #fff; border: 1px solid #E6E3DB; border-radius: 14px;
+  background: #fff; border: 1px solid var(--line); border-radius: 4px;
   overflow: hidden; text-decoration: none; transition: border-color .15s, box-shadow .15s;
 }
 .makers-wrap .mk-card:hover {
-  border-color: #2C6E7F; box-shadow: 0 6px 20px rgba(26,31,42,0.07);
+  border-color: var(--navy); box-shadow: 0 6px 20px rgba(26,31,42,0.07);
 }
 .makers-wrap .mk-fig {
-  background: #FAFAF8; border-bottom: 1px solid #EFEDE6; padding: 12px 16px;
+  background: var(--pale); border-bottom: 1px solid var(--line); padding: 12px 16px;
 }
 .makers-wrap .mk-fig svg { display: block; width: 100%; height: auto; }
 .makers-wrap .mk-card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
 .makers-wrap .mk-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.makers-wrap .mk-name { font-weight: 700; color: #1A1F2A; font-size: 15px; }
+.makers-wrap .mk-name { font: 600 18px/1.5 var(--serif); color: var(--navy); }
 .makers-wrap .mk-badge {
-  flex: none; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 9px;
+  flex: none; font-size: 12px; font-weight: 700; border-radius: 4px; padding: 2px 9px;
   white-space: nowrap;
 }
-.makers-wrap .mk-badge.plan-guest { background: #EEF1F0; color: #4A4F58; }
-.makers-wrap .mk-badge.plan-paid  { background: #2C6E7F; color: #fff; }
-.makers-wrap .mk-desc { color: #4A4F58; font-size: 13px; line-height: 1.6; margin: 0; flex: 1; }
-.makers-wrap .mk-go { color: #2C6E7F; font-size: 13px; font-weight: 600; }
+.makers-wrap .mk-badge.plan-guest { background: var(--pale); color: var(--sub); }
+.makers-wrap .mk-badge.plan-paid  { background: var(--navy); color: #fff; }
+.makers-wrap .mk-desc { color: var(--sub); font-size: 15px; line-height: 1.6; margin: 0; flex: 1; }
+.makers-wrap .mk-go { color: var(--navy); font-size: 15px; font-weight: 600; }
 
 /* .mk-price-line は撤去（2026-08-08）。冒頭の価格説明を末尾 .mk-close へ一本化したため。 */
 
 /* ---- クロージング ---- */
 .makers-wrap .mk-close {
   text-align: center; margin-top: 48px; padding: 36px 20px;
-  background: #FAFAF8; border: 1px solid #E6E3DB; border-radius: 16px;
+  background: var(--pale); border: 1px solid var(--line); border-radius: 4px;
 }
-.makers-wrap .mk-close h2 { font-size: 22px; color: #1A1F2A; margin: 0 0 10px; }
+.makers-wrap .mk-close h2 { font-size: 22px; color: var(--navy); margin: 0 0 10px; }
 .makers-wrap .mk-close p {
-  max-width: 560px; margin: 0 auto 20px; color: #4A4F58; font-size: 14.5px; line-height: 1.8;
+  max-width: 560px; margin: 0 auto 20px; color: var(--sub); font-size: 14.5px; line-height: 1.8;
 }
-.makers-wrap .mk-close b { color: #1A1F2A; }
+.makers-wrap .mk-close b { color: var(--navy); }
 
 @media (max-width: 720px) {
   .makers-wrap { padding: 4px 14px 56px; }

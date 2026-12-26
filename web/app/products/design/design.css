@@ -1,11 +1,10 @@
 /* =========================================================================
    /products/design 設計台帳 専用スタイル
-   product.css（.cov-* を含む）の上に載る。rev.5 の語彙（破線区切り・mono 数字・
-   Klee 見出し）だけで組み、新しい色は導入しない。
+   product.css（.cov-* を含む）の上に載る。
    ========================================================================= */
 
 /* ---- head ---- */
-.dl-head { padding: 44px 0 8px; max-width: 860px; }
+.dl-head { padding: 44px 0 8px; max-width: 980px; }
 .dl-title {
   font-family: var(--font-tier1-klee);
   font-weight: 600;
@@ -16,7 +15,7 @@
 }
 .dl-sub {
   font-family: var(--font-tier3-sans);
-  font-size: 14.5px;
+  font-size: 16px;
   line-height: 2;
   color: var(--fg-2);
   margin: 0;
@@ -112,7 +111,7 @@
 }
 .dl-task-formula {
   font-family: var(--font-tier3-sans);
-  font-size: 12.5px;
+  font-size: 14px;
   color: var(--fg-3);
   margin: 8px 0 0;
   line-height: 1.8;
@@ -148,13 +147,13 @@
 }
 .dl-row-grid {
   font-family: var(--font-tier3-mono);
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: var(--wt-regular);
   color: var(--fg-3);
 }
 .dl-row-task {
   font-family: var(--font-tier3-sans);
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: var(--wt-regular);
   color: var(--fg-3);
 }
@@ -399,4 +398,22 @@
   font-size: 11px;
   color: var(--fg-3);
   margin-left: 4px;
+}
+
+.dl-head .dl-counts { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; background: var(--pale); padding: 18px; }
+.dl-head .dl-counts > div { display: block; }
+.dl-counts dt { font-size: 14px; letter-spacing: 0; }
+.dl-head .dl-counts dd { font: 600 24px/1.4 var(--sans); color: var(--navy); }
+.dl-head .dl-counts small { font-size: 12px; font-weight: 400; }
+.dl-jumps { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+.dl-jumps a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 14px; border: 1px solid var(--line-mid); border-radius: 4px; color: var(--navy); text-decoration: none; font-size: 15px; }
+.dl-jumps a:hover { background: var(--pale); }
+.dl-task { scroll-margin-top: 22px; }
+.dl-task .dl-task-name { color: var(--navy); }
+.dl-row-name { min-height: 44px; flex-wrap: wrap; }
+.dl-detail summary { min-height: 44px; }
+@media (max-width: 720px) {
+  .dl-head .dl-counts { grid-template-columns: 1fr 1fr; padding: 14px; }
+  .dl-jumps { display: grid; grid-template-columns: repeat(3,1fr); }
+  .dl-jumps a { padding-inline: 4px; }
 }

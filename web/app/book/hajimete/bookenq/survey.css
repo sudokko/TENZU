@@ -2,10 +2,10 @@
 .survey-form fieldset { border: 0; margin: 0 0 28px; padding: 0; min-width: 0; }
 .survey-form legend { padding: 0; margin-bottom: 10px; font-size: 16px; font-weight: 500; line-height: 1.6; }
 .survey-hint, .survey-required { margin-left: 6px; font-size: 11px; font-weight: 400; color: var(--fg-2, #424955); }
-.survey-required { padding: 1px 6px; border-radius: 3px; background: var(--fg, #1a1f2a); color: #fff; }
+.survey-required { padding: 1px 6px; border-radius: 3px; background: var(--navy); color: #fff; }
 .survey-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.survey-choice { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border: 1px solid #d8dbe0; border-radius: 4px; font-size: 14px; line-height: 1.6; cursor: pointer; }
-.survey-choice:has(input:checked) { border-color: var(--accent, #2c6e7f); background: #eaf2f3; }
+.survey-choice { display: flex; gap: 8px; align-items: flex-start; min-height: 48px; padding: 11px 12px; border: 1px solid var(--line-mid); border-radius: 4px; font-size: 15px; line-height: 1.6; cursor: pointer; }
+.survey-choice:has(input:checked) { border-color: var(--accent, #2c6e7f); background: var(--pale); }
 .survey-choice input { margin-top: 5px; accent-color: var(--accent, #2c6e7f); }
 .survey-form select, .survey-form textarea, .survey-form .survey-other { width: 100%; padding: 10px 12px; border: 1px solid var(--fg-2, #424955); border-radius: 4px; background: var(--bg, #fff); color: inherit; font: inherit; font-size: 16px; }
 .survey-form textarea { line-height: 1.7; resize: vertical; }
@@ -17,13 +17,13 @@
 .survey-scale { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; }
 .survey-scale-item { position: relative; }
 .survey-scale-item input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-.survey-scale-item span { display: flex; justify-content: center; align-items: center; height: 40px; border: 1px solid #d8dbe0; border-radius: 4px; font-family: var(--font-mono, monospace); font-size: 14px; }
-.survey-scale-item input:checked + span { border-color: var(--fg, #1a1f2a); background: var(--fg, #1a1f2a); color: #fff; }
+.survey-scale-item span { display: flex; justify-content: center; align-items: center; height: 46px; border: 1px solid var(--line-mid); border-radius: 4px; font-family: var(--font-mono, monospace); font-size: 14px; }
+.survey-scale-item input:checked + span { border-color: var(--fg, #1a1f2a); background: var(--navy); color: #fff; }
 .survey-scale-item input:focus-visible + span { outline: 3px solid var(--accent, #2c6e7f); outline-offset: 2px; }
 .survey-scale-ends { display: flex; justify-content: space-between; margin: 6px 0 0; }
-.survey-submit { width: 100%; padding: 16px; border: 0; border-radius: 4px; background: var(--fg, #1a1f2a); color: #fff; font: inherit; font-size: 16px; cursor: pointer; }
+.survey-submit { width: 100%; padding: 16px; border: 0; border-radius: 4px; background: var(--navy); color: #fff; font: inherit; font-size: 16px; cursor: pointer; }
 .survey-thanks h2 { margin-top: 8px; }
-.survey-coupon { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; padding: 20px 22px; margin: 20px 0; border-radius: 4px; background: var(--fg, #1a1f2a); color: #fff; }
+.survey-coupon { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; padding: 20px 22px; margin: 20px 0; border-radius: 4px; background: var(--navy); color: #fff; }
 .survey-coupon-label { margin: 0; width: 100%; font-size: 13px; }
 .survey-coupon-code { margin: 0; padding: 8px 16px; border-radius: 3px; background: #fff; color: var(--fg, #1a1f2a); font-family: var(--font-mono, monospace); font-size: 22px; letter-spacing: .06em; }
 .survey-coupon button { padding: 10px 14px; border: 1px solid #fff; border-radius: 4px; background: transparent; color: #fff; font: inherit; font-size: 13px; cursor: pointer; }
@@ -34,3 +34,13 @@
   .survey-choices { grid-template-columns: minmax(0, 1fr); }
   .survey-scale { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
+
+.survey-form fieldset { border-top: 1px solid var(--line); padding-top: 12px; }
+.survey-form legend { width: 100%; font: 600 17px/1.7 var(--sans); color: var(--navy); }
+.survey-choice:focus-within { outline: 2px solid var(--tone); outline-offset: 2px; }
+.survey-choice:has(input:checked) { font-weight: 600; border-color: var(--navy); }
+.survey-choice input { width: 17px; height: 17px; flex: none; margin: 3px 0; }
+.survey-coupon-code { max-width: 100%; overflow-wrap: anywhere; user-select: all; }
+.survey-coupon button { min-height: 44px; }
+.survey-form .survey-submit { font-weight: 600; }
+.survey-form .survey-submit:hover { background: var(--tone); }

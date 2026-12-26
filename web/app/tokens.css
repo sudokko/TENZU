@@ -12,10 +12,8 @@
    - dashed divider default, 1.5px solid teal H2 underline (separate spec doc)
    - radius-soft 4px retained (rev.4 carry-over)
 
-   Loaded fonts: Google Fonts CDN (font zip pending re-upload).
+   Internal fonts: internal-fonts.css. Public routes: store.css.
    ========================================================================= */
-
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@300;400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Klee+One:wght@400;600&display=swap");
 
 :root {
   color-scheme: light;

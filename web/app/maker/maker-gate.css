@@ -3,87 +3,34 @@
    maker.css には触れず、ゲート関連だけをここに隔離。配色は TENZU パレット準拠。
    ========================================================================= */
 
-/* ---- 文脈バー（使える人向け・ツール最上部の細い帯） ---- */
+/* ツール名は共通ヘッダー、体験と購入の区別はそのすぐ下に表示する。 */
 .maker-introbar {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 7px 16px;
-  background: #FAFAF8;
-  border-bottom: 1px solid #E6E3DB;
-  font-size: 12.5px;
-  color: #4A4F58;
+  display: flex; align-items: center; gap: 8px 18px; padding: 6px 24px;
+  color: var(--sub); background: white; font-size: 14px;
 }
-.maker-introbar .mib-back {
-  flex: none;
-  color: #2C6E7F;
-  text-decoration: none;
-  font-weight: 600;
-  white-space: nowrap;
+.maker-introbar a {
+  display: inline-flex; align-items: center; min-height: 44px; color: var(--tone);
+  text-decoration: underline; text-underline-offset: 4px;
 }
-.maker-introbar .mib-back:hover { text-decoration: underline; }
-.maker-introbar .mib-ctx {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  overflow: hidden;
-}
-.maker-introbar .mib-name { color: #1A1F2A; white-space: nowrap; }
-.maker-introbar .mib-desc {
-  color: #767D89;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.maker-introbar .mib-auth {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  white-space: nowrap;
-}
-.maker-introbar .mib-badge {
-  background: #2C6E7F;
-  color: #fff;
-  border-radius: 999px;
-  padding: 2px 10px;
-  font-size: 11.5px;
-  font-weight: 600;
-}
+.maker-introbar .mib-back { flex: none; }
+.maker-introbar .mib-ctx { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.maker-introbar .mib-auth { display: flex; align-items: center; gap: 16px; flex: none; margin-left: auto; }
+.maker-introbar .mib-badge { color: var(--navy); font-weight: 600; }
 .maker-introbar .mib-buy {
-  background: #2C6E7F;
-  color: #fff;
-  border: none;
-  border-radius: 999px;
-  padding: 4px 12px;
-  font-size: 11.5px;
-  font-weight: 700;
-  cursor: pointer;
+  color: white; background: var(--navy); font: 600 14px var(--sans); min-height: 44px;
+  padding: 8px 14px; border: none; border-radius: 4px; cursor: pointer;
 }
-.maker-introbar .mib-buy:hover { background: #25606F; }
-.maker-introbar .mib-buy:disabled { opacity: 0.6; cursor: default; }
-.maker-introbar .mib-restore {
-  flex: none;
-  color: #767D89;
-  font-size: 11.5px;
-  text-decoration: underline;
-  white-space: nowrap;
+.maker-introbar .mib-buy:hover { background: var(--tone); }
+.maker-introbar .mib-buy:disabled { opacity: .65; cursor: progress; }
+.maker-introbar :focus-visible, .maker-buynote a:focus-visible { outline: 3px solid #c67a15; }
+@media (max-width: 720px) {
+  .maker-introbar { flex-wrap: wrap; gap: 0 10px; padding: 4px 12px; font-size: 13px; }
+  .maker-introbar .mib-ctx { display: none; }
+  .maker-introbar .mib-auth { gap: 10px; }
+  .maker-introbar .mib-buy { padding-inline: 10px; font-size: 13px; }
 }
-.maker-introbar .mib-restore:hover { color: #2C6E7F; }
-.maker-introbar .mib-auth a { color: #4A4F58; text-decoration: none; }
-.maker-introbar .mib-auth a:hover { text-decoration: underline; }
-
-/* 狭い画面では文脈バーを折り返す（購入＋復元の2要素が右に増えるため） */
-@media (max-width: 560px) {
-  .maker-introbar { flex-wrap: wrap; gap: 8px 12px; }
-  .maker-introbar .mib-ctx { order: 3; flex-basis: 100%; }
-}
-
-@media (max-width: 640px) {
-  .maker-introbar { gap: 10px; padding: 6px 12px; }
-  .maker-introbar .mib-desc { display: none; } /* 狭幅は名前だけ */
+@media print {
+  .maker-introbar, .maker-buynote { display: none; }
 }
 
 /* ---- ロック画面（使えない人向け・「発見」型） ---- */
@@ -177,20 +124,10 @@
 }
 .maker-gate .mg-more:hover { text-decoration: underline; }
 
-/* 未購入者向けの一行説明（introbar の直下・買う前に「何を買うのか」を伝える） */
+/* 未購入者に、体験範囲と買い切り条件を示す。 */
 .maker-buynote {
-  margin: 0;
-  padding: 8px 16px;
-  background: #FFFDF7;
-  border-bottom: 1px solid #E6E3DB;
-  font-size: 12px;
-  line-height: 1.7;
-  color: #4A4F58;
+  margin: 0; padding: 10px clamp(14px, 3vw, 24px); background: var(--pale);
+  border-block: 1px solid var(--line); font-size: 13px; line-height: 1.75; color: var(--sub);
 }
-.maker-buynote b { color: #1A1F2A; font-weight: 700; }
-.maker-buynote a { color: #2C6E7F; }
-@media (max-width: 640px) {
-  .maker-buynote { padding: 6px 12px; font-size: 11px; line-height: 1.6; }
-  /* 狭幅は本筋（買い切り・このブラウザ・別端末は追加できる）だけ残す */
-  .maker-buynote .bn-more { display: none; }
-}
+.maker-buynote b { color: var(--navy); }
+.maker-buynote a { color: var(--tone); text-decoration: underline; }

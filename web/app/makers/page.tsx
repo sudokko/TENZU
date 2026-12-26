@@ -11,9 +11,9 @@ const MAKER_KINDS = VISIBLE_MAKERS.length;
 /* メーカー商品群の公開まとめ（店先）。ここだけ indexed（各ツールは noindex）。 */
 export const metadata: Metadata = {
   alternates: { canonical: "/makers" },
-  title: `点描写メーカー — ${MAKER_KINDS} 種類を自分で作る`,
+  title: `点図形（点描写）メーカー — ${MAKER_KINDS} 種類を自分で作る`,
   description:
-    `模写・立体模写・鏡・移動・回転・欠け補完・重ね・分解・折り重ね。点描写プリントを ${MAKER_KINDS} 種類、家庭で作って PDF 印刷。模写は無料、ほかは各 ¥980 の買い切り。`,
+    `模写・立体模写・鏡・移動・回転・欠け補完・重ね・分解・折り重ね。点図形（点描写）プリントを ${MAKER_KINDS} 種類、家庭で作って PDF 印刷。模写は無料、ほかは各 ¥${MAKER_PRICE} の買い切り。`,
 };
 
 export default function MakersPage() {
@@ -26,7 +26,7 @@ export default function MakersPage() {
         <section className="mk-hero">
           {/* kicker「点描写メーカー」は撤去（2026-08-08）。直下の H1 が「点描写プリントを、
               自分で作る。」と言っており「点描写」が二重。TOP で kicker を 2 枠に絞ったのと同じ処置。 */}
-          <h1 className="mk-h1">点描写プリントを、自分で作る。</h1>
+          <h1 className="mk-h1">点図形（点描写）のプリントを、自分で作る。</h1>
           <p className="mk-lead">
             写す・映す・ずらす・回す・補う、重ねる・分ける・折り返す。
             <b> {MAKER_KINDS} 種類</b>のメーカーで、家庭の練習プリントを思いどおりに作って、PDF で印刷できます。

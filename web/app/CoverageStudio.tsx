@@ -1,20 +1,18 @@
 "use client";
 
 /* =========================================================================
-   TOP「品ぞろえ」= Brilliant.org "From grade 5 to college and beyond" 型の
-   インタラクティブ切替。上＝3つの力のピル／左＝その力のタスク一覧／
-   右＝選んだタスクの SVG アニメ実演（墨＝印刷済みの線・teal＝子どもが
-   描く線。点をつなぐ手つきどおり 1 本ずつ描き上げる・自動ループ）。
+   TOP の導入と9種類の問題で共有する SVG 実演。
    実演の構図は products/maker-figs.tsx
    （実物紙面準拠の凡例）に合わせる:
      - copy/solid/fill/mirror/translate/rotate = 2 ペイン（みほん → かく）
      - overlay/decompose/fold                  = 3 ペイン（A ＋/− B ＝ かく）
-   色は rev.5（墨＋単一 teal＋点格子）。タスク定義は catalog GROUPS を参照、
+   タスク定義は catalog GROUPS を参照、
    実演の形は本ファイルの SPEC が単一ソース（装飾用の簡略図）。
    ========================================================================= */
 
-import { useEffect, useRef, useState } from "react";
-import { GROUPS, catalogTaskBySlug, TOTAL_KINDS, TOTAL_VOL } from "./catalog";
+import { useMemo } from "react";
+import { useLineDrawing } from "./lineDrawing";
+
 
 const INK = "#1A1F2A";
 const TEAL = "#2C6E7F";
@@ -68,7 +66,7 @@ const SPEC: Record<string, Spec> = {
     g: 5, s: 32,
     panes: [
       { statics: [{ pts: MAST, closed: false }, { pts: SAIL }, { pts: HULL }], label: "みほん" },
-      { draws: [{ pts: MAST, closed: false }, { pts: SAIL }, { pts: HULL }], label: "かく" },
+      { draws: [{ pts: MAST, closed: false }, { pts: SAIL, closed: false }, { pts: HULL }], label: "かく" },
     ],
     seps: ["arrow"],
   },
@@ -76,7 +74,7 @@ const SPEC: Record<string, Spec> = {
     g: 5, s: 32,
     panes: [
       { statics: [{ pts: BOX_F }, { pts: BOX_T }, { pts: BOX_S }], label: "みほん" },
-      { draws: [{ pts: BOX_F }, { pts: BOX_T }, { pts: BOX_S }], label: "かく" },
+      { draws: [{ pts: BOX_F }, { pts: BOX_T, closed: false }, { pts: BOX_S.slice(1), closed: false }], label: "かく" },
     ],
     seps: ["arrow"],
   },
@@ -97,7 +95,7 @@ const SPEC: Record<string, Spec> = {
     g: 5, s: 32,
     panes: [
       { statics: [{ pts: POLE, closed: false }, { pts: FLAG }], label: "みほん" },
-      { draws: [{ pts: flip(5, POLE), closed: false }, { pts: flip(5, FLAG) }], label: "かく" },
+      { draws: [{ pts: flip(5, POLE), closed: false }, { pts: flip(5, FLAG), closed: false }], label: "かく" },
     ],
     seps: ["mirror"],
   },
@@ -175,14 +173,6 @@ const toSegs = (polys: Poly[]): [Pt, Pt][] => {
   }
   return segs;
 };
-
-/* 1 本ずつのタイミング（秒）: 前の線を引き終えてから次の線へ（重ねない）。
-   ループ周期 T は線分数から算出＝線が多い形ほどゆっくり全体を描く。 */
-const SEG_LEAD = 0.35;  // 最初の線までの間
-const SEG_DRAW = 0.55;  // 1 本を引く時間
-const SEG_STEP = 0.7;   // 線の引き始めの間隔（DRAW + 小休止）
-const SEG_HOLD = 2.4;   // 完成形を見せる時間
-const SEG_FADE = 0.6;   // ふわっと消える時間
 
 /* ★（起点）・◎（うつす先）マーカー。maker-figs と同意匠。 */
 function starPts(x: number, y: number, r: number) {
@@ -270,52 +260,34 @@ const VB_W = 340;
 const VB_H = 172;
 const MX = 16;
 
+function Tracing({ draws, spec }: { draws: Poly[]; spec: Spec }) {
+  // 星の起点、重ねる2図形の順など、種類ごとの描き順を保つ。
+  const strokes = useMemo(() => toSegs(draws), [draws]);
+  const ref = useLineDrawing(strokes, spec.g);
+  return (
+    <g ref={ref} fill="none" stroke={TEAL} strokeWidth={2.6} strokeLinecap="round">
+      {strokes.map(([a,b], i) => (
+        <path key={i} className="cs-seg" pathLength={100}
+          d={`M${a[0] * spec.s} ${a[1] * spec.s} L${b[0] * spec.s} ${b[1] * spec.s}`} />
+      ))}
+    </g>
+  );
+}
+
 function TaskDemo({ slug }: { slug: string }) {
   const spec = SPEC[slug] ?? SPEC.copy;
-  const svgRef = useRef<SVGSVGElement>(null);
-
-  /* 線分ごとの描き上げ→保持→消去ループ。keyframe の % が線分ごとに違う
-     （周期 T は共通・開始時刻だけずれる）ため CSS でなく WAAPI で駆動する。 */
-  useEffect(() => {
-    const svg = svgRef.current;
-    if (!svg || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const segs = svg.querySelectorAll<SVGPathElement>(".cs-seg");
-    if (!segs.length) return;
-    const T = SEG_LEAD + (segs.length - 1) * SEG_STEP + SEG_DRAW + SEG_HOLD + SEG_FADE;
-    const anims = [...segs].map((p, i) => {
-      const t0 = (SEG_LEAD + i * SEG_STEP) / T;
-      const t1 = (SEG_LEAD + i * SEG_STEP + SEG_DRAW) / T;
-      return p.animate(
-        [
-          { strokeDashoffset: "101", opacity: 1, offset: 0 },
-          { strokeDashoffset: "101", opacity: 1, offset: t0 },
-          { strokeDashoffset: "0", opacity: 1, offset: t1 },
-          { strokeDashoffset: "0", opacity: 1, offset: (T - SEG_FADE) / T },
-          { strokeDashoffset: "0", opacity: 0, offset: 1 },
-        ],
-        { duration: T * 1000, iterations: Infinity },
-      );
-    });
-    return () => anims.forEach((a) => a.cancel());
-  }, [slug]);
-
   const W = (spec.g - 1) * spec.s;
   const n = spec.panes.length;
   const gap = (VB_W - 2 * MX - n * W) / (n - 1);
   const y0 = n === 2 ? 16 : 40;
   return (
-    <svg key={slug} ref={svgRef} viewBox={`0 0 ${VB_W} ${VB_H}`} className="cstudio-svg" role="img"
+    <svg key={slug} viewBox={`0 0 ${VB_W} ${VB_H}`} className="cstudio-svg" role="img"
       aria-label="お手本の形を、点格子に 1 本ずつ描き上げる実演アニメーション">
       {spec.panes.map((pane, pi) => (
         <g key={pi} transform={`translate(${MX + pi * (W + gap)},${y0})`}>
           <DotGrid g={spec.g} s={spec.s} />
           {pane.statics?.map((p, i) => <StaticPoly key={`s${i}`} poly={p} s={spec.s} />)}
-          {pane.draws && toSegs(pane.draws).map(([a, b], i) => (
-            <path key={`d${i}`} className="cs-seg"
-              d={`M${a[0] * spec.s} ${a[1] * spec.s} L${b[0] * spec.s} ${b[1] * spec.s}`}
-              pathLength={100} fill="none" stroke={TEAL} strokeWidth={2.6}
-              strokeLinecap="round" strokeLinejoin="round" />
-          ))}
+          {pane.draws && <Tracing draws={pane.draws} spec={spec} />}
           {pane.joins?.map(([c, r], i) => (
             <circle key={`j${i}`} cx={c * spec.s} cy={r * spec.s} r={3.2}
               fill="none" stroke={TEAL} strokeWidth={1.6} />
@@ -334,89 +306,5 @@ function TaskDemo({ slug }: { slug: string }) {
   );
 }
 
-/* Lv チップ（歯抜け＝薄グレー・実在＝teal）。notes[i] を title に。 */
-function LevelChips({ slug }: { slug: string }) {
-  const found = catalogTaskBySlug(slug);
-  if (!found) return null;
-  const { task } = found;
-  return (
-    <div className="cstudio-lv" aria-label="収録レベル">
-      {task.lv.map((n, i) => (
-        <span key={i} className={`cstudio-lvchip${n > 0 ? " on" : ""}`}
-          title={task.notes[i] || "（この巻はまだありません）"}>
-          Lv.{i + 1}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-export default function CoverageStudio() {
-  const [gi, setGi] = useState(0);
-  const group = GROUPS[gi];
-  const [slug, setSlug] = useState(group.tasks[0].slug);
-  const found = catalogTaskBySlug(slug);
-  const task = found?.task ?? group.tasks[0];
-
-  const pickForce = (i: number) => {
-    setGi(i);
-    setSlug(GROUPS[i].tasks[0].slug);
-  };
-
-  return (
-    <section className="tr-sec">
-      <div className="wrap">
-        <div className="tr-sec-head cstudio-head">
-          <p className="tr-sec-kicker">品ぞろえ</p>
-          {/* 数字は SSOT 由来（page.tsx の方針どおりハードコード禁止）。表示は従来と同一。 */}
-          <h2>{TOTAL_KINDS} 種類それぞれの中身を、ここで実演します。</h2>
-          <p className="cstudio-lead">
-            よくある点描写は、写すだけ。でも図形の土台は、回す・重ねる・立体に起こす……と、もっと広い。
-            3 つの力を選んで、それぞれの形が「どう変わるか」を見てみて。
-          </p>
-        </div>
-
-        {/* 3つの力＝ピル */}
-        <div className="cstudio-pills" role="tablist" aria-label="3つの力">
-          {GROUPS.map((g, i) => (
-            <button key={g.label} type="button" role="tab" aria-selected={i === gi}
-              className={`cstudio-pill${i === gi ? " on" : ""}`} onClick={() => pickForce(i)}>
-              {g.label}
-            </button>
-          ))}
-        </div>
-
-        {/* 左＝タスク一覧／右＝実演 */}
-        <div className="cstudio-card">
-          <div className="cstudio-list">
-            <p className="cstudio-list-cap">{group.sub}</p>
-            {group.tasks.map((t) => (
-              <button key={t.slug} type="button"
-                className={`cstudio-taskbtn${t.slug === slug ? " on" : ""}`}
-                aria-current={t.slug === slug} onClick={() => setSlug(t.slug)}>
-                <span className="cstudio-taskname">{t.name}</span>
-                <span className="cstudio-taskdesc">{t.desc}</span>
-              </button>
-            ))}
-          </div>
-
-          <div className="cstudio-stage">
-            <TaskDemo slug={slug} />
-            <div className="cstudio-meta">
-              <h3>{task.name}</h3>
-              <p>{task.desc}</p>
-              <LevelChips slug={slug} />
-              <a className="cstudio-golink" href={`/products/${slug}`}>この形の棚を見る →</a>
-            </div>
-          </div>
-        </div>
-
-        <div className="cstudio-foot">
-          <a className="tr-btn-ghost" href="/products">
-            商品一覧（{TOTAL_KINDS} 種類 ・ 計 {TOTAL_VOL} 巻）へ →
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
+/* 採用モックのビルドが TaskDemo を独自に export するため、公開画面では別名を使う。 */
+export { TaskDemo as ProblemDemo };

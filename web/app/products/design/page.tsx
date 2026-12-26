@@ -9,6 +9,7 @@
    導線はフッター 1 本のみ（グローバルナビには出さない）。検索には出したいので noindex にしない。
    ========================================================================= */
 
+import Link from "next/link";
 import type { Metadata } from "next";
 import SiteHeader from "../../SiteHeader";
 import { SiteFooter } from "../../catalog";
@@ -53,7 +54,7 @@ export default function DesignLedgerPage() {
 
       <div className="wrap">
         <nav className="crumb" aria-label="パンくず">
-          <a href="/products">商品</a><span className="sep">/</span>
+          <Link href="/products">商品</Link><span className="sep">/</span>
           <span className="cur">設計台帳</span>
         </nav>
       </div>
@@ -76,6 +77,9 @@ export default function DesignLedgerPage() {
               <div><dt>公開中の巻</dt><dd>{ledger.volCount}</dd></div>
               <div><dt>収録している問題</dt><dd>{ledger.problemCount}</dd></div>
             </dl>
+            <nav className="dl-jumps" aria-label="種類ごとの設計仕様">
+              {ledger.tasks.map(t => <a key={t.slug} href={`#spec-${t.slug}`}>{t.name}</a>)}
+            </nav>
           </header>
         </div>
 
@@ -210,7 +214,7 @@ export default function DesignLedgerPage() {
             </p>
 
             {ledger.tasks.map((t) => (
-              <div className="dl-task" key={t.slug}>
+              <div className="dl-task" id={`spec-${t.slug}`} key={t.slug}>
                 <div className="dl-task-head">
                   <h3 className="dl-task-name">
                     {t.name}

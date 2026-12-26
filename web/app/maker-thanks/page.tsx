@@ -66,7 +66,7 @@ export default async function MakerThanksPage({
                 strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </span>
-          <h1>ご購入ありがとうございます。</h1>
+          <h1>ご購入ありがとうございます</h1>
           <p className="thanks-lead">
             {makers.length > 0
               ? "さっそく、買ったメーカーで作ってみましょう。"
@@ -96,18 +96,14 @@ export default async function MakerThanksPage({
         {/* 同じブラウザ / 別ブラウザの案内 */}
         <div className="thanks-notes">
           <div className="thanks-note ok">
-            <b>このブラウザは、これでOK。</b>
+            <b>このブラウザで使うとき</b>
             買い切りなので月額はありません。次に開くときも、そのまま使えます。
             ログインやパスワードは必要ありません。
           </div>
           <div className="thanks-note">
-            <b>別のスマホ・パソコンでも使うときは。</b>
-            お買い上げの権利はブラウザごとに記録されるので、ほかの端末では一度だけ追加の操作が要ります。
-            ご購入時に届いたメールのボタン、または
-            <a href="/login"> こちらから</a>
-            （ご購入時のメールアドレスへリンクをお送りします）。何台でも・追加料金はありません。
-            <br />
-            メール内のリンクは安全のため 30 分で切れますが、切れていても同じページから何度でも送り直せます。
+            <b>別のスマホ・パソコンで使うとき</b>
+            購入確認メールのボタンを開くか、<a href="/login">復元リンクを申し込んでください</a>。
+            何台でも追加料金なしで使えます。復元リンクの有効期限は30分です。期限が切れた場合も、同じページから申し込めます。
           </div>
         </div>
 

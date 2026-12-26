@@ -6,7 +6,10 @@
    ロック表示（copy の無料ゲート）は optional props — 未指定なら通常ボタン。
    ========================================================================= */
 
-import { useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useContext, useEffect } from "react";
+import { MakerIntro } from "../MakerGate";
 import {
   PAPER, PAPER_KEYS, COUNT_OPTIONS, paperMax, gridFor,
   type PaperKey, type LayoutPerPage, type PairLayout,
@@ -27,22 +30,27 @@ export function Lock() {
 /* ヘッダー。children = 右側クラスタ（copy のマイページ導線等・不要なら省略）。
    トップへの帰り道はここで標準装備（ロゴ＝リンク＋「お店にもどる」）— メーカーを袋小路にしない。 */
 export function MakerHeader({ appName, children }: { appName: string; children?: React.ReactNode }) {
+  const intro = useContext(MakerIntro);
   // メーカー起動の計測（tool_start）。全メーカーが必ずここを 1 回マウントする。
   useEffect(() => { trackToolStart(makerFromPath()); }, []);
   return (
-    <header className="maker-header">
-      <div className="logo-cluster">
-        <a className="logo-link" href="/" aria-label="TENZU トップへ">
-          <img className="logo-img" src="/assets/logo-horizontal.png" alt="TENZU" />
-        </a>
-        <div className="app-name">{appName}</div>
-      </div>
-      <div className="header-links">
-        {/* スマホは「← お店へ」に縮めて右クラスタと 1 行同居（縦積み3段化を防ぐ） */}
-        <a className="ma-home" href="/">← お店<span className="ma-home-full">にもどる</span><span className="ma-home-short">へ</span></a>
-        {children}
-      </div>
-    </header>
+    <>
+      <header className="maker-header">
+        <div className="logo-cluster">
+          <Link className="logo-link" href="/" aria-label="TENZU トップへ">
+            <Image className="logo-img" width={166} height={55} unoptimized src="/assets/logo-horizontal.png" alt="TENZU" />
+            <span>点図形（点描写）プリント専門店</span>
+          </Link>
+          <div className="app-name">{intro?.name ?? appName}</div>
+        </div>
+        <div className="header-links">
+          {/* スマホは「← お店へ」に縮めて右クラスタと 1 行同居（縦積み3段化を防ぐ） */}
+          <Link className="ma-home" href="/">← お店<span className="ma-home-full">にもどる</span><span className="ma-home-short">へ</span></Link>
+          {children}
+        </div>
+      </header>
+      {intro?.bar}
+    </>
   );
 }
 
@@ -194,9 +202,9 @@ export function SavedPanel<P extends { id: string; selected: boolean }>({
                   </button>
                 </div>
                 <div className="order">
-                  <button type="button" aria-label="ひとつ前へ" disabled={i === 0}
+                  <button type="button" aria-label={`問題 ${num} をひとつ前へ`} disabled={i === 0}
                     onClick={() => onMove(p.id, -1)}>‹</button>
-                  <button type="button" aria-label="ひとつ後へ" disabled={i === saved.length - 1}
+                  <button type="button" aria-label={`問題 ${num} をひとつ後へ`} disabled={i === saved.length - 1}
                     onClick={() => onMove(p.id, 1)}>›</button>
                 </div>
               </div>
@@ -407,15 +415,15 @@ export function MakerFootSns() {
         {/* 文字列は {" "} を挟まず 1 つの式で持つ＝JSX の改行が全角文の途中へ
             半角スペースを差し込むのを避ける。 */}
         <p className="shop-body">
-          {"点図形（点描写）プリントの専門店 TENZU が、無料で公開しています。" +
+          {"点図形（点描写）プリント専門店 TENZU が、無料で公開しています。" +
             "レベル別のプリントを作って売っている、ひとりのお店です。"}
         </p>
         {/* 遷移先は「TENZUについて」（/articles/tenzu-concept）＝店と店主の自己紹介。
             商品一覧ではない——道具の足元で売りに行くと、無料の道具という前提が濁る。 */}
-        <a className="shop-link" href="/articles/tenzu-concept">
+        <Link className="shop-link" href="/articles/tenzu-concept">
           <span>どんな店で、誰が、なぜ始めたのか</span>
           <span className="shop-arw" aria-hidden="true">▸</span>
-        </a>
+        </Link>
       </div>
       <SnsLinks
         heading="よければ、こちらでも"

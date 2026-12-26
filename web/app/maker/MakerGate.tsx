@@ -9,7 +9,7 @@
    有料ゲート（PDF 書き出し）は各 MakerApp 側。ここは introbar に所有状態と購入導線を出すだけ。
    ========================================================================= */
 
-import { useState } from "react";
+import { createContext, useState } from "react";
 import { useAuth } from "../AuthContext";
 import {
   ownsMaker, MAKER_PRICE, FREE_MAKER, type MakerKey,
@@ -17,6 +17,9 @@ import {
 import { makerByKey } from "../products/makers";
 import { buyMaker } from "./buyMaker";
 import "./maker-gate.css";
+
+// 公開メーカーではカタログ名を使い、ロゴの下に購入・復元の操作を並べる。
+export const MakerIntro = createContext<{ name?: string; bar: React.ReactNode } | null>(null);
 
 export default function MakerGate({
   makerKey, initialOwned = [], children,
@@ -37,13 +40,13 @@ export default function MakerGate({
     catch (e) { alert(e instanceof Error ? e.message : "購入に進めませんでした"); setBusy(false); }
   };
 
-  return (
+  const bar = (
     <>
       <div className="maker-introbar">
-        <a className="mib-back" href="/makers">← メーカー一覧</a>
+        {/* 立体はヘッダーに同じリンクがある。 */}
+        {makerKey !== "solid" && <a className="mib-back" href="/makers">← メーカー一覧</a>}
         {meta && (
           <span className="mib-ctx">
-            <b className="mib-name">{meta.name}</b>
             <span className="mib-desc">{meta.desc}</span>
           </span>
         )}
@@ -56,10 +59,10 @@ export default function MakerGate({
           ) : (
             <>
               <button className="mib-buy" onClick={onBuy} disabled={busy}>
-                {busy ? "…" : `¥${MAKER_PRICE} で書き出し解放`}
+                {busy ? "…" : `PDF出力を購入　¥${MAKER_PRICE}`}
               </button>
               {/* 既購入者が別ブラウザで来たときの復元導線（ログインは無い＝メール復元のみ） */}
-              <a className="mib-restore" href="/login">購入済みの方は復元</a>
+              <a className="mib-restore" href="/login">購入を復元</a>
             </>
           )}
         </span>
@@ -69,13 +72,11 @@ export default function MakerGate({
           「別の端末で開いたら使えない」が事故に見える（decisions §3.114）。 */}
       {!isOwned && (
         <p className="maker-buynote">
-          <b>¥{MAKER_PRICE} の買い切り</b>（月額なし）。<b>このブラウザ</b>で PDF 書き出しが解放されます。
-          <span className="bn-more">次からはログインなしでそのまま使えます。</span>
-          別の端末でも使うときは、購入時のメールから
-          <a href="/login">追加</a>できます（何台でも無料）。
+          <b>作図とプレビューは無料です。</b>一度購入すると、このブラウザでPDFを保存できます。
+          月額料金はかかりません。別の端末でも購入時のメールアドレスで<a href="/login">復元</a>できます。
         </p>
       )}
-      {children}
     </>
   );
+  return <MakerIntro.Provider value={{ name: meta?.name, bar }}>{children}</MakerIntro.Provider>;
 }

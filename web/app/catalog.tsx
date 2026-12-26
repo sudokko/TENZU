@@ -5,7 +5,9 @@
    ＝数値の二重定義なし。出典: pack-design §0.2/§11.6/§12-22/§13.7。
    ========================================================================= */
 
-import { lvCounts, LEVEL_NAMES, LEVEL_AGES } from "./products/data";
+import Image from "next/image";
+import Link from "next/link";
+import { LAUNCH_TASKS, lvCounts, LEVEL_NAMES, LEVEL_AGES } from "./products/data";
 import { isLaunchHidden } from "./products/capabilities";
 import { MAKER_FIG, FigSolid } from "./products/maker-figs";
 /* タスクの 1 行説明は products/task-desc.ts が SSOT（メーカー面と共用・
@@ -280,6 +282,9 @@ export function catalogTaskBySlug(slug: string): { task: Task; group: Group; gro
   return undefined;
 }
 export const TOTAL_VOL = GROUPS.reduce((s, g) => s + g.tasks.reduce((t, k) => t + volOf(k.lv), 0), 0);
+// 一覧は準備中の巻も陳列する。購入できる数は公開済みの巻だけで数える。
+export const LIVE_VOL = LAUNCH_TASKS.reduce((total, task) =>
+  total + task.vols.filter(vol => vol.status === "live").length, 0);
 export const TOTAL_KINDS = GROUPS.reduce((s, g) => s + g.tasks.length, 0);
 
 /* ===================== 3つの力・地図カード（/products と TOP 予告編で共用） =====================
@@ -313,10 +318,9 @@ export function SiteFooter() {
       <div className="wrap">
         <div className="foot-inner">
           <div className="foot-brand">
-            <img src="/assets/logo-horizontal.png" alt="TENZU" />
+            <Image width={166} height={55} unoptimized src="/assets/logo-horizontal.png" alt="TENZU" />
             <p>
-              点図形（点描写）プリントの専門店 TENZU<br />
-              見て、考えて、書く力を、点描写から。
+              点図形（点描写）プリント専門店
             </p>
             {/* 5 つ全部を出し、名義が 2 つに割れていることは但し書き 1 行で説明する
                 （decisions §5.19）。SiteFooterMini 側も同じ SnsLinks を使う。 */}
@@ -327,29 +331,33 @@ export function SiteFooter() {
           <div className="foot-col">
             <h5>プリント</h5>
             <ul>
-              <li><a href="/products">すべてのプリント</a></li>
-              <li><a href="/level-guide">レベルで選ぶ</a></li>
-              <li><a href="/makers">自分でつくる</a></li>
-              <li><a href="/products/design">設計台帳</a></li>
-              <li><a href="/book">TENZUの本</a></li>
-              <li><a href="/book/hajimete">本をお持ちの方へ · PDF受け取り</a></li>
+              <li><Link href="/products">すべてのプリント</Link></li>
+              <li><Link href="/level-guide">レベルで選ぶ</Link></li>
+              <li><Link href="/#types">問題の種類</Link></li>
+              <li><Link href="/#print">印刷設定を試す</Link></li>
+              <li><Link href="/makers">自分でつくる</Link></li>
+              <li><Link href="/products/design">設計台帳</Link></li>
+              <li><Link href="/book">TENZUの本</Link></li>
+              <li><Link href="/book/hajimete">本をお持ちの方へ · PDF受け取り</Link></li>
             </ul>
           </div>
           <div className="foot-col">
             {/* 列内に「お店のこと」リンクがあるため、見出しは「お店について」で重複を避ける。 */}
             <h5>お店について</h5>
             <ul>
-              <li><a href="/articles">読みもの</a></li>
-              <li><a href="/articles/tenzu-concept">お店のこと</a></li>
-              <li><a href="/sudo-craft">運営者（SUDO CRAFT）</a></li>
-              <li><a href="/contact">お問い合わせ</a></li>
-              <li><a href="/tokushoho">特定商取引法に基づく表記</a></li>
-              <li><a href="/privacy">プライバシーポリシー</a></li>
+              <li><Link href="/articles">読みもの</Link></li>
+              <li><Link href="/articles/tenzu-concept">お店のこと</Link></li>
+              <li><Link href="/sudo-craft">運営者（SUDO CRAFT）</Link></li>
+              <li><Link href="/#news">注目のお知らせ</Link></li>
+              <li><Link href="/#updates">更新情報</Link></li>
+              <li><Link href="/contact">お問い合わせ</Link></li>
+              <li><Link href="/tokushoho">特定商取引法に基づく表記</Link></li>
+              <li><Link href="/privacy">プライバシーポリシー</Link></li>
             </ul>
           </div>
         </div>
         <div className="foot-bottom">
-          <span className="copyright">© 2026 TENZU · 点図形（点描写）プリントの専門店</span>
+          <span className="copyright">© 2026 TENZU · 点図形（点描写）プリント専門店</span>
         </div>
       </div>
     </footer>

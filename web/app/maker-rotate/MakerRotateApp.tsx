@@ -315,7 +315,6 @@ export default function MakerRotateApp() {
     setSelected(null);
     hist.resetHistory({ edges: p.edges });
     setEditingId(id);
-    hist.rerender();
   }
   // 編集をやめて新規モードへ（変更は破棄）
   function cancelEdit() {

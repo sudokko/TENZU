@@ -67,112 +67,60 @@
 /* AddToCartButton: 追加済み状態 */
 .btn-cart.is-incart { border-color: var(--accent); color: var(--accent-ink); }
 
-/* サンクスページ（購入完了）— 単カラムのまま大胆に装飾 */
-.success-wrap { padding-block: var(--s-8) var(--s-16); max-width: 880px; }
-
-/* 確認ヒーロー: accent グラデ地＋リング付きチェックで「完了」を堂々と */
-.success-head {
-  text-align: center; margin-bottom: var(--s-12);
-  padding: var(--s-12) var(--s-6) var(--s-10);
-  border: 1px solid var(--line-mid);
-  border-top: 4px solid var(--accent);
-  border-radius: var(--radius-soft);
-  background:
-    radial-gradient(120% 90% at 50% 0%, rgba(44, 110, 127, 0.10), rgba(44, 110, 127, 0) 60%),
-    var(--bg);
+/* 一覧と合計を横に並べ、巻数が多いときも合計を確認できるようにする。 */
+.cart-tier .cart-tier-h { font: 600 15px var(--sans); color: var(--navy); letter-spacing: normal; }
+.cart-order .cart-list { border-top: 1px solid var(--line); }
+.cart-order .cart-item-remove { min-width: 44px; color: var(--tone); }
+@media (min-width: 900px) {
+  .wrap.cart-wrap:has(.cart-order) { max-width: 1180px; }
+  .cart-order { display: grid; grid-template-columns: 1.35fr minmax(350px, 1fr); gap: 5%; align-items: start; }
+  .cart-order .cart-foot { margin-top: 0; position: sticky; top: 24px; }
 }
-.success-check {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 66px; height: 66px; border-radius: 50%;
-  background: var(--accent); color: #fff; margin-bottom: var(--s-5);
-  box-shadow: 0 0 0 7px rgba(44, 110, 127, 0.12);
-}
-.success-head h1 {
-  font-family: var(--font-tier1-klee); font-size: 36px; font-weight: 600;
-  letter-spacing: 0.01em; color: var(--fg); margin: 0 0 var(--s-3);
-}
-.success-head p { font-family: var(--font-tier2-pencil); color: var(--fg-2); margin: 0; font-size: 16px; }
-.success-revisit { font-size: 13px !important; color: var(--fg-3); margin-top: var(--s-4) !important; }
-.success-fail {
-  max-width: 560px; margin: var(--s-12) auto; text-align: center;
-  border: 1px dashed var(--line-thin); border-radius: var(--radius-soft);
-  padding: var(--s-10); color: var(--fg-2);
+@media (max-width: 540px) {
+  .cart-item { flex-wrap: wrap; gap: 0 12px; padding: 14px 0 6px; }
+  .cart-item-body { flex-basis: 100%; }
+  .cart-item-remove { margin-left: auto; }
 }
 
-/* ヒーロー直下のクイックDL。実処理は下の spv-download を id 経由でクリックするだけ
-   （生成ロジックの重複を避けるため）。複数巻購入時にまとめて見つけやすくする。 */
-.success-quickdl {
-  max-width: 480px; margin: 0 auto var(--s-12);
-  border: 1px solid var(--line-mid); border-radius: var(--radius-soft);
-  background: var(--bg); box-shadow: var(--shadow-paper);
-  padding: var(--s-6) var(--s-7);
+/* 決済確認と各巻の印刷設定 */
+.wrap.success-wrap { padding-block: 36px 64px; max-width: 1080px; }
+.success-head, .success-fail { max-width: 720px; margin: 0 auto 32px; text-align: center; }
+.success-head h1, .success-fail h1 { font-size: clamp(21px, 3vw, 32px); line-height: 1.5; margin: 0 0 12px; }
+.success-head p, .success-fail p { line-height: 1.85; color: var(--sub); margin: 8px 0; }
+.success-head .success-revisit, .success-fail {
+  background: var(--pale); padding: 16px 20px; text-align: left;
+  font-size: 14px; margin-top: 20px; border-left: 3px solid var(--tone);
 }
-.success-quickdl-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-3); }
+.success-fail .btn-cart-link { margin-right: 20px; }
+.success-quickdl, .success-sku { scroll-margin-top: 16px; margin-bottom: 48px; }
+.success-quickdl h2 { font-size: 21px; margin: 0 0 12px; }
+.success-quickdl-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--navy); }
 .success-quickdl-item {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
-  border: 1px solid var(--line-mid); border-radius: var(--radius-soft);
-  padding: var(--s-4) var(--s-5); background: var(--bg-3);
+  display: grid; grid-template-columns: 1fr auto minmax(190px, 22%); align-items: center;
+  gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid var(--line);
 }
-.success-quickdl-name { font-family: var(--font-tier1-klee); font-weight: 600; font-size: 15px; color: var(--fg); }
+.success-quickdl-name { font-weight: 600; }
+.success-quickdl-item a, .success-back {
+  display: inline-flex; align-items: center; min-height: 44px; color: var(--tone); font-size: 15px;
+  text-underline-offset: 4px;
+}
 .success-quickdl-btn {
-  display: inline-flex; align-items: center; gap: var(--s-2); flex-shrink: 0;
-  background: var(--accent); color: #fff; border: none;
-  border-radius: var(--radius-soft); font-family: var(--font-heading); font-weight: 600;
-  font-size: 14px; padding: var(--s-3) var(--s-5); cursor: pointer;
-  transition: background var(--dur-fast) var(--ease-line);
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+  background: var(--navy); color: white; border: none; cursor: pointer;
+  font: 600 15px var(--sans); border-radius: 4px; min-height: 48px;
 }
-.success-quickdl-btn:hover { background: var(--accent-ink); }
-.success-quickdl-note {
-  font-family: var(--font-tier2-pencil); font-size: 13px; color: var(--fg-3);
-  text-align: center; margin: var(--s-5) 0 0;
-}
-
-/* 各巻 = 紙のカード。ヘッダーは accent 地の帯でカード幅いっぱいに張る */
-.success-sku {
-  margin-bottom: var(--s-10);
-  border: 1px solid var(--line-mid);
-  border-radius: var(--radius-soft);
-  background: var(--bg);
-  box-shadow: var(--shadow-paper);
-  padding: 0; overflow: hidden;
-}
-.success-sku-head {
-  display: flex; flex-direction: column; gap: var(--s-2);
-  padding: var(--s-6) var(--s-7) var(--s-5);
-  background:
-    linear-gradient(180deg, rgba(44, 110, 127, 0.07), rgba(44, 110, 127, 0.02));
-  border-bottom: 1px solid var(--line-mid);
-}
-.success-sku-stamp {
-  align-self: flex-start;
-  font-family: var(--font-tier3-mono); font-size: 11px;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  color: #fff; background: var(--accent);
-  border-radius: 999px; padding: 3px 12px;
-}
-.success-sku-name {
-  font-family: var(--font-tier1-klee); font-weight: 600; font-size: 27px;
-  line-height: 1.4; color: var(--fg); margin: 0;
-}
-.success-sku-meta {
-  font-family: var(--font-tier3-mono); font-size: 13px;
-  letter-spacing: 0.04em; color: var(--fg-2); margin: 0;
-}
-/* カード本文（プレビュー＋設定＋DL）。ヘッダー帯と分けて内側に余白 */
-.success-sku .spv { padding: var(--s-7) var(--s-7) var(--s-8); }
-/* 並び順: プレビュー(主役) → 設定 → DL。「設定がダラっと最上部」を解消 */
-.success-sku .spv-main { order: 1; }
-.success-sku .spv-fold { order: 2; }
-.success-sku .spv-download { order: 3; }
-/* 開いた印刷設定を「区画」として見せる（プレーンな羅列に見えない枠） */
-.success-sku .spv-fold { background: var(--bg-3); }
-/* 温かいトーン: 注記を手書き系フォントに */
-.success-sku .spv-note { font-family: var(--font-tier2-pencil); font-size: 14px; line-height: 1.8; }
-/* DL ボタンを単カラムの主役に: 中央・大きく（PC は最大幅でキャップ） */
-.success-sku .spv-download {
-  display: flex; width: 100%; max-width: 380px;
-  justify-content: center; margin: var(--s-2) auto 0;
-  font-size: 18px; padding: var(--s-4);
+.success-quickdl-btn:hover { background: var(--tone); }
+.success-quickdl-btn:disabled { opacity: .65; cursor: progress; }
+.success-quickdl-item .cart-error { margin: 8px 0 0; }
+.success-sku-head { padding: 20px; background: var(--pale); border-top: 2px solid var(--navy); }
+.success-sku-stamp { font-size: 13px; color: var(--tone); }
+.success-sku-name { font-size: clamp(20px, 2.4vw, 26px); line-height: 1.5; margin: 4px 0; }
+.success-sku-meta { font-size: 14px; color: var(--sub); margin: 0; }
+.success-sku .spv-note { font: 14px/1.8 var(--sans); text-align: center; margin: 0; }
+.success-sku .spv-download { display: flex; width: 100%; max-width: 380px; justify-content: center; margin: 0 auto; padding: 14px; }
+@media (max-width: 720px) {
+  .success-quickdl-item { grid-template-columns: 1fr; }
+  .success-head > p { text-align: left; }
 }
 
 /* SkuPrintPreview: 購入後 DL ボタン */
@@ -238,3 +186,10 @@
 .cart-sub.off { color: var(--accent); }
 .cart-foot .cart-total { padding-top: var(--s-3); border-top: 1px solid var(--line-thin); margin-top: 6px; }
 
+
+.maker-order { background: var(--pale); padding-inline: 20px; border-top: 2px solid var(--navy); }
+.maker-order .cart-item-name { color: var(--navy); font-size: 19px; }
+.maker-order .cart-item-meta { font-size: 14px; line-height: 1.8; }
+.maker-order .cart-item-price { font-weight: 600; }
+.maker-restore { font-size: 15px; line-height: 1.85; margin-top: 16px; }
+.maker-restore a { color: var(--tone); text-underline-offset: 4px; }

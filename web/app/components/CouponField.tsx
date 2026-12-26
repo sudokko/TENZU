@@ -33,11 +33,15 @@ export default function CouponField({ onChange }: {
         body: JSON.stringify({ code }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "このクーポンコードは使えません。");
+      if (!res.ok) {
+        update(null);
+        setError(res.status < 500 && data.error ? data.error : "クーポンを確認できませんでした。もう一度お試しください。");
+        return;
+      }
       update(data);
-    } catch (e) {
+    } catch {
       update(null);
-      setError(e instanceof Error ? e.message : "このクーポンコードは使えません。");
+      setError("通信環境を確認して、もう一度お試しください。");
     } finally {
       setChecking(false);
     }
@@ -48,7 +52,7 @@ export default function CouponField({ onChange }: {
       <summary>クーポンコードをお持ちの方</summary>
       <div className="coupon-field-row">
         <input type="text" inputMode="text" autoCapitalize="characters" autoComplete="off" spellCheck={false}
-          aria-label="クーポンコード" placeholder="クーポンコード" value={code}
+          readOnly={checking} aria-label="クーポンコード" placeholder="クーポンコード" value={code}
           onChange={(e) => { setCode(e.target.value); setError(null); if (coupon) update(null); }} />
         <button type="button" onClick={apply} disabled={checking || code.trim() === ""}>
           {checking ? "確認中…" : "使う"}

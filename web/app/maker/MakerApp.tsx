@@ -8,6 +8,7 @@
    完了画面（動的レコメンド）は DoneScreen.tsx。
    ========================================================================= */
 
+import { useBrowserState } from "../lib/useBrowserState";
 import { useEffect, useMemo, useState } from "react";
 import {
   PAPER, paperMax, PRINT_INK, edgeWidth,
@@ -213,14 +214,15 @@ export default function MakerApp({ initialOwned = [] }: { initialOwned?: MakerKe
 
   // 所有状態の確定（/api/me）で caps が変わったとき、各設定を現上限へ丸める。
   // caps は capabilities() が返すモジュール定数＝参照安定なので、所有が変化した時だけ発火する。
-  useEffect(() => {
+  const [previousCaps, setPreviousCaps] = useState(caps);
+  if (previousCaps !== caps) {
+    setPreviousCaps(caps);
     if (!caps.gridSizes.includes(gridSize)) changeGridSize(caps.gridSizes[caps.gridSizes.length - 1]);
     if (!caps.papers.includes(paperKey)) layout.setPaperKey("A4-P");
     if (!caps.dotSizes.includes(dotSize)) setDotSize("m");
     if (!caps.nameField && nameField) setNameField(false);
-    setPerPage((p) => (p !== "auto" && p > caps.perPageMax ? "auto" : p));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [caps]);
+    if (perPage !== "auto" && perPage > caps.perPageMax) setPerPage("auto");
+  }
 
   // ---- Saved problems ----
   const list = useSavedList<Problem>();
@@ -265,7 +267,6 @@ export default function MakerApp({ initialOwned = [] }: { initialOwned?: MakerKe
     setSelected(null);
     hist.resetHistory(p.edges);
     setEditingId(id);
-    hist.rerender();
   }
   // 編集をやめて新規モードへ（変更は破棄）
   function cancelEdit() {
@@ -289,21 +290,16 @@ export default function MakerApp({ initialOwned = [] }: { initialOwned?: MakerKe
     [selectedSaved, effectivePerPage]);
 
   // ---- 1 日の DL ソフトガード（ゲストのみ・localStorage・回避可能だが「無制限に見せない」）----
-  const [todayExports, setTodayExports] = useState(0);
   const QUOTA_KEY = "tenzu_maker_quota";
   function todayStr() { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; }
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(QUOTA_KEY);
-      if (raw) { const q = JSON.parse(raw); if (q && q.date === todayStr()) setTodayExports(q.count || 0); }
-    } catch { /* 壊れた値は無視 */ }
-  }, []);
+  const [todayExports, setTodayExports] = useBrowserState<number>(0, () => {
+    const q = JSON.parse(localStorage.getItem(QUOTA_KEY) ?? "null");
+    return q?.date === todayStr() && Number.isInteger(q.count) && q.count >= 0 ? q.count : 0;
+  });
   function bumpExports() {
-    setTodayExports((n) => {
-      const next = n + 1;
-      try { localStorage.setItem(QUOTA_KEY, JSON.stringify({ date: todayStr(), count: next })); } catch { /* quota 無視 */ }
-      return next;
-    });
+    const next = todayExports + 1;
+    setTodayExports(next);
+    try { localStorage.setItem(QUOTA_KEY, JSON.stringify({ date: todayStr(), count: next })); } catch { /* quota 無視 */ }
   }
   const overDailyLimit = caps.dailyExports != null && todayExports >= caps.dailyExports;
 

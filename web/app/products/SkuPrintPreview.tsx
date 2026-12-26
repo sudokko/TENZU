@@ -10,9 +10,13 @@
      未入稿 SKU は SKU slug から決定的に生成するサンプルへフォールバック
    ========================================================================= */
 
-import { useEffect, useMemo, useState } from "react";
+import { QUESTIONS_PER_VOL } from "./data";
+import StoreDialog from "../components/StoreDialog";
+import "./print-panel.css";
+import { createPortal } from "react-dom";
+import { useSyncExternalStore, useMemo, useState } from "react";
 import {
-  PAPER, PAPER_KEYS, COUNT_OPTIONS, paperMax, paneSize, gridFor, pairGeom, arrowProps,
+  PAPER, COUNT_OPTIONS, paperMax, paneSize, gridFor, pairGeom, arrowProps,
   KGAP, CELL_PAD, PRINT_INK, DOT_SCALE, NAME_BAND_MM, nameBandSvgString, dotRadius, edgeWidth,
   rotMarkPts, translateMarkPts, markRingSegs, rotArcSegs, rotArcRadius, rotArcWidth,
   opSegs, opWidth,
@@ -29,7 +33,7 @@ export type { ComposeKind, MirrorAxis, RenderProblem } from "./problems/render";
 
 const INK = "#3A424E";
 const AXIS_INK = "#9AA0AA"; // 軸線（鏡タスク・薄い点線）
-const QUESTIONS = 12;
+
 const MARGIN_MM = 14;
 
 /* ---- SKU slug から決定的にサンプル 12 問を生成（seeded LCG） ---- */
@@ -47,7 +51,7 @@ function sampleProblems(sku: string, n: number): RenderProblem[] {
   // 未入稿のかさね系 SKU も 3 ペイン式の姿でプレビューする（SKU 先頭＝task slug）
   const compose = composeKindOf(sku.split("-")[0]);
   const out: RenderProblem[] = [];
-  for (let q = 0; q < QUESTIONS; q++) {
+  for (let q = 0; q < QUESTIONS_PER_VOL; q++) {
     // 格子点から 5〜8 点を選び、重心まわりの角度順に並べて単純多角形にする
     const m = 5 + Math.floor(rnd() * 4);
     const used = new Set<string>();
@@ -145,11 +149,8 @@ function PreviewPage({
   const dotR = dotRadius(g.pane, DOT_SCALE[dotSize]);
   const lw = edgeWidth(g.pane);
   const frameSw = Math.max(0.25, lw * 0.55);
-  // ページ幅を実寸比でスケール（A3 長辺 420mm 基準・maker と同じ思想）
-  const widthPct = (Math.max(paper.w, paper.h) / 420) * 100 * (paper.w / Math.max(paper.w, paper.h));
-
   return (
-    <div className="spv-page" style={{ width: `${widthPct}%` }}>
+    <div className="spv-page">
       <svg viewBox={`0 0 ${paper.w} ${paper.h}`} role="img"
         aria-label={`${paper.label}・${perPage}問/ページ のプレビュー ${pageNo}/${pageCount}`}>
         <rect x={0} y={0} width={paper.w} height={paper.h} fill="#FFFFFF" />
@@ -552,15 +553,141 @@ export type { SolidRenderProblem };
 
 /* iOS は <a download> が効かず共有シート経由の保存になるため、DL ボタンの下に一言添える。
    navigator の参照は client でのみ有効＝マウント後に判定して hydration 差分を避ける。 */
+const subscribePlatform = () => () => {};
 function IosSaveHint() {
-  const [show, setShow] = useState(false);
-  useEffect(() => { setShow(isIOS()); }, []);
+  const show = useSyncExternalStore(subscribePlatform, isIOS, () => false);
   if (!show) return null;
   return (
     <p className="spv-note">
       iPhone・iPad では共有シートが開きます。「<b>ファイルに保存</b>」を選ぶと端末に保存できます
       （そのまま「プリント」やコンビニ印刷アプリへ渡すこともできます）。
     </p>
+  );
+}
+
+/* 購入一覧と設定欄は、巻ごとに同じ出力処理と進捗を使う。書籍特典では設定欄だけを表示。 */
+function PdfActions({ sku, save, answer }: {
+  sku: string; save: () => Promise<void>; answer?: () => Promise<void>;
+}) {
+  const [busy, setBusy] = useState<"paper" | "answer" | null>(null);
+  const [error, setError] = useState("");
+  const slot = useSyncExternalStore(subscribePlatform, () => document.getElementById(`quick-${sku}`), () => null);
+  async function run(kind: "paper" | "answer", generate: () => Promise<void>) {
+    if (busy) return;
+    setBusy(kind);
+    setError("");
+    try {
+      await generate();
+    } catch {
+      setError("PDFを作成できませんでした。設定はそのままでもう一度お試しください。");
+    } finally {
+      setBusy(null);
+    }
+  }
+  const button = (quick: boolean) => (
+    <button type="button" className={quick ? "success-quickdl-btn" : "spv-download"}
+      id={quick ? undefined : `spv-download-${sku}`} disabled={!!busy} onClick={() => run("paper", save)}>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+        strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 3v12m0 0 4-4m-4 4-4-4" /><path d="M5 21h14" />
+      </svg>
+      {busy === "paper" ? "PDFを作成中…" : "PDFをダウンロード"}
+    </button>
+  );
+  return (
+    <>
+      {slot && createPortal(<>{button(true)}{error && <p className="cart-error">{error}</p>}</>, slot)}
+      {button(false)}
+      {answer && (
+        <button type="button" className="spv-download spv-download--answer" disabled={!!busy}
+          onClick={() => run("answer", answer)}>
+          {busy === "answer" ? "解答を作成中…" : "解答PDFをダウンロード"}
+        </button>
+      )}
+      {error && <p className="cart-error" role="alert">{error}</p>}
+      <IosSaveHint />
+    </>
+  );
+}
+
+function Options<T extends string | number | boolean>({ label, value, choices, change }: {
+  label: string; value: T | null; choices: [T, string, boolean?][]; change: (next: T) => void;
+}) {
+  return (
+    <div className="setting" role="group" aria-label={label}>
+      <b>{label}</b>
+      <div>{choices.map(([id, text, disabled]) =>
+        <button key={String(id)} type="button" disabled={disabled} aria-pressed={value === id}
+          onClick={() => change(id)}>{text}</button>)}</div>
+    </div>
+  );
+}
+
+type PaperSize = "A4" | "B4" | "A3";
+type Direction = "P" | "L";
+
+function PrintPanel({ paperKey, selectPaper, perPage, setPerPage, pair, setPair, dotSize,
+  setDotSize, nameField, setNameField, noDots, setNoDots, count, pageCount, renderPage,
+  answerPages = 0, trial, dotSampleDia }: {
+  paperKey: PaperKey; selectPaper: (key: PaperKey) => void;
+  perPage: LayoutPerPage; setPerPage: (n: LayoutPerPage) => void;
+  pair: PairLayout; setPair: (value: PairLayout) => void;
+  dotSize: DotSize; setDotSize: (size: DotSize) => void;
+  nameField: boolean; setNameField: (value: boolean) => void;
+  noDots: boolean; setNoDots: (value: boolean) => void;
+  count: number; pageCount: number; renderPage: (index: number) => React.ReactNode;
+  answerPages?: number; trial?: boolean; dotSampleDia?: (size: DotSize) => number;
+}) {
+  const [zoom, enlarge] = useState(false);
+  const [index, go] = useState(0);
+  const page = Math.min(index, pageCount - 1);
+  const size = paperKey.slice(0, 2) as PaperSize;
+  const direction = PAPER[paperKey].landscape ? "L" : "P";
+  const max = paperMax(paperKey);
+  const preview = renderPage(page);
+  const pager = (
+    <div className="pager">
+      <button type="button" aria-label="前の用紙" disabled={!page} onClick={() => go(page - 1)}>‹</button>
+      <span aria-live="polite">{PAPER[paperKey].label}　{page + 1} / {pageCount} 枚</span>
+      <button type="button" aria-label="次の用紙" disabled={page + 1 >= pageCount} onClick={() => go(page + 1)}>›</button>
+    </div>
+  );
+  return (
+    <div className="print-panel">
+      <div className={PAPER[paperKey].landscape ? "view landscape" : "view"}>
+        <button type="button" className="preview" aria-label="印刷見本を拡大する" onClick={() => enlarge(true)}>
+          {preview}<span>拡大</span>
+        </button>
+        {pager}
+        {zoom && <StoreDialog title="印刷見本" close={() => enlarge(false)}>
+          <h2>{PAPER[paperKey].label}　1枚に{perPage}問</h2>
+          <div className="bigpaper">{preview}</div>
+          {pager}
+        </StoreDialog>}
+      </div>
+      <div className="settings">
+        <h3>{trial ? "印刷設定を試す" : "印刷設定"}</h3>
+        <div className="paired">
+          <Options<PaperSize> label="用紙サイズ" value={size} choices={[["A4", "A4"], ["B4", "B4"], ["A3", "A3"]]}
+            change={next => { selectPaper(`${next}-${direction}`); go(0); }} />
+          <Options<Direction> label="用紙の向き" value={direction} choices={[["P", "縦"], ["L", "横"]]}
+            change={next => selectPaper(`${size}-${next}`)} />
+        </div>
+        <Options label="1枚の問題数" value={perPage} choices={COUNT_OPTIONS.map(n => [n, `${n}問`, n > max])}
+          change={n => { setPerPage(n); go(0); }} />
+        <p className="limit" aria-live="polite">{size}は1枚に最大{max}問まで。全{count}問で{pageCount}枚です。{answerPages > 0 && `（解答${answerPages}枚を含みます）`}</p>
+        <Options<PairLayout> label="お手本と書き込み欄の並び" value={pair}
+          choices={[["horizontal", "左右に並べる"], ["vertical", "上下に並べる"]]} change={setPair} />
+        <div className="paired">
+          <Options<DotSize> label="点の大きさ" value={noDots ? null : dotSize} choices={[["s", "小"], ["m", "中"], ["l", "大"]]}
+            change={v => { setDotSize(v); setNoDots(false); }} />
+          <Options label="背景の点" value={noDots} choices={[[false, "あり"], [true, "なし"]]} change={setNoDots} />
+        </div>
+        {noDots ? <p className="limit">点の大きさを選ぶと、背景の点が戻ります。</p>
+          : !trial && dotSampleDia && <p className="limit">印刷時の点の直径は約{dotSampleDia(dotSize).toFixed(1)}mmです。</p>}
+        <Options label="名前と日付の記入欄" value={nameField} choices={[[true, "あり"], [false, "なし"]]} change={setNameField} />
+      </div>
+    </div>
   );
 }
 
@@ -574,8 +701,6 @@ function SolidPrintPreview({
   const [dotSize, setDotSize] = useState<DotSize>("m");
   const [nameField, setNameField] = useState(false);
   const [noDots, setNoDots] = useState(false); // 背景の点をとる（白紙模写形式）
-  const [downloading, setDownloading] = useState(false);
-  const [foldOpen, setFoldOpen] = useState(purchased);
 
   const paper = PAPER[paperKey];
   const dotScale = SOLID_DOT_SCALE[dotSize];
@@ -607,117 +732,33 @@ function SolidPrintPreview({
   };
 
   async function doDownload() {
-    setDownloading(true);
-    try {
-      const { jsPDF } = await import("jspdf");
-      const logo = await loadLogo();
-      const orientation = paper.landscape ? "landscape" : "portrait";
-      const format: [number, number] = [Math.min(paper.w, paper.h), Math.max(paper.w, paper.h)];
-      const doc = new jsPDF({ orientation, unit: "mm", format });
-      for (let pi = 0; pi < allPages.length; pi++) {
-        if (pi > 0) doc.addPage(format, orientation);
-        const svg = pageSvg(allPages[pi], pi + 1, logo);
-        const png = await svgToPng(svg, paper.w, paper.h);
-        doc.addImage(png, "PNG", 0, 0, paper.w, paper.h, undefined, "FAST");
-      }
-      const d = new Date();
-      const p2 = (x: number) => String(x).padStart(2, "0");
-      const stamp = `${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}${p2(d.getHours())}${p2(d.getMinutes())}`;
-      doc.save(`${sku}_${paperKey}_${stamp}.pdf`);
-    } finally {
-      setDownloading(false);
+    const { jsPDF } = await import("jspdf");
+    const logo = await loadLogo();
+    const orientation = paper.landscape ? "landscape" : "portrait";
+    const format: [number, number] = [Math.min(paper.w, paper.h), Math.max(paper.w, paper.h)];
+    const doc = new jsPDF({ orientation, unit: "mm", format });
+    for (let pi = 0; pi < allPages.length; pi++) {
+      if (pi > 0) doc.addPage(format, orientation);
+      const svg = pageSvg(allPages[pi], pi + 1, logo);
+      const png = await svgToPng(svg, paper.w, paper.h);
+      doc.addImage(png, "PNG", 0, 0, paper.w, paper.h, undefined, "FAST");
     }
+    const d = new Date();
+    const p2 = (x: number) => String(x).padStart(2, "0");
+    const stamp = `${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}${p2(d.getHours())}${p2(d.getMinutes())}`;
+    await saveFile(doc.output("blob"), `${sku}_${paperKey}_${stamp}.pdf`);
   }
 
   return (
     <div className="spv">
-      <details className="spv-fold" open={foldOpen}
-        onToggle={(e) => setFoldOpen((e.currentTarget as HTMLDetailsElement).open)}>
-        <summary>
-          <span className="spv-fold-label">詳細設定<span className="spv-fold-chevron" aria-hidden="true" /></span>
-          <span className="spv-fold-current">
-            用紙: {paper.label} · 問数: {effPerPage}問/頁（{pageCount}枚） · 並び: {pair === "horizontal" ? "横" : "下"} · 点: {dotSize === "s" ? "小" : dotSize === "m" ? "中" : "大"} · 名前欄: {nameField ? "あり" : "なし"} · 背景の点: {noDots ? "なし" : "あり"}
-          </span>
-        </summary>
-        <div className="spv-controls">
-          <div className="spv-group">
-            <p className="spv-label">用紙</p>
-            <div className="spv-chips">
-              {PAPER_KEYS.map((k) => (
-                <button key={k} type="button" className={`spv-chip${k === paperKey ? " is-sel" : ""}`}
-                  onClick={() => selectPaper(k)}>
-                  <span className="spv-chip-main">{PAPER[k].label}</span>
-                  <span className="spv-chip-sub">{PAPER[k].w}×{PAPER[k].h}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="spv-group">
-            <p className="spv-label">みほんと書き込み欄の並び</p>
-            <div className="spv-chips">
-              {([["horizontal", "横に並べる"], ["vertical", "下に並べる"]] as [PairLayout, string][]).map(([k, label]) => (
-                <button key={k} type="button" className={`spv-chip spv-chip--pair${k === pair ? " is-sel" : ""}`}
-                  onClick={() => setPair(k)}>
-                  <span className="spv-chip-ic"><PairChipIcon pair={k} /></span>
-                  <span className="spv-chip-main">{label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="spv-group">
-            <p className="spv-label">1 ページの問題数（全 {problems.length} 問）</p>
-            <div className="spv-chips">
-              {COUNT_OPTIONS.filter((v) => v <= paperMax(paperKey)).map((v) => (
-                <button key={v} type="button" className={`spv-chip${v === perPage ? " is-sel" : ""}`}
-                  onClick={() => setPerPage(v)}>
-                  <span className="spv-chip-main">{v} 問</span>
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="spv-group">
-            <p className="spv-label">点の大きさ</p>
-            <div className="spv-chips">
-              {(["s", "m", "l"] as const).map((k) => (
-                <button key={k} type="button" className={`spv-chip${k === dotSize ? " is-sel" : ""}`}
-                  onClick={() => setDotSize(k)}>
-                  <span className="spv-chip-main">{k === "s" ? "小" : k === "m" ? "中" : "大"}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="spv-group">
-            <p className="spv-label">名前・日付の記入欄</p>
-            <div className="spv-chips">
-              <button type="button" className={`spv-chip${!nameField ? " is-sel" : ""}`}
-                onClick={() => setNameField(false)}><span className="spv-chip-main">つけない</span></button>
-              <button type="button" className={`spv-chip${nameField ? " is-sel" : ""}`}
-                onClick={() => setNameField(true)}><span className="spv-chip-main">つける</span></button>
-            </div>
-          </div>
-          <div className="spv-group">
-            <p className="spv-label">背景の点</p>
-            <div className="spv-chips">
-              <button type="button" className={`spv-chip${!noDots ? " is-sel" : ""}`}
-                onClick={() => setNoDots(false)}><span className="spv-chip-main">つける</span></button>
-              <button type="button" className={`spv-chip${noDots ? " is-sel" : ""}`}
-                onClick={() => setNoDots(true)}><span className="spv-chip-main">とる</span></button>
-            </div>
-            <p className="spv-dot-note">点を「とる」と、見本・書き込み欄の点が消え、書き込み欄には薄い枠だけが残ります（点線＝かくれた辺は残ります）。</p>
-          </div>
-        </div>
-      </details>
-
+      <PrintPanel {...{ paperKey, selectPaper, perPage, setPerPage, pair, setPair, dotSize, setDotSize,
+        nameField, setNameField, noDots, setNoDots, pageCount }} count={problems.length}
+        answerPages={answerPages} renderPage={pg => (
+          <div className="spv-page" dangerouslySetInnerHTML={{ __html: pageSvg(allPages[pg], pg + 1) }} />
+        )} />
       <div className="spv-main">
-        <div className="spv-pages">
-          {allPages.map((page, pi) => (
-            <div key={`${paperKey}-${pair}-${effPerPage}-${nameField}-${dotSize}-${pi}`}
-              className="spv-page" style={{ width: `${(Math.max(paper.w, paper.h) / 420) * 100 * (paper.w / Math.max(paper.w, paper.h))}%` }}
-              dangerouslySetInnerHTML={{ __html: pageSvg(page, pi + 1) }} />
-          ))}
-        </div>
         {purchased ? (
-          <p className="spv-note">ご購入ありがとうございます。用紙・問題数・並びを選んで、下のボタンから PDF を保存してください。設定を変えて<b>何度でも</b>作り直せます。</p>
+          <p className="spv-note">用紙や問題数を変えたら、もう一度PDFをダウンロードしてください。</p>
         ) : meate ? (
           <div className="spv-meate">
             <span className="spv-meate-label">この巻のめあて</span>
@@ -726,16 +767,7 @@ function SolidPrintPreview({
         ) : null}
       </div>
 
-      {purchased && (
-        <button type="button" id={`spv-download-${sku}`} className="spv-download" disabled={downloading} onClick={doDownload}>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-            strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M12 3v12m0 0 4-4m-4 4-4-4" /><path d="M5 21h14" />
-          </svg>
-          {downloading ? "PDF を作成中…" : "PDF をダウンロード"}
-        </button>
-      )}
-      {purchased && <IosSaveHint />}
+      {purchased && <PdfActions sku={sku} save={doDownload} />}
 
       {buySlot && <div className="spv-buyslot">{buySlot}</div>}
     </div>
@@ -746,7 +778,7 @@ function SolidPrintPreview({
    立体（solid）は専用プレビュー SolidPrintPreview へ、square は SquarePrintPreview へ振り分ける
    薄いディスパッチャ。フックの条件呼び出しを避けるため、分岐はここで完結させる。 */
 export default function SkuPrintPreview(props: {
-  sku: string; grid: string; problems?: RenderProblem[]; solidProblems?: SolidRenderProblem[];
+  sku: string; grid: string; problems?: RenderProblem[]; solidProblems?: SolidRenderProblem[]; trial?: boolean;
   buySlot?: React.ReactNode; purchased?: boolean; meate?: string;
 }) {
   if (props.solidProblems) {
@@ -757,8 +789,8 @@ export default function SkuPrintPreview(props: {
 }
 
 function SquarePrintPreview({
-  sku, grid, problems: realProblems, buySlot, purchased = false, meate,
-}: { sku: string; grid: string; problems?: RenderProblem[]; buySlot?: React.ReactNode; purchased?: boolean; meate?: string }) {
+  sku, grid, problems: realProblems, trial, buySlot, purchased = false, meate,
+}: { sku: string; grid: string; problems?: RenderProblem[]; trial?: boolean; buySlot?: React.ReactNode; purchased?: boolean; meate?: string }) {
   const n = useMemo(() => {
     const m = grid.match(/^(\d+)×\d+$/);
     return m ? Math.min(7, Math.max(3, Number(m[1]))) : 4;
@@ -766,15 +798,11 @@ function SquarePrintPreview({
 
   /* 既定: A4 縦・横に並べる・3 問/ページ（2026-06-12 オーナー確定・今後もこれが基本） */
   const [paperKey, setPaperKey] = useState<PaperKey>("A4-P");
-  const [perPage, setPerPage] = useState<LayoutPerPage>(3);
+  const [perPage, setPerPage] = useState<LayoutPerPage>(trial ? 4 : 3);
   const [pair, setPair] = useState<PairLayout>("horizontal");
   const [dotSize, setDotSize] = useState<DotSize>("m");
   const [nameField, setNameField] = useState(false);
   const [noDots, setNoDots] = useState(false); // 背景の点をとる（白紙模写形式）
-  const [focusPg, setFocusPg] = useState(0);
-  const [downloading, setDownloading] = useState(false);
-  // 購入後（サンクス）は最初から開いた状態に。開閉自体は維持（onToggle で制御）
-  const [foldOpen, setFoldOpen] = useState(purchased);
 
   const isReal = Boolean(realProblems && realProblems.length > 0);
   const problems = useMemo(
@@ -789,10 +817,9 @@ function SquarePrintPreview({
     setPerPage((v) => (v > paperMax(k) ? paperMax(k) : v));
   };
 
-  const pageCount = Math.ceil(QUESTIONS / perPage);
+  const pageCount = Math.ceil(problems.length / perPage);
   const pages = Array.from({ length: pageCount }, (_, pg) =>
     problems.slice(pg * perPage, (pg + 1) * perPage));
-  const focus = Math.min(focusPg, pageCount - 1); // 設定変更でページ数が減ったとき用
 
   // 今の用紙・問数・並びで実際に印刷される点の直径（mm）— PreviewPage と同じ計算
   const dotSampleDia = (k: DotSize): number => {
@@ -808,133 +835,15 @@ function SquarePrintPreview({
 
   return (
     <div className="spv">
-      <details className="spv-fold" open={foldOpen}
-        onToggle={(e) => setFoldOpen((e.currentTarget as HTMLDetailsElement).open)}>
-        <summary>
-          <span className="spv-fold-label">詳細設定<span className="spv-fold-chevron" aria-hidden="true" /></span>
-          <span className="spv-fold-current">
-            用紙: {PAPER[paperKey].label} · 問数: {perPage}問/頁（{pageCount}枚） · 並び: {pair === "horizontal" ? "横" : "下"} · 点: {dotSize === "s" ? "小" : dotSize === "m" ? "中" : "大"} · 名前欄: {nameField ? "あり" : "なし"} · 背景の点: {noDots ? "なし" : "あり"}
-          </span>
-        </summary>
-      <div className="spv-controls">
-        <div className="spv-group">
-          <p className="spv-label">用紙</p>
-          <div className="spv-chips">
-            {PAPER_KEYS.map((k) => (
-              <button key={k} type="button"
-                className={`spv-chip${k === paperKey ? " is-sel" : ""}`}
-                onClick={() => selectPaper(k)}>
-                <span className="spv-chip-main">{PAPER[k].label}</span>
-                <span className="spv-chip-sub">{PAPER[k].w}×{PAPER[k].h}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="spv-group">
-          <p className="spv-label">みほんと書き込み欄の並び</p>
-          <div className="spv-chips">
-            {([
-              ["horizontal", "横に並べる"],
-              ["vertical", "下に並べる"],
-            ] as [PairLayout, string][]).map(([k, label]) => (
-              <button key={k} type="button"
-                className={`spv-chip spv-chip--pair${k === pair ? " is-sel" : ""}`}
-                onClick={() => setPair(k)}>
-                <span className="spv-chip-ic"><PairChipIcon pair={k} /></span>
-                <span className="spv-chip-main">{label}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="spv-group">
-          <p className="spv-label">1 ページの問題数（全 {QUESTIONS} 問）</p>
-          <div className="spv-chips">
-            {COUNT_OPTIONS.filter((v) => v <= paperMax(paperKey)).map((v) => (
-              <button key={v} type="button"
-                className={`spv-chip${v === perPage ? " is-sel" : ""}`}
-                onClick={() => setPerPage(v)}>
-                <span className="spv-chip-main">{v} 問</span>
-                <span className="spv-chip-sub">{Math.ceil(QUESTIONS / v)} 枚</span>
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="spv-group">
-          <p className="spv-label">点の大きさ</p>
-          <div className="spv-chips">
-            {(["s", "m", "l"] as const).map((k) => (
-              <button key={k} type="button"
-                className={`spv-chip spv-chip--dot${k === dotSize ? " is-sel" : ""}`}
-                onClick={() => setDotSize(k)}>
-                <span className="spv-dot-sample"
-                  style={{ width: `${dotSampleDia(k)}mm`, height: `${dotSampleDia(k)}mm` }} />
-                <span className="spv-chip-main">{k === "s" ? "小" : k === "m" ? "中" : "大"}</span>
-              </button>
-            ))}
-          </div>
-          <p className="spv-dot-note">●は実際に印刷される点の大きさ（今の用紙・問数での目安）</p>
-        </div>
-        <div className="spv-group">
-          <p className="spv-label">名前・日付の記入欄</p>
-          <div className="spv-chips">
-            <button type="button"
-              className={`spv-chip${!nameField ? " is-sel" : ""}`}
-              onClick={() => setNameField(false)}>
-              <span className="spv-chip-main">つけない</span>
-            </button>
-            <button type="button"
-              className={`spv-chip${nameField ? " is-sel" : ""}`}
-              onClick={() => setNameField(true)}>
-              <span className="spv-chip-main">つける</span>
-            </button>
-          </div>
-        </div>
-        <div className="spv-group">
-          <p className="spv-label">背景の点</p>
-          <div className="spv-chips">
-            <button type="button"
-              className={`spv-chip${!noDots ? " is-sel" : ""}`}
-              onClick={() => setNoDots(false)}>
-              <span className="spv-chip-main">つける</span>
-            </button>
-            <button type="button"
-              className={`spv-chip${noDots ? " is-sel" : ""}`}
-              onClick={() => setNoDots(true)}>
-              <span className="spv-chip-main">とる</span>
-            </button>
-          </div>
-          <p className="spv-dot-note">点を「とる」と、見本・書き込み欄の点が消え、書き込み欄には薄い枠だけが残ります（白紙模写）。</p>
-        </div>
-      </div>
-      </details>
-
+      <PrintPanel {...{ paperKey, selectPaper, perPage, setPerPage, pair, setPair, dotSize, setDotSize,
+        nameField, setNameField, noDots, setNoDots, pageCount }} count={problems.length}
+        trial={trial} dotSampleDia={dotSampleDia} renderPage={pg => (
+          <PreviewPage paperKey={paperKey} problems={pages[pg]} pair={pair} perPage={perPage}
+            pageNo={pg + 1} pageCount={pageCount} nameField={nameField} dotSize={dotSize} noDots={noDots} />
+        )} />
       <div className="spv-main">
-      {/* 1 ページだけ大きく見せ、残りはサムネ。クリックで入れ替え */}
-      <div className="spv-pages">
-        <div className="spv-focus-no">P {focus + 1} / {pageCount}</div>
-        <PreviewPage key={`${paperKey}-${perPage}-${pair}-${focus}`}
-          paperKey={paperKey} problems={pages[focus]} pair={pair}
-          perPage={perPage} pageNo={focus + 1} pageCount={pageCount}
-          nameField={nameField} dotSize={dotSize} noDots={noDots} />
-        {pageCount > 1 && (
-          /* 選択中のページは上の大判だけに出す（同じページを二重に見せない） */
-          <div className="spv-thumbs" role="tablist" aria-label="ページを選ぶ">
-            {pages.map((batch, pg) => pg === focus ? null : (
-              <button key={`${paperKey}-${perPage}-${pair}-t${pg}`} type="button"
-                className="spv-thumb"
-                onClick={() => setFocusPg(pg)} aria-label={`${pg + 1} ページ目を大きく表示`}>
-                <PreviewPage paperKey={paperKey} problems={batch} pair={pair}
-                  perPage={perPage} pageNo={pg + 1} pageCount={pageCount}
-                  nameField={nameField} dotSize={dotSize} noDots={noDots} />
-                <span className="spv-thumb-no">P{pg + 1}</span>
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-
       {purchased ? (
-        <p className="spv-note">ご購入ありがとうございます。用紙・問題数・並びを選んで、下のボタンから PDF を保存してください。設定を変えて<b>何度でも</b>作り直せます。</p>
+        <p className="spv-note">用紙や問題数を変えたら、もう一度PDFをダウンロードしてください。</p>
       ) : meate ? (
         <div className="spv-meate">
           <span className="spv-meate-label">この巻のめあて</span>
@@ -945,48 +854,13 @@ function SquarePrintPreview({
       ) : null}
       </div>
 
-      {/* 購入後 DL ボタン。spv 直下に出し、サンクスでは CSS order で
-          プレビュー→設定→DL の順に並べ替える（商品ページは非表示で無影響） */}
-      {purchased && (
-        <button type="button" id={`spv-download-${sku}`} className="spv-download" disabled={downloading}
-          onClick={async () => {
-            setDownloading(true);
-            try {
-              await downloadPdf(sku, paperKey, perPage, problems, pair, nameField, DOT_SCALE[dotSize], noDots);
-            } finally {
-              setDownloading(false);
-            }
-          }}>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-            strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M12 3v12m0 0 4-4m-4 4-4-4" /><path d="M5 21h14" />
-          </svg>
-          {downloading ? "PDF を作成中…" : "PDF をダウンロード"}
-        </button>
-      )}
-      {/* 解答 PDF（鏡＝1問=1ページ・用紙MAX／かさね系＝出題と同じ紙面の こたえ入り） */}
-      {purchased && (isCompose || problems.some((p) => p.mirrorAxis)) && (
-        <button type="button" className="spv-download spv-download--answer" disabled={downloading}
-          onClick={async () => {
-            setDownloading(true);
-            try {
-              if (isCompose) {
-                await downloadPdf(sku, paperKey, perPage, problems, pair, nameField, DOT_SCALE[dotSize], noDots, true);
-              } else {
-                await downloadAnswerPdf(sku, paperKey, problems, noDots);
-              }
-            } finally {
-              setDownloading(false);
-            }
-          }}>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-            strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M12 3v12m0 0 4-4m-4 4-4-4" /><path d="M5 21h14" />
-          </svg>
-          {downloading ? "PDF を作成中…" : "解答 PDF をダウンロード"}
-        </button>
-      )}
-      {purchased && <IosSaveHint />}
+      {/* 購入後のみ保存可能 */}
+      {purchased && <PdfActions sku={sku}
+          save={() => downloadPdf(sku, paperKey, perPage, problems, pair, nameField, DOT_SCALE[dotSize], noDots)}
+          answer={isCompose
+            ? () => downloadPdf(sku, paperKey, perPage, problems, pair, nameField, DOT_SCALE[dotSize], noDots, true)
+            : problems.some(p => p.mirrorAxis) ? () => downloadAnswerPdf(sku, paperKey, problems, noDots) : undefined}
+        />}
 
       {buySlot && <div className="spv-buyslot">{buySlot}</div>}
     </div>

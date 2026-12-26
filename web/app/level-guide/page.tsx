@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/level-guide" },
   title: "レベル選びガイド",
   description:
-    `${QUESTION_COUNT} つの質問に答えると、点描写を「どのレベルから・どの種類から」始めればいいかの目安と、おすすめの一冊が出ます。診断ではなく、選びの目安です。`,
+    `${QUESTION_COUNT} つの質問に答えると、点図形（点描写）の練習をどこから始めるか、難しさの目安とおすすめの一冊がわかります。`,
 };
 
 export default function LevelGuidePage() {

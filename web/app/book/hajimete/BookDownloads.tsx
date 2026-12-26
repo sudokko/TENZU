@@ -23,6 +23,7 @@ export default function BookDownloads({ authorized, files }: { authorized: boole
   /** Fills boxes from `from` onward, so a whole pasted or typed code spreads over the remaining boxes. */
   function fill(from: number, raw: string) {
     let rest = codeChars(raw);
+    setError("");
     const next = [...parts];
     let at = from;
     next[at] = "";
@@ -47,12 +48,20 @@ export default function BookDownloads({ authorized, files }: { authorized: boole
     if (e.key === "Backspace" && !parts[i] && i > 0) boxes.current[i - 1]?.focus();
   }
   async function unlock(e: FormEvent) {
-    e.preventDefault(); setError(""); setBusy("unlock");
+    e.preventDefault();
+    const incomplete = CODE_PARTS.findIndex((part, i) => parts[i].length !== part.size);
+    if (incomplete >= 0) {
+      setError(`${incomplete + 1}つ目の枠に英数字を${CODE_PARTS[incomplete].size}文字入力してください。`);
+      boxes.current[incomplete]?.focus();
+      return;
+    }
+    setError("");
+    setBusy("unlock");
     try {
       const code = parts.join("-");
       const res = await fetch("/api/book/hajimete/unlock", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code }) });
       const data = await res.json();
-      if (!res.ok) { setError(data.error); return; }
+      if (!res.ok) { setError(data.error || "コードを確認できませんでした。もう一度お試しください。"); return; }
       trackBookEvent("book_unlock");
       window.location.reload();
     } catch { setError("通信できませんでした。接続を確認してもう一度お試しください。"); }
@@ -78,7 +87,7 @@ export default function BookDownloads({ authorized, files }: { authorized: boole
     <h2 id="receive-title" className="book-sr-only">購入者特典のPDFを受け取る</h2>
     {!authorized ? <form onSubmit={unlock} className="book-unlock">
       <label htmlFor="book-code">本書{BOOK.codePage}ページにある受取コード</label>
-      <p id="code-help" className="book-small">「この本の144問を、わが子に合う一枚に。」のページの下にあります。ハイフン（-）は入力しなくて大丈夫です。3つの枠に分けて入れてください。まとめて貼り付けても入ります。全角・半角、大文字・小文字どちらでもかまいません。</p>
+      <p id="code-help" className="book-small">「この本の144問を、わが子に合う一枚に。」のページ下部をご覧ください。ハイフンは省略できます。まとめて貼り付けても、3つの枠に分けて入力しても使えます。全角・半角、大文字・小文字は問いません。</p>
       <div className="book-code-row">
         <div className="book-code-boxes" role="group" aria-label="受取コード">
           {CODE_PARTS.map((p, i) => <span key={i} className="book-code-part">
@@ -86,7 +95,7 @@ export default function BookDownloads({ authorized, files }: { authorized: boole
             <input id={i === 0 ? "book-code" : undefined} ref={(el) => { boxes.current[i] = el; }} name={`code${i + 1}`} value={parts[i]}
               onChange={(e) => { if (!(e.nativeEvent as InputEvent).isComposing) fill(i, e.target.value); else setParts(parts.map((v, j) => j === i ? e.target.value : v)); }}
               onCompositionEnd={(e) => fill(i, e.currentTarget.value)} onPaste={(e) => paste(i, e)} onKeyDown={(e) => back(i, e)}
-              required size={p.size} placeholder={p.hint} autoCapitalize="characters" autoComplete="off" spellCheck={false}
+              required readOnly={busy === "unlock"} size={p.size} placeholder={p.hint} autoCapitalize="characters" autoComplete="off" spellCheck={false}
               aria-label={`受取コード ${i + 1}つ目（${p.size}文字）`} aria-describedby={`code-help${error ? " book-error" : ""}`} aria-invalid={Boolean(error)} />
           </span>)}
         </div>

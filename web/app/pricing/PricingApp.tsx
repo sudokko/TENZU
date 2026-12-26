@@ -36,7 +36,7 @@ export default function PricingApp() {
       <SiteHeader />
       <main className="mem-wrap">
         <nav className="crumb" aria-label="パンくず">
-          <a href="/makers">点描写メーカー</a><span className="sep">/</span>
+          <a href="/makers">点図形（点描写）メーカー</a><span className="sep">/</span>
           <span>料金</span>
         </nav>
 

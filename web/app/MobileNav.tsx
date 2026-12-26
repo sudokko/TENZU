@@ -1,10 +1,13 @@
 "use client";
 
-/* モバイル用ハンバーガーメニュー（≤720px で表示）。カートはこのメニューの外＝
+/* モバイル用ハンバーガーメニュー（幅900px未満 で表示）。カートはこのメニューの外＝
    ヘッダ右に残す（SiteHeader 側）。ドロワーはヘッダ直下に全幅で開く。
-   中身は catalog GROUPS 駆動で「すべてのプリント＋3群×タスク＋主要リンク」。
+   中身は catalog GROUPS 駆動で「プリント一覧＋3群×タスク＋主要リンク」。
    開閉は display トグル（環境依存のアニメ凍結を回避）。 */
 
+import Link from "next/link";
+import { QUESTION_COUNT } from "./level-guide/questions";
+import { PRICE } from "./products/data";
 import { useEffect, useRef, useState } from "react";
 import type { MenuGroup } from "./PrintsMenu";
 
@@ -21,7 +24,7 @@ export default function MobileNav({
     const onDoc = (e: PointerEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); ref.current?.querySelector("button")?.focus(); } };
     document.addEventListener("pointerdown", onDoc);
     document.addEventListener("keydown", onKey);
     return () => {
@@ -33,7 +36,7 @@ export default function MobileNav({
   const close = () => setOpen(false);
 
   return (
-    <div className={`mnav${open ? " is-open" : ""}`} ref={ref}>
+    <div className={`mnav${open ? " is-open" : ""}`} ref={ref} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
       <button
         type="button"
         className="nav-burger"
@@ -45,36 +48,36 @@ export default function MobileNav({
         <span className="nav-burger-bars" aria-hidden="true" />
       </button>
 
-      <div id="mobile-drawer" className="nav-drawer" role="menu" aria-label="メニュー">
+      <div id="mobile-drawer" className="nav-drawer" aria-label="メニュー">
         <div className="nav-drawer-top">
-          <a className="nav-drawer-all" href="/products" role="menuitem" onClick={close}>
-            <span className="nav-drawer-all-t">すべてのプリント</span>
-            <span className="nav-drawer-all-s">{kinds} 種 ・ 全 {vol} 巻 ・ ¥200</span>
-          </a>
-          <a className="nav-drawer-all nav-drawer-all--ghost" href="/level-guide" role="menuitem" onClick={close}>
+          <Link className="nav-drawer-all" href="/products" onClick={close}>
+            <span className="nav-drawer-all-t">プリント一覧</span>
+            <span className="nav-drawer-all-s">{kinds}種類・販売中{vol}巻・¥{PRICE}</span>
+          </Link>
+          <Link className="nav-drawer-all nav-drawer-all--ghost" href="/level-guide" onClick={close}>
             <span className="nav-drawer-all-t">レベルで選ぶ</span>
-            <span className="nav-drawer-all-s">年齢・段階のめやすから</span>
-          </a>
+            <span className="nav-drawer-all-s">{QUESTION_COUNT}問のガイド</span>
+          </Link>
         </div>
         {groups.map((g) => (
           <div className="nav-drawer-group" key={g.label}>
             <p className="nav-drawer-h">{g.label}</p>
             <div className="nav-drawer-tasks">
               {g.tasks.map((t) => (
-                <a key={t.slug} href={`/products/${t.slug}`} role="menuitem" onClick={close}>
+                <Link key={t.slug} href={`/products/${t.slug}`} onClick={close}>
                   {t.name}
-                </a>
+                </Link>
               ))}
             </div>
           </div>
         ))}
         <div className="nav-drawer-links">
           {links.map((l) => (
-            <a key={l.label} href={l.href} role="menuitem"
+            <Link key={l.label} href={l.href}
               aria-current={l.label === currentNav ? "page" : undefined}
               onClick={close}>
               {l.label}
-            </a>
+            </Link>
           ))}
         </div>
       </div>

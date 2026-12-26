@@ -9,11 +9,12 @@
    のか伝わるようにする目的と、フィッシング誤判定を避ける目的の両方（decisions §3.114）。 */
 
 import { useState } from "react";
+import PrintRecovery from "../components/PrintRecovery";
 import SiteHeader from "../SiteHeader";
 import SiteFooterMini from "../components/SiteFooterMini";
 
 const ERR: Record<string, string> = {
-  expired: "この復元リンクは有効期限（30 分）が切れています。下のボタンから、新しいリンクをお送りします。",
+  expired: "この復元リンクは有効期限（30 分）が切れています。新しいリンクをお申し込みください。",
   noowned: "ご購入が見つかりませんでした。ご購入時のメールアドレス宛のリンクかご確認ください。",
   stripe: "確認に失敗しました。時間をおいて、もう一度お試しください。",
   missing: "リンクが正しくありません。メール内のリンクをもう一度お開きください。",
@@ -54,11 +55,9 @@ export default function RestoreApp({ token }: { token?: string }) {
       <SiteHeader />
       <main className="mem-wrap">
         <div className="mem-head">
-          <h1>この端末で使えるようにする</h1>
+          <h1>メーカーをこの端末で使う</h1>
           <p>
-            点描写メーカーは「作る道具を使う権利」をお買い上げいただく商品です。
-            権利はご購入時のメールアドレスに紐づいていて、下のボタンで
-            <b>いま開いているこの端末</b>でも使えるようになります。
+            購入済みの点描写メーカーを、いまお使いのブラウザに復元します。
           </p>
         </div>
 
@@ -80,15 +79,17 @@ export default function RestoreApp({ token }: { token?: string }) {
             </li>
           </ul>
 
-          <button className="mem-btn" onClick={restore} disabled={busy || !token}>
-            {busy ? "復元しています…" : "この端末で使えるようにする"}
-          </button>
+          {token && (
+            <button className="mem-btn" onClick={restore} disabled={busy}>
+              {busy ? "復元しています…" : "この端末で使えるようにする"}
+            </button>
+          )}
 
           {error && (
             <>
               <p className="mem-msg err" role="alert">{error}</p>
               <p className="mem-sub">
-                <a href="/login">新しい復元リンクを送る</a>
+                <a href="/login">新しい復元リンクを申し込む</a>
               </p>
             </>
           )}
@@ -98,6 +99,7 @@ export default function RestoreApp({ token }: { token?: string }) {
           このページで、お支払い情報の入力をお願いすることはありません。
           ご不明な点は <a href="/contact">お問い合わせ</a> からご連絡ください。
         </p>
+        <PrintRecovery />
       </main>
 
       <SiteFooterMini />
