@@ -6,13 +6,21 @@
    - デザインは app/articles/article.css を再利用
    ========================================================================= */
 
+import { Children, Fragment, isValidElement, type ReactNode } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import SiteHeader from "../../SiteHeader";
 import { SITE_NAME, absoluteUrl } from "../../site";
-import { isListedSlug, isLiveSlug, listSlugs, loadArticle, type ArticleFrontmatter } from "../articles-data";
+import { isListedSlug, isLiveSlug, listSlugs, loadArticle, type ArticleFrontmatter, type ArticleModule } from "../articles-data";
 import ArticleContents from "../ArticleContents";
+import ArticleBookBand from "../ArticleBookBand";
+import ProblemBar from "../ProblemBar";
+import ProblemFigure from "../ProblemFigure";
+import ProblemPick, { PICK_ID } from "../ProblemPick";
+import { picksFor } from "../article-guide";
+import { LEVEL_NAMES, QUESTIONS_PER_VOL, volBySku } from "../../products/data";
 import "../article.css";
+import "../article-guide.css";
 import { SNS_SAME_AS } from "../../sns";
 import SiteFooterMini from "../../components/SiteFooterMini";
 
@@ -115,6 +123,16 @@ function buildJsonLd(slug: string, fm: ArticleFrontmatter) {
   return graphs;
 }
 
+/* 本文の 2 つ目の h2 の直前（＝「結論（要点）」の直後）に案内を差し込む。
+   MDX の本体は要素の並びを返すただの関数なので、記事ファイルに手を入れずに位置を決められる。 */
+function withGuide(Body: ArticleModule["default"], guide: ReactNode): ReactNode {
+  const body = (Body as (props: object) => ReactNode)({});
+  if (!isValidElement<{ children?: ReactNode }>(body) || body.type !== Fragment) return <>{body}{guide}</>;
+  const blocks = Children.toArray(body.props.children);
+  const second = blocks.flatMap((b, i) => (isValidElement(b) && b.type === "h2" ? [i] : []))[1] ?? blocks.length;
+  return <>{blocks.slice(0, second)}{guide}{blocks.slice(second)}</>;
+}
+
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const { default: Body, frontmatter: fm } = await loadArticle(slug);
@@ -126,6 +144,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     return !target || isLiveSlug(target);
   });
 
+  const picks = picksFor(slug);
+  const first = picks?.[0];
+  const firstVol = first ? volBySku(first.sku)?.vol : undefined;
+
   return (
     <>
       {jsonLd.map((g, i) => (
@@ -136,6 +158,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         />
       ))}
       <SiteHeader currentNav="読みもの" />
+      <ArticleBookBand />
 
       <nav className="crumb-article" aria-label="パンくず">
         {(fm.breadcrumb ?? []).map((c) => (
@@ -166,7 +189,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
         <ArticleContents />
         <article className="article-body">
-          <Body />
+          {picks ? withGuide(Body, <ProblemPick picks={picks} />) : <Body />}
         </article>
         <Link href="/articles" className="reading-back">← 読みもの一覧へ</Link>
       </main>
@@ -189,6 +212,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       ) : null}
 
       <SiteFooterMini variant="article" />
+      {first && firstVol ? (
+        <ProblemBar key={`bar-${slug}`} pickId={PICK_ID} sku={first.sku} level={LEVEL_NAMES[firstVol.lv - 1]} count={QUESTIONS_PER_VOL}
+          figure={<ProblemFigure sku={first.sku} id={first.problemId} />} />
+      ) : null}
     </>
   );
 }

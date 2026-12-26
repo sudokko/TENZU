@@ -48,6 +48,13 @@ export function trackBookEvent(event: "book_unlock" | "book_pdf_download" | "boo
   trackEvent(event, { book: "hajimete", ...(file ? { file } : {}), ...(group ? { group } : {}) });
 }
 
+/** 記事内の案内のクリック。カスタムディメンションなしで数えられるよう、案内の場所をイベント名で分ける
+    （記事はページパスで分かる）。target は行き先の SKU または本の識別子。 */
+export type ArticleGuideEvent = "article_book_click" | "article_problem_click" | "article_bar_click";
+export function trackArticleGuide(event: ArticleGuideEvent, target: string): void {
+  trackEvent(event, { target });
+}
+
 /* 現在ページのメーカー識別子（/maker → copy、/maker-mirror → mirror …） */
 export function makerFromPath(): string {
   if (typeof window === "undefined") return "unknown";

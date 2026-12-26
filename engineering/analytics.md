@@ -183,6 +183,16 @@
 
 設定して作るPDFは既存の商品用保存処理を共用し、この書籍固有イベントの対象外。PDF取得は端末への保存完了を保証する計測ではない。コード原文・メール・注文番号・cookieは送らない。書籍のQRはUTMを付けず `tenzu.jp/book/hajimete` を指す（受取ページに来るのは本の読者だけのため、ページの閲覧そのものが本からの流入になる）。
 
+### §10. 記事内の案内の計測
+
+記事（`/articles/<slug>`）の案内のクリックは `trackArticleGuide` で送る。どの記事から押されたかはページパスで分かる。案内の配置と行き先は [acquisition/funnel.md](../acquisition/funnel.md) §16。
+
+| イベント | 発火条件 | パラメータ |
+|---|---|---|
+| article_book_click | ヘッダー直下の本の帯をクリック | target=本の識別子 |
+| article_problem_click | 要点の直後の「実際の問題を見たい方はこちら」の巻をクリック | target=SKU |
+| article_bar_click | 画面下の帯の「12問を見る」をクリック | target=SKU |
+
 ## 附録
 
 - 導入記録: [2026-08-23 GA4 本番導入セッション](../archive/sessions/2026-08/2026-08-23-ga4-production-setup.md)

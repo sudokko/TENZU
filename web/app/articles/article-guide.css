@@ -1,0 +1,59 @@
+/* 記事から実際の問題・本へ送る案内（設定は article-guide.ts） */
+
+/* 本の帯（ヘッダー直下） */
+.book-band { background: var(--pale); border-bottom: 1px solid var(--line); }
+.book-band-link { width: min(92%, 1180px); margin: 0 auto; display: flex; align-items: center; gap: 14px; min-height: 76px; color: var(--navy); text-decoration: none; }
+.book-band-cover { width: 40px; height: 57px; flex-shrink: 0; object-fit: cover; border-radius: 2px; box-shadow: 0 1px 5px rgba(18, 58, 112, .25); }
+.book-band-text { display: flex; flex-direction: column; min-width: 0; }
+.book-band-label { font-size: 13px; line-height: 1.6; color: var(--fg-2); }
+.book-band-title { font-family: var(--font-tier1-klee); font-weight: 600; font-size: 18px; line-height: 1.5; }
+.book-band-link:hover .book-band-title { text-decoration: underline; text-underline-offset: 4px; }
+.book-band-meta { margin-left: 12px; font-size: 14px; color: var(--fg-2); }
+.book-band-arrow { margin-left: 12px; color: var(--tone); }
+
+/* 問題を選ぶ枠（要点の直後） */
+.problem-pick { margin: 40px 0 0; padding: 28px 24px; background: var(--pale); border-radius: 4px; }
+article.article-body .problem-pick p { margin: 0; }
+article.article-body .problem-pick-title { font-family: var(--font-tier1-klee); font-weight: 600; font-size: 24px; line-height: 1.5; color: var(--navy); }
+article.article-body .problem-pick .problem-pick-lead { margin: 6px 0 16px; font-size: 15px; line-height: 1.8; color: var(--fg-2); }
+.problem-pick-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.problem-pick-card { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 18px 16px; background: #fff; border: 1px solid var(--line-mid); border-radius: 4px; color: var(--fg); text-decoration: none; }
+.problem-pick-card:hover { border-color: var(--tone); }
+.problem-figure { display: block; flex-shrink: 0; width: 104px; height: 104px; }
+.problem-pick-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.problem-pick-name { font-family: var(--font-tier1-klee); font-weight: 600; font-size: 19px; line-height: 1.6; color: var(--navy); }
+.problem-pick-note { font-size: 14px; line-height: 1.6; color: var(--fg-2); }
+.problem-pick-go { margin-top: 6px; font-size: 15px; font-weight: 600; color: var(--tone); text-decoration: underline; text-underline-offset: 4px; }
+
+/* 画面下の帯。メニュー（z-index 50〜）より下に置く */
+.problem-bar { position: fixed; inset: auto 0 0; z-index: 40; padding-bottom: env(safe-area-inset-bottom); background: #fff; border-top: 2px solid var(--navy); box-shadow: 0 -4px 16px rgba(18, 58, 112, .12); }
+.problem-bar-inner { display: flex; align-items: center; gap: 18px; max-width: 760px; margin: 0 auto; padding: 10px 24px; }
+.problem-bar .problem-figure { width: 56px; height: 56px; }
+.problem-bar-text { flex: 1 1 0; min-width: 0; margin: 0; display: flex; flex-direction: column; }
+.problem-bar-title { font-family: var(--font-tier1-klee); font-weight: 600; font-size: 18px; line-height: 1.5; color: var(--navy); }
+.problem-bar-note { font-size: 13px; line-height: 1.5; color: var(--fg-2); }
+.problem-bar-go { display: flex; align-items: center; min-height: 48px; padding: 0 24px; background: var(--navy); color: #fff; border-radius: 4px; font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.problem-bar-go:hover { background: var(--tone); }
+.problem-bar-close { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 44px; height: 44px; padding: 0; background: none; border: 0; cursor: pointer; }
+.problem-bar-close svg { width: 18px; height: 18px; fill: none; stroke: var(--fg-2); stroke-width: 1.8; stroke-linecap: round; }
+
+/* お知らせカード（onsite）が下に出るときは、この帯の上へ逃がす */
+body:has(.problem-bar) .om-card.om-desktop-corner, body:has(.problem-bar) .om-card.om-mobile-bottom { bottom: calc(96px + env(safe-area-inset-bottom)); }
+
+.book-band-link:focus-visible, .problem-pick-card:focus-visible, .problem-bar-go:focus-visible, .problem-bar-close:focus-visible { outline: 2px solid var(--tone); outline-offset: 2px; }
+
+@media (max-width: 600px) {
+  .book-band-title { font-size: 16px; }
+  .book-band-meta { display: none; }
+  .book-band-arrow { margin-left: auto; }
+  .problem-pick { padding: 24px 16px; }
+  article.article-body .problem-pick-title { font-size: 21px; }
+  .problem-pick-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .problem-pick-card { flex-direction: row; align-items: center; gap: 18px; padding: 14px 16px; }
+  .problem-pick-card .problem-figure { width: 96px; height: 96px; }
+  .problem-bar-inner { gap: 10px; padding: 10px 4px 10px 14px; }
+  .problem-bar .problem-figure { width: 50px; height: 50px; }
+  .problem-bar-title { font-size: 16px; }
+  .problem-bar-go { padding: 0 16px; font-size: 15px; }
+}
+@media print { .book-band, .problem-pick, .problem-bar { display: none; } }
