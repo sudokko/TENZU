@@ -7,7 +7,8 @@ import { SITE_NAME, absoluteUrl } from "./site";
 import { SNS_SAME_AS } from "./sns";
 import { BOOK } from "./book/hajimete/catalog";
 import { listArticles } from "./articles/articles-data";
-import { LEVEL_NAMES } from "./products/data";
+import ArticlesSection from "./ArticlesSection";
+import { LEVEL_NAMES, PRICE, QUESTIONS_PER_VOL } from "./products/data";
 import { publishedSet } from "./products/problems/published";
 import { toRenderProblems } from "./products/problems/render";
 import { Intro, Samples, Types } from "./Storefront";
@@ -25,6 +26,48 @@ const ORG_JSON_LD = {
   logo: absoluteUrl("/assets/logo-horizontal.png"),
   sameAs: SNS_SAME_AS,
 };
+
+const steps = [
+  {
+    title: "レベルを選ぶ",
+    text: "今、描ける形を目安に、お子さんに合うレベルを選びます。",
+    icon: <><rect x="13" y="13" width="19" height="23" rx="2" /><rect x="7" y="5" width="19" height="24" rx="2" fill="white" /><path d="m11 17 4 4 7-9" /></>,
+  },
+  {
+    title: "中身を確かめる",
+    text: `購入前に、1巻分の全${QUESTIONS_PER_VOL}問を拡大して見られます。`,
+    icon: <><rect x="6" y="4" width="22" height="28" rx="2" /><path d="M11 11h12M11 17h9M11 23h4" /><circle cx="26" cy="26" r="7" fill="white" /><path d="m31 31 5 5" /></>,
+  },
+  {
+    title: "購入する",
+    text: `欲しい巻をカートに入れて、お支払いへ。1巻${PRICE}円です。`,
+    icon: <><path d="M3 6h5l5 21h18l5-15H10M16 6h13" /><circle cx="16" cy="33" r="2" /><circle cx="29" cy="33" r="2" /></>,
+  },
+  {
+    title: "PDFを印刷する",
+    text: "用紙や問題数を選んでPDFを保存。ご自宅やコンビニで白黒印刷できます。",
+    icon: <><path d="M11 13V5h18v8M11 28H5V13h30v15h-6M29 18h1" /><rect x="11" y="23" width="18" height="12" /><path d="M16 29h8" /></>,
+  },
+];
+
+function PrintSteps() {
+  return (
+    <section id="steps" className="block inner print-steps">
+      <h2>プリント選びから印刷まで</h2>
+      <ol>
+        {steps.map(({ title, text, icon }, i) => (
+          <li key={title}>
+            <div className="step-mark" aria-hidden="true">
+              <span>0{i + 1}</span>
+              <svg viewBox="0 0 40 40" width="40" height="40">{icon}</svg>
+            </div>
+            <div><h3>{title}</h3><p>{text}</p></div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
 
 export default async function Home() {
   const samples = LEVEL_NAMES.map((_, index) => {
@@ -69,6 +112,7 @@ export default async function Home() {
           <p className="demo-note">模写・{LEVEL_NAMES[1]}での仕上がり例です。購入後に設定を選び、PDFで保存できます。</p>
           <Link className="link" href="/articles/convenience-store-print">コンビニでの印刷方法を見る ›</Link>
         </div></section>
+        <PrintSteps />
         <section id="updates" className="inner changes">
           <h2>更新情報</h2>
           <div>{notices.map(row => <Link key={row.href} href={row.href}>
@@ -76,6 +120,7 @@ export default async function Home() {
             <b>{row.category}</b><span>{row.text}</span><span aria-hidden>›</span>
           </Link>)}</div>
         </section>
+        <ArticlesSection articles={articles} />
         <section className="block inner author" id="about">
           <h2>わが家で使いたい<br />プリントを作りました。</h2>
           <div><p>大きく描きたい日も、好きな形をもう一度描きたい日も、必要な一枚だけを家で用意できるようにしました。</p>

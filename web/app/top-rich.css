@@ -64,6 +64,36 @@
   .availability { margin-top: 10px; font-size: 14px; color: var(--sub); text-align: center; }
   .stage p { text-align: center; }
   #types .outline { margin-top: 12px; }
+  .print-steps ol, .reading-picks ul {
+    display: grid; list-style: none; margin: 28px 0 0; padding: 0;
+  }
+  .print-steps ol { gap: 24px; }
+  .print-steps li { display: grid; grid-template-columns: 52px 1fr; gap: 16px; }
+  .step-mark { display: grid; justify-items: center; align-content: start; gap: 4px; color: var(--tone); }
+  .step-mark span { font-weight: 700; letter-spacing: .1em; line-height: 1.5; }
+  .step-mark svg { fill: none; stroke: var(--navy); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .print-steps p { margin-top: 5px; color: var(--sub); font-size: 15px; }
+  .reading-picks { border-bottom: 1px solid var(--line); }
+  .reading-picks ul { column-gap: 5%; }
+  .reading-picks li { border-top: 1px solid var(--line); }
+  .reading-picks li a {
+    display: grid; grid-template-columns: 1fr auto; align-content: center; height: 100%;
+    gap: 4px 16px; padding: 18px 4px; line-height: 1.65; color: var(--deep);
+  }
+  .reading-picks li a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+  .reading-picks li a span:last-child { grid-area: 1 / 2 / 3 / 3; align-self: center; font-size: 24px; color: var(--tone); }
+  .reading-picks .link { width: fit-content; margin-top: 12px; }
+  @media (min-width: 900px) {
+    .print-steps ol { grid-template-columns: repeat(4, 1fr); gap: 4%; margin-top: 38px; }
+    .print-steps li { display: block; position: relative; }
+    .print-steps li+li::before {
+      content: ""; position: absolute; top: 28px; left: -10%; width: 1px; height: calc(100% - 28px); background: var(--line);
+    }
+    .step-mark { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .step-mark span { font-size: 19px; }
+    .reading-picks ul { grid-template-columns: repeat(2, 1fr); margin-top: 38px; }
+    .reading-picks li a { padding: 22px 6px; font-size: 17px; }
+  }
   .author h2 { text-align: left; margin-bottom: 19px; }
   .author p+p { margin-top: 14px; }
   .author .link { justify-content: start; }
@@ -172,7 +202,7 @@
   .book-notice span,.changes span[aria-hidden] { font-size: 24px; line-height: 1; }
   .lead { font: inherit; line-height: 1.85; color: var(--text); }
   #sample:focus-visible { outline: 2px solid var(--line); outline-offset: 3px; }
-  #start,#print,#news,#types,#updates { scroll-margin-top: 12px; }
+  #start,#print,#news,#types,#steps,#updates,#recommended { scroll-margin-top: 12px; }
   @media (max-width:899px) {
     .lead { text-align: left; }
   }

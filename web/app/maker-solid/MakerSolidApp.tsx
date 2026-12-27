@@ -295,7 +295,7 @@ export default function MakerSolidApp() {
       <MakerHeader appName="立体模写メーカー">
         <div className="maker-auth">
           <a className="ma-link" href="/maker">模写メーカー</a>
-          <a className="ma-cta" href="/maker-index">メーカー一覧</a>
+          <a className="ma-cta" href="/makers">メーカー一覧</a>
         </div>
       </MakerHeader>
 
