@@ -136,7 +136,7 @@ export default function SkuDetailPage({ task, vol }: { task: ProductTask; vol: V
             <header className="sku-intro">
               <h1 className="sku-name">{task.name} {lvName} Vol.{vol.volNo}・{vol.grid}</h1>
               <p className="sku-blurb sku-blurb--oneline">{vol.blurb}</p>
-              {/* 印刷設定を常時表示するため、購入導線は冒頭にも残す。 */}
+              {/* 印刷設定の開閉にかかわらず、冒頭からもカートに追加できる。 */}
               <div className="sku-quickbuy">
                 <span className="sku-quickbuy-meta">
                   <span className="sku-quickbuy-yen">¥{PRICE}</span> · {qCount} 問
@@ -190,9 +190,9 @@ export default function SkuDetailPage({ task, vol }: { task: ProductTask; vol: V
         {/* ============ LEVEL LADDER（位置づけ＋店主から） ============ */}
         <section className="s">
           <div className="wrap">
-            <h2 className="h2-product">このタスクのレベル</h2>
+            <h2 className="h2-product">{task.name}のレベル別一覧</h2>
             <p className="lead">
-              同じ「{task.name}」を全 {task.vols.length} 巻・{ladder.length} レベルで刻んでいます。各レベルは独立に始められます。
+              「{task.name}」は全 {task.vols.length} 巻。{ladder.length} つのレベルのうち、どこからでも始められます。
             </p>
 
             <div className="ladder">

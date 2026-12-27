@@ -70,7 +70,7 @@ export default function DesignLedgerPage() {
             </p>
             <dl className="dl-counts">
               <div>
-                <dt>タスク</dt>
+                <dt>問題の種類</dt>
                 <dd>{ledger.taskCount}<small>（公開中 {ledger.liveTaskCount}）</small></dd>
               </div>
               <div><dt>レベル</dt><dd>{ledger.lvCount}</dd></div>
@@ -132,7 +132,7 @@ export default function DesignLedgerPage() {
           <div className="wrap">
             <h2 className="h2-product">難易度スコア D の出し方</h2>
             <p>
-              まず、すべてのタスクに共通の<b>土台の式</b>があります。
+              まず、どの種類の問題にも共通の<b>土台の式</b>があります。
               図形そのものの「写しにくさ」を測る式です。
             </p>
             <p className="dl-formula">{D_BASE_FORMULA}</p>
@@ -151,9 +151,9 @@ export default function DesignLedgerPage() {
             <DWorkedExamples />
 
             <p>
-              そのうえで、タスクごとに固有の負荷（欠けを見つける・見えない辺を推すなど）が
-              あるものは、土台の式に項を足しています。公開中のタスクについて、
-              省略せずに書き下すと次のとおりです。
+              欠けを見つける、見えない辺を推測するなど、問題の種類に応じて
+              必要な力が増える場合は、土台の式に項を足しています。
+              公開中の問題の種類ごとに、計算式を示します。
             </p>
             {/* タスク別の完全な式（文言 SSOT＝difficulty.ts の D_TASK_FULL_FORMULA・
                 部品から合成しているので係数を直すと全ページが追随する） */}
@@ -174,7 +174,7 @@ export default function DesignLedgerPage() {
               「斜線効果」、対称図形が知覚的にまとまりやすいというゲシュタルトの知見など——を
               参考に、実際の紙面での手応えと突き合わせて決めています）。
               D40 の問題が D20 の 2 倍難しい、という意味の数値ではありません。
-              同じタスクの中で並べたときの相対的な目安として読んでください。
+              同じ種類の問題を比べるときの目安としてお使いください。
             </p>
           </div>
         </section>

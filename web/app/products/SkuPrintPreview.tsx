@@ -610,15 +610,21 @@ function PdfActions({ sku, save, answer }: {
   );
 }
 
-function Options<T extends string | number | boolean>({ label, value, choices, change }: {
+function Options<T extends string | number | boolean>({ label, value, choices, change, icon, hint }: {
   label: string; value: T | null; choices: [T, string, boolean?][]; change: (next: T) => void;
+  icon?: (id: T) => React.ReactNode;
+  hint?: (id: T) => string;
 }) {
   return (
     <div className="setting" role="group" aria-label={label}>
       <b>{label}</b>
       <div>{choices.map(([id, text, disabled]) =>
         <button key={String(id)} type="button" disabled={disabled} aria-pressed={value === id}
-          onClick={() => change(id)}>{text}</button>)}</div>
+          onClick={() => change(id)}>
+          {icon?.(id)}
+          {text}
+          {hint && !disabled && <small>{hint(id)}</small>}
+        </button>)}</div>
     </div>
   );
 }
@@ -628,7 +634,7 @@ type Direction = "P" | "L";
 
 function PrintPanel({ paperKey, selectPaper, perPage, setPerPage, pair, setPair, dotSize,
   setDotSize, nameField, setNameField, noDots, setNoDots, count, pageCount, renderPage,
-  answerPages = 0, trial, dotSampleDia }: {
+  answerPages = 0, trial, dotSampleDia, productDetail }: {
   paperKey: PaperKey; selectPaper: (key: PaperKey) => void;
   perPage: LayoutPerPage; setPerPage: (n: LayoutPerPage) => void;
   pair: PairLayout; setPair: (value: PairLayout) => void;
@@ -637,6 +643,7 @@ function PrintPanel({ paperKey, selectPaper, perPage, setPerPage, pair, setPair,
   noDots: boolean; setNoDots: (value: boolean) => void;
   count: number; pageCount: number; renderPage: (index: number) => React.ReactNode;
   answerPages?: number; trial?: boolean; dotSampleDia?: (size: DotSize) => number;
+  productDetail: boolean;
 }) {
   const [zoom, enlarge] = useState(false);
   const [index, go] = useState(0);
@@ -644,7 +651,11 @@ function PrintPanel({ paperKey, selectPaper, perPage, setPerPage, pair, setPair,
   const size = paperKey.slice(0, 2) as PaperSize;
   const direction = PAPER[paperKey].landscape ? "L" : "P";
   const max = paperMax(paperKey);
-  const preview = renderPage(page);
+  // 商品詳細のみ全紙面を用意し、ページ送り・拡大時は同じ見本を再利用する。
+  const sheets = useMemo(() => productDetail
+    ? Array.from({ length: pageCount }, (_, i) => renderPage(i))
+    : null, [productDetail, pageCount, renderPage]);
+  const preview = sheets ? sheets[page] : renderPage(page);
   const pager = (
     <div className="pager">
       <button type="button" aria-label="前の用紙" disabled={!page} onClick={() => go(page - 1)}>‹</button>
@@ -652,41 +663,91 @@ function PrintPanel({ paperKey, selectPaper, perPage, setPerPage, pair, setPair,
       <button type="button" aria-label="次の用紙" disabled={page + 1 >= pageCount} onClick={() => go(page + 1)}>›</button>
     </div>
   );
+  const dotLabel = { s: "小", m: "中", l: "大" }[dotSize];
+  // 平面は用紙・割付に応じた印刷径の目安。立体は描画と同じ倍率で大小を比較する。
+  const dotIcon = (key: DotSize) => (
+    <span className="dot-sample" aria-hidden="true"
+      style={{ width: dotSampleDia ? `${dotSampleDia(key)}mm` : `${SOLID_DOT_SCALE[key] * 8}px` }} />
+  );
+  const controls = (
+    <div className="settings">
+      {!productDetail && <h3>{trial ? "印刷設定を試す" : "印刷設定"}</h3>}
+      <div className="paired">
+        <Options<PaperSize> label="用紙サイズ" value={size} choices={[["A4", "A4"], ["B4", "B4"], ["A3", "A3"]]}
+          change={next => { selectPaper(`${next}-${direction}`); go(0); }} />
+        <Options<Direction> label="用紙の向き" value={direction} choices={[["P", "縦"], ["L", "横"]]}
+          change={next => selectPaper(`${size}-${next}`)} />
+      </div>
+      <Options<LayoutPerPage> label="1枚の問題数" value={perPage} choices={COUNT_OPTIONS.map(n => [n, `${n}問`, n > max])}
+        hint={productDetail ? n => `${Math.ceil(count / n) + answerPages}枚` : undefined}
+        change={n => { setPerPage(n); go(0); }} />
+      <p className="limit" aria-live="polite">
+        {size}{productDetail && `（${PAPER[paperKey].w}×${PAPER[paperKey].h}mm）`}は1枚に最大{max}問まで。
+        全{count}問で{pageCount}枚です。{answerPages > 0 && `（解答${answerPages}枚を含みます）`}
+      </p>
+      <Options<PairLayout> label="お手本と書き込み欄の並び" value={pair}
+        icon={productDetail ? layout => <PairChipIcon pair={layout} /> : undefined}
+        choices={[["horizontal", "左右に並べる"], ["vertical", "上下に並べる"]]} change={setPair} />
+      <div className="paired">
+        <Options<DotSize> label="点の大きさ" value={noDots ? null : dotSize} choices={[["s", "小"], ["m", "中"], ["l", "大"]]}
+          icon={productDetail ? dotIcon : undefined}
+          change={v => { setDotSize(v); setNoDots(false); }} />
+        <Options label="背景の点" value={noDots} choices={[[false, "あり"], [true, "なし"]]} change={setNoDots} />
+      </div>
+      {noDots ? <p className="limit">点の大きさを選ぶと、背景の点が戻ります。</p>
+        : !trial && dotSampleDia && <p className="limit">印刷時の点の直径は約{dotSampleDia(dotSize).toFixed(1)}mmです。</p>}
+      <Options label="名前と日付の記入欄" value={nameField} choices={[[true, "あり"], [false, "なし"]]} change={setNameField} />
+    </div>
+  );
+  const viewer = (
+    <div className={PAPER[paperKey].landscape ? "view landscape" : "view"}>
+      <button type="button" className="preview" aria-label="印刷見本を拡大する" onClick={() => enlarge(true)}>
+        {preview}<span>拡大</span>
+      </button>
+      {pager}
+      {zoom && <StoreDialog title="印刷見本" close={() => enlarge(false)}>
+        <h2>{PAPER[paperKey].label}　1枚に{perPage}問</h2>
+        <div className="bigpaper">{preview}</div>
+        {pager}
+      </StoreDialog>}
+    </div>
+  );
   return (
     <div className="print-panel">
-      <div className={PAPER[paperKey].landscape ? "view landscape" : "view"}>
-        <button type="button" className="preview" aria-label="印刷見本を拡大する" onClick={() => enlarge(true)}>
-          {preview}<span>拡大</span>
-        </button>
-        {pager}
-        {zoom && <StoreDialog title="印刷見本" close={() => enlarge(false)}>
-          <h2>{PAPER[paperKey].label}　1枚に{perPage}問</h2>
-          <div className="bigpaper">{preview}</div>
-          {pager}
-        </StoreDialog>}
-      </div>
-      <div className="settings">
-        <h3>{trial ? "印刷設定を試す" : "印刷設定"}</h3>
-        <div className="paired">
-          <Options<PaperSize> label="用紙サイズ" value={size} choices={[["A4", "A4"], ["B4", "B4"], ["A3", "A3"]]}
-            change={next => { selectPaper(`${next}-${direction}`); go(0); }} />
-          <Options<Direction> label="用紙の向き" value={direction} choices={[["P", "縦"], ["L", "横"]]}
-            change={next => selectPaper(`${size}-${next}`)} />
+      {sheets ? (
+        <div className="paper-browser">
+          {viewer}
+          <div className="paper-thumbs" role="group" aria-label="ページを選ぶ">
+            {sheets.map((sheet, i) => {
+              const answer = i >= pageCount - answerPages;
+              return (
+                <button key={i} type="button" aria-current={i === page ? "page" : undefined}
+                  aria-label={`${i + 1}ページ目${answer ? "（解答）" : ""}を表示`} onClick={() => go(i)}>
+                  {sheet}
+                  <span>{i + 1}{answer && " 解答"}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
-        <Options label="1枚の問題数" value={perPage} choices={COUNT_OPTIONS.map(n => [n, `${n}問`, n > max])}
-          change={n => { setPerPage(n); go(0); }} />
-        <p className="limit" aria-live="polite">{size}は1枚に最大{max}問まで。全{count}問で{pageCount}枚です。{answerPages > 0 && `（解答${answerPages}枚を含みます）`}</p>
-        <Options<PairLayout> label="お手本と書き込み欄の並び" value={pair}
-          choices={[["horizontal", "左右に並べる"], ["vertical", "上下に並べる"]]} change={setPair} />
-        <div className="paired">
-          <Options<DotSize> label="点の大きさ" value={noDots ? null : dotSize} choices={[["s", "小"], ["m", "中"], ["l", "大"]]}
-            change={v => { setDotSize(v); setNoDots(false); }} />
-          <Options label="背景の点" value={noDots} choices={[[false, "あり"], [true, "なし"]]} change={setNoDots} />
-        </div>
-        {noDots ? <p className="limit">点の大きさを選ぶと、背景の点が戻ります。</p>
-          : !trial && dotSampleDia && <p className="limit">印刷時の点の直径は約{dotSampleDia(dotSize).toFixed(1)}mmです。</p>}
-        <Options label="名前と日付の記入欄" value={nameField} choices={[[true, "あり"], [false, "なし"]]} change={setNameField} />
-      </div>
+      ) : viewer}
+      {productDetail ? (
+        <details className="print-options">
+          <summary>
+            <span className="print-options-title">
+              印刷設定
+              <span className="print-options-toggle" aria-hidden="true" />
+            </span>
+            <span className="print-options-current">
+              {PAPER[paperKey].label}・1枚に{perPage}問（全{pageCount}枚）・{pair === "horizontal" ? "左右" : "上下"}に並べる
+              <br />
+              背景の点{noDots ? "なし" : `あり（${dotLabel}）`}・名前と日付の欄{nameField ? "あり" : "なし"}
+            </span>
+            <span className="print-options-note">購入後も変更できます。</span>
+          </summary>
+          {controls}
+        </details>
+      ) : controls}
     </div>
   );
 }
@@ -753,7 +814,7 @@ function SolidPrintPreview({
     <div className="spv">
       <PrintPanel {...{ paperKey, selectPaper, perPage, setPerPage, pair, setPair, dotSize, setDotSize,
         nameField, setNameField, noDots, setNoDots, pageCount }} count={problems.length}
-        answerPages={answerPages} renderPage={pg => (
+        productDetail={!!buySlot} answerPages={answerPages} renderPage={pg => (
           <div className="spv-page" dangerouslySetInnerHTML={{ __html: pageSvg(allPages[pg], pg + 1) }} />
         )} />
       <div className="spv-main">
@@ -837,7 +898,7 @@ function SquarePrintPreview({
     <div className="spv">
       <PrintPanel {...{ paperKey, selectPaper, perPage, setPerPage, pair, setPair, dotSize, setDotSize,
         nameField, setNameField, noDots, setNoDots, pageCount }} count={problems.length}
-        trial={trial} dotSampleDia={dotSampleDia} renderPage={pg => (
+        productDetail={!!buySlot} trial={trial} dotSampleDia={dotSampleDia} renderPage={pg => (
           <PreviewPage paperKey={paperKey} problems={pages[pg]} pair={pair} perPage={perPage}
             pageNo={pg + 1} pageCount={pageCount} nameField={nameField} dotSize={dotSize} noDots={noDots} />
         )} />

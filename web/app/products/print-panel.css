@@ -15,7 +15,55 @@
   .pager { gap: 12px; padding: 4px; font-weight: 600; color: var(--deep); }
   .pager button { width: 44px; height: 44px; }
   .pager button:disabled { opacity: .22; }
+  .paper-browser { display: contents; }
+  .paper-thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px;
+    background: var(--pale);
+  }
+  .paper-thumbs button {
+    width: min(88px, (100% - 40px) / 5);
+    color: var(--sub);
+    font-size: 13px;
+    line-height: 1.5;
+    scroll-margin-top: 500px;
+  }
+  .paper-thumbs .spv-page { max-width: 100%; margin-bottom: 5px; box-shadow: 0 1px 4px #223f5926; }
+  .paper-thumbs button:hover .spv-page { outline: 1px solid var(--navy); }
+  .paper-thumbs button[aria-current] { color: var(--navy); font-weight: 700; }
+  .paper-thumbs button[aria-current] .spv-page { outline: 2px solid var(--navy); }
+  .paper-thumbs button:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
   .settings { padding: 24px 8%; }
+  .print-options { background: white; }
+  .print-options summary { display: grid; gap: 5px; padding: 16px 5%; cursor: pointer; list-style: none; }
+  .print-options summary::-webkit-details-marker { display: none; }
+  .print-options summary:hover { background: var(--pale); }
+  .print-options summary:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }
+  .print-options-title { display: flex; align-items: center; justify-content: space-between; font-size: 18px; font-weight: 700; color: var(--deep); }
+  .print-options-toggle { display: flex; align-items: center; gap: 10px; padding-right: 3px; font-size: 14px; color: var(--navy); }
+  .print-options-toggle::before { content: "開く"; }
+  .print-options-toggle::after { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+  .print-options[open] .print-options-toggle::before { content: "閉じる"; }
+  .print-options[open] .print-options-toggle::after { transform: translateY(2px) rotate(225deg); }
+  .print-options-current { font-size: 14px; line-height: 1.75; }
+  .print-options-note { font-size: 13px; color: var(--sub); }
+  .print-options .settings { border-top: 1px solid var(--line); padding: 4px 5% 20px; }
+  .print-options .setting button { display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .print-options .setting button:has(small) { flex-direction: column; gap: 1px; padding: 5px 0; line-height: 1.35; }
+  .print-options .setting small { font-size: 12px; color: inherit; }
+  .print-options .setting button:has(svg) { padding: 8px 0; gap: 10px; }
+  .print-options .setting svg { width: 50px; height: 50px; }
+  .print-options .setting svg > path { stroke: currentColor; }
+  .print-options .dot-sample { aspect-ratio: 1; flex: none; background: currentColor; border-radius: 50%; }
+  @media (max-width: 460px), (min-width: 900px) and (max-width: 960px) {
+    .print-options .setting button:has(svg) { flex-direction: column; gap: 4px; }
+    .print-options .setting button:has(.dot-sample) { display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: 3px; padding: 5px 0; }
+    .print-options .paired:has(.dot-sample) .setting { display: grid; grid-template-rows: auto 1fr; }
+  }
+  .print-options[open] .print-options-current { display: none; }
   .settings h3 { font-size: 21px; }
   .setting { margin-top: 13px; }
   .setting b { font-size: 15px; }
@@ -35,13 +83,16 @@
     .settings .setting button { font-size: 14px; }
     .view { top: 0; }
     .preview { height: min(55vw,26dvh,228px); }
-    .setting { scroll-margin-top: min(55vw + 65px,26dvh + 65px,293px); }
+    .setting, .paper-thumbs button, .print-options summary { scroll-margin-top: min(55vw + 65px,26dvh + 65px,293px); }
+    .paper-thumbs { padding: 12px; gap: 8px; border-bottom: 1px solid var(--line); }
+    .paper-thumbs button { width: min(88px, (100% - 24px) / 4); }
     .view { z-index: 1; top: 0; padding-top: 12px; }
     .preview .spv-page { max-width: 96%; }
     .settings { padding: 18px 5%; }
     .pager { padding: 0; font-size: 14px; }
   }
   @media (max-width:366px) {
+    .print-options-current { font-size: 13px; }
     .settings .paired { column-gap: 8px; }
     .settings .setting b { font-size: 14px; }
   }
@@ -58,4 +109,24 @@
     .view { --paper-width: min(39vw,18.4dvh,161px); }
     .view.landscape { --paper-width: min(78vw,36.8dvh,322px); }
   }
+}
+
+/* 商品詳細では、設定を閉じたときも右列の続きに購入情報を置く。 */
+@media (min-width: 900px) {
+  .sku-head .spv {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr;
+    column-gap: 32px;
+    width: min(100%, 980px);
+    margin-inline: auto;
+  }
+  .sku-head .print-panel { display: contents; }
+  .sku-head .paper-browser { display: block; grid-area: 1 / 1 / 4 / 2; align-self: start; }
+  @media (min-height: 541px) {
+    .sku-head .paper-browser { position: sticky; top: 12px; }
+    .sku-head .paper-browser .view { z-index: 1; }
+  }
+  .sku-head .print-options { border: 1px solid var(--line); }
+  .sku-head .spv .spv-buyslot { margin-top: 0; }
 }
